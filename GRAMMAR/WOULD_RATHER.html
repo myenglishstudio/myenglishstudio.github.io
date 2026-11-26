@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering "Would Rather" ('d rather) — Interactive Grammar Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#e0f2fe',
+                            100: '#bae6fd',
+                            200: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                            600: '#1e3a8a',
+                            700: '#172554',
+                            900: '#0f172a',
+                        },
+                        winter: {
+                            ice: '#e0f2fe',
+                            frost: '#bae6fd',
+                            sky: '#38bdf8',
+                            azure: '#0284c7',
+                            snow: '#f8fafc',
+                            navy: '#1e3a8a',
+                            deep: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbars and smooth transitions */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0f172a;
+        }
+        .frosted-card {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom radio option styling */
+        .option-card:has(input:checked) {
+            border-color: #0284c7;
+            background-color: #e0f2fe;
+        }
+        .option-card.correct-choice {
+            border-color: #16a34a !important;
+            background-color: #f0fdf4 !important;
+        }
+        .option-card.wrong-choice {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+        }
+    </style>
+</head>
+<body class="text-slate-900 font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Realistic Business Meeting Photographic Background with Winter Blue & Navy Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80"
+            alt="Professionals collaborating in a modern business meeting"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover object-center scale-105"
+        />
+        <!-- Crisp Winter Blue, Snow White & Deep Navy Atmospheric Tint -->
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-50/75 via-brand-100/65 to-brand-900/75 mix-blend-normal"></div>
+        <div class="absolute inset-0 bg-brand-900/20"></div>
+    </div>
+
+    <!-- Sticky Top Header & Progress Bar -->
+    <header class="sticky top-0 z-40 bg-brand-900/95 text-white backdrop-blur-md border-b border-brand-600/60 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-500 text-brand-900 flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                        'd
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight">
+                            Mastering <span class="text-brand-200">'d rather</span> (Would Rather)
+                        </h1>
+                        <p class="text-xs text-brand-100/80 hidden sm:block">90 Interactive Exercises &bull; Instant Feedback &bull; Error Report</p>
+                    </div>
+                </div>
+
+                <!-- Live Stats Pill -->
+                <div class="flex items-center gap-3 self-start sm:self-auto">
+                    <div class="flex items-center gap-2 bg-brand-700/90 border border-brand-500/40 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium">
+                        <span class="text-brand-100">Checked:</span>
+                        <span id="header-checked" class="font-bold text-white">0/90</span>
+                        <span class="text-brand-400/50">|</span>
+                        <span class="text-emerald-300 font-bold" id="header-correct">0 ✓</span>
+                        <span class="text-rose-300 font-bold" id="header-wrong">0 ✗</span>
+                    </div>
+                    <a href="#report-section" class="px-3.5 py-1.5 bg-white hover:bg-brand-50 text-brand-900 text-xs sm:text-sm font-bold rounded-full transition shadow-sm">
+                        Report
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-brand-700 h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div id="global-progress-bar" class="bg-brand-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-grow">
+
+        <!-- Collapsible Grammar Cheat Sheet -->
+        <section class="mb-6 frosted-card rounded-2xl border border-brand-200 shadow-sm overflow-hidden">
+            <button id="toggle-cheat-sheet" type="button" class="w-full px-5 py-4 flex items-center justify-between text-left bg-gradient-to-r from-brand-50/90 via-white/80 to-brand-50/60 hover:from-brand-100/70 transition">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">?</span>
+                    <div>
+                        <h2 class="font-bold text-brand-900 text-sm sm:text-base">Quick Grammar Reference Cheat Sheet</h2>
+                        <p class="text-xs text-slate-600">Review all structures of <code class="text-brand-600 font-semibold">pronoun + 'd rather</code> before starting</p>
+                    </div>
+                </div>
+                <span id="cheat-sheet-arrow" class="text-brand-600 font-semibold text-sm transition-transform duration-200">Show ▼</span>
+            </button>
+
+            <div id="cheat-sheet-body" class="hidden border-t border-brand-100 p-5 bg-white/95 text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rule 1 -->
+                    <div class="p-4 rounded-xl bg-brand-50/50 border border-brand-200/80">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-brand-600 text-white">1. Same Subject (Present / Future)</span>
+                        </div>
+                        <p class="font-semibold text-brand-900 mb-1">Subject + 'd rather + (not) + base verb</p>
+                        <p class="text-xs text-slate-600 mb-2">Never use <em>to</em> or <em>-ing</em>. Put <em>not</em> directly before the verb.</p>
+                        <ul class="text-xs space-y-1 text-slate-700 bg-white p-2.5 rounded-lg border border-brand-100">
+                            <li>&bull; I'd rather <strong>stay</strong> home tonight.</li>
+                            <li>&bull; She'd rather <strong>not discuss</strong> it right now.</li>
+                            <li>&bull; We'd rather <strong>walk</strong> than <strong>take</strong> a taxi.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rule 2 -->
+                    <div class="p-4 rounded-xl bg-brand-50/50 border border-brand-200/80">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-brand-500 text-white">2. Different Subject (Present / Future)</span>
+                        </div>
+                        <p class="font-semibold text-brand-900 mb-1">Subject 1 + 'd rather + Subject 2 + Past Simple</p>
+                        <p class="text-xs text-slate-600 mb-2">Past Simple form, but <strong>present/future meaning</strong> (unreal subjunctive).</p>
+                        <ul class="text-xs space-y-1 text-slate-700 bg-white p-2.5 rounded-lg border border-brand-100">
+                            <li>&bull; I'd rather <strong>you came</strong> with us tomorrow.</li>
+                            <li>&bull; He'd rather <strong>we didn't tell</strong> anyone yet.</li>
+                            <li>&bull; They'd rather <strong>she were / was</strong> more punctual.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rule 3 -->
+                    <div class="p-4 rounded-xl bg-brand-50/50 border border-brand-200/80">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-brand-700 text-white">3. Past Regret (Same Subject)</span>
+                        </div>
+                        <p class="font-semibold text-brand-900 mb-1">Subject + 'd rather + (not) + have + Past Participle (V3)</p>
+                        <p class="text-xs text-slate-600 mb-2">Used when wishing your own past action had been different.</p>
+                        <ul class="text-xs space-y-1 text-slate-700 bg-white p-2.5 rounded-lg border border-brand-100">
+                            <li>&bull; I'd rather <strong>have stayed</strong> at my previous company.</li>
+                            <li>&bull; She'd rather <strong>not have bought</strong> that expensive coat.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Rule 4 -->
+                    <div class="p-4 rounded-xl bg-brand-50/50 border border-brand-200/80">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-brand-900 text-white">4. Past Regret (Different Subject)</span>
+                        </div>
+                        <p class="font-semibold text-brand-900 mb-1">Subject 1 + 'd rather + Subject 2 + Past Perfect (had + V3)</p>
+                        <p class="text-xs text-slate-600 mb-2">Used when wishing someone else had acted differently in the past.</p>
+                        <ul class="text-xs space-y-1 text-slate-700 bg-white p-2.5 rounded-lg border border-brand-100">
+                            <li>&bull; We'd rather <strong>you had asked</strong> us before booking.</li>
+                            <li>&bull; I'd rather <strong>he hadn't mentioned</strong> my name yesterday.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs for Tasks -->
+        <nav class="flex flex-wrap items-center justify-between gap-2 mb-6 frosted-card p-2 rounded-2xl border border-brand-200 shadow-sm" aria-label="Task Navigation">
+            <div class="flex flex-wrap gap-1.5 w-full sm:w-auto">
+                <button type="button" data-tab="task1" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-brand-600 text-white shadow-sm">
+                    Task 1: Multiple Choice <span id="badge-task1" class="ml-1 opacity-85 text-xs">(0/30)</span>
+                </button>
+                <button type="button" data-tab="task2" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-brand-900 hover:bg-brand-50">
+                    Task 2: Open Brackets <span id="badge-task2" class="ml-1 opacity-85 text-xs">(0/30)</span>
+                </button>
+                <button type="button" data-tab="task3" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-brand-900 hover:bg-brand-50">
+                    Task 3: Paraphrase <span id="badge-task3" class="ml-1 opacity-85 text-xs">(0/30)</span>
+                </button>
+                <button type="button" data-tab="all" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-brand-900 hover:bg-brand-50">
+                    Show All (90)
+                </button>
+            </div>
+        </nav>
+
+        <!-- TASK 1 CONTAINER -->
+        <section id="section-task1" class="task-section space-y-4">
+            <div class="frosted-card p-5 rounded-2xl border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-500">Task 1 of 3 &bull; 30 Questions</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-brand-900">Multiple Choice</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Choose the grammatically correct option (a, b, c, or d) to complete each sentence, then click <strong>Check</strong>.</p>
+                </div>
+            </div>
+            <div id="list-task1" class="space-y-4"></div>
+        </section>
+
+        <!-- TASK 2 CONTAINER -->
+        <section id="section-task2" class="task-section hidden space-y-4">
+            <div class="frosted-card p-5 rounded-2xl border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-500">Task 2 of 3 &bull; 30 Questions</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-brand-900">Open the Brackets</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Put the verb (and subject/negative if given) in brackets into the correct form after <code class="text-brand-600 font-semibold">'d rather</code>.</p>
+                </div>
+            </div>
+            <div id="list-task2" class="space-y-4"></div>
+        </section>
+
+        <!-- TASK 3 CONTAINER -->
+        <section id="section-task3" class="task-section hidden space-y-4">
+            <div class="frosted-card p-5 rounded-2xl border border-brand-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-500">Task 3 of 3 &bull; 30 Questions</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-brand-900">Paraphrase the Sentences</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Complete the second sentence using <code class="text-brand-600 font-semibold">'d rather</code> so that it has a similar meaning to the first sentence.</p>
+                </div>
+            </div>
+            <div id="list-task3" class="space-y-4"></div>
+        </section>
+
+        <!-- FINAL REPORT & SUMMARY SECTION -->
+        <section id="report-section" class="mt-12 pt-8 border-t-2 border-brand-200">
+            <div class="frosted-card rounded-2xl border border-brand-200 shadow-md p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-brand-100">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-900">Final Performance & Mistake Report</h2>
+                        <p class="text-sm text-slate-600 mt-1">Generate a detailed breakdown of your score across all three tasks and review every mistake with explanations.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="btn-generate-report" type="button" class="px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-sm transition cursor-pointer">
+                            Generate Final Report
+                        </button>
+                        <button id="btn-reset-all" type="button" class="px-4 py-3 bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 font-semibold text-sm rounded-xl transition cursor-pointer">
+                            Reset All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Confirmation Banner (Replaces confirm()) -->
+                <div id="reset-confirm-box" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 fade-in">
+                    <p class="text-sm text-amber-900 font-medium">Are you sure you want to clear all 90 answers and reset your progress?</p>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-confirm-reset" type="button" class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg">Yes, Reset Everything</button>
+                        <button id="btn-cancel-reset" type="button" class="px-3.5 py-1.5 bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Report Output Area -->
+                <div id="report-output" class="mt-6">
+                    <div class="text-center py-8 px-4 bg-brand-50/60 rounded-xl border border-dashed border-brand-200 text-slate-600 text-sm">
+                        Complete the exercises above and click <strong>"Generate Final Report"</strong> to see your full diagnostic summary and list of mistakes.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-brand-900/95 text-brand-100 border-t border-brand-600/50 py-6 mt-12 text-center text-xs">
+        <div class="max-w-5xl mx-auto px-4">
+            Interactive English Grammar Lab &bull; Focused Practice on <strong class="text-white">Would Rather ('d rather)</strong>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Data -->
+    <script>
+        /**
+         * Complete dataset of 90 original items covering every rule of "would rather" ('d rather):
+         * - Same subject present/future (positive, negative, 'than' comparison)
+         * - Different subject present/future (Past Simple subjunctive, positive & negative)
+         * - Past regrets same subject (have + past participle, positive & negative)
+         * - Past regrets different subject (Past Perfect: had + past participle, positive & negative)
+         */
+
+        const TASK1_DATA = [
+            {
+                id: 1,
+                sentence: "I'd rather ____ home after work tonight. I'm completely knackered.",
+                options: ["went", "have gone", "go", "had gone"],
+                correctIndex: 2,
+                explanation: "Same subject referring to tonight (present/future): use 'd rather + base verb ('go') without 'to'."
+            },
+            {
+                id: 2,
+                sentence: "She'd rather you ____ anyone about her promotion until it's officially announced.",
+                options: ["don't tell", "didn't tell", "not tell", "hadn't told"],
+                correctIndex: 1,
+                explanation: "Different subject ('you') referring to the present/future: use the Past Simple ('didn't tell')."
+            },
+            {
+                id: 3,
+                sentence: "We'd rather ____ by train than drive in this torrential rain.",
+                options: ["travel", "to travel", "travelled", "travelling"],
+                correctIndex: 0,
+                explanation: "Same subject comparison with 'than' in the present/future: use the base verb ('travel')."
+            },
+            {
+                id: 4,
+                sentence: "He'd rather ____ that second-hand car last month; it's already broken down twice.",
+                options: ["not buy", "didn't buy", "not have bought", "hadn't bought"],
+                correctIndex: 2,
+                explanation: "Same subject ('he') expressing a past regret ('last month'): use 'not have + past participle' ('not have bought')."
+            },
+            {
+                id: 5,
+                sentence: "They'd rather we ____ a bit earlier tomorrow morning to beat the rush-hour traffic.",
+                options: ["leave", "left", "have left", "will leave"],
+                correctIndex: 1,
+                explanation: "Different subject ('we') referring to tomorrow: use the Past Simple ('left') for present/future preference."
+            },
+            {
+                id: 6,
+                sentence: "I'd rather ____ into politics at the dinner table—it always causes arguments.",
+                options: ["not get", "don't get", "not to get", "didn't get"],
+                correctIndex: 0,
+                explanation: "Same subject negative in the present/future: place 'not' directly before the base verb ('not get')."
+            },
+            {
+                id: 7,
+                sentence: "My parents would rather I ____ medicine at university, though I chose architecture.",
+                options: ["studied", "have studied", "had studied", "study"],
+                correctIndex: 2,
+                explanation: "Different subject ('I') expressing a wish about a completed past decision: use Past Perfect ('had studied')."
+            },
+            {
+                id: 8,
+                sentence: "She'd rather ____ a quiet documentary than watch another loud action movie.",
+                options: ["watched", "to watch", "watching", "watch"],
+                correctIndex: 3,
+                explanation: "Same subject present preference: use the base verb ('watch') after 'd rather."
+            },
+            {
+                id: 9,
+                sentence: "We'd rather you ____ your muddy boots outside before coming into the hallway.",
+                options: ["take off", "took off", "had taken off", "taking off"],
+                correctIndex: 1,
+                explanation: "Different subject ('you') polite request for right now: use the Past Simple ('took off')."
+            },
+            {
+                id: 10,
+                sentence: "I'd rather ____ on the balcony yesterday evening; the mosquitoes bit me relentlessly.",
+                options: ["not sit", "not have sat", "didn't sit", "hadn't sat"],
+                correctIndex: 1,
+                explanation: "Same subject past regret ('yesterday evening'): use 'not have + past participle' ('not have sat')."
+            },
+            {
+                id: 11,
+                sentence: "He'd rather his colleagues ____ him at weekends unless it's a genuine emergency.",
+                options: ["don't call", "not call", "didn't call", "hadn't called"],
+                correctIndex: 2,
+                explanation: "Different subject ('his colleagues') general/present preference: use Past Simple negative ('didn't call')."
+            },
+            {
+                id: 12,
+                sentence: "You'd rather ____ the truth now than let them find out later, wouldn't you?",
+                options: ["admit", "admitted", "to admit", "admitting"],
+                correctIndex: 0,
+                explanation: "Same subject ('you') present/future preference: use the bare infinitive ('admit')."
+            },
+            {
+                id: 13,
+                sentence: "I'd rather she ____ me about the schedule change before I drove all the way here.",
+                options: ["informed", "informs", "had informed", "has informed"],
+                correctIndex: 2,
+                explanation: "Different subject ('she') referring to an earlier past action ('before I drove'): use Past Perfect ('had informed')."
+            },
+            {
+                id: 14,
+                sentence: "They'd rather ____ in a tent during the festival than pay exorbitant hotel prices.",
+                options: ["slept", "sleep", "to sleep", "sleeping"],
+                correctIndex: 1,
+                explanation: "Same subject future preference: use the base verb ('sleep') after 'd rather."
+            },
+            {
+                id: 15,
+                sentence: "She'd rather ____ to the conference in Berlin last week; the sessions were utterly dull.",
+                options: ["not have gone", "didn't go", "hadn't gone", "not go"],
+                correctIndex: 0,
+                explanation: "Same subject ('she') past regret ('last week'): use 'not have + past participle' ('not have gone')."
+            },
+            {
+                id: 16,
+                sentence: "We'd rather the contractor ____ the kitchen renovations by next Friday.",
+                options: ["finishes", "finish", "finished", "had finished"],
+                correctIndex: 2,
+                explanation: "Different subject ('the contractor') referring to the future ('next Friday'): use Past Simple ('finished')."
+            },
+            {
+                id: 17,
+                sentence: "He'd rather ____ his savings in index funds than leave the cash sitting in a current account.",
+                options: ["invest", "invested", "to invest", "investing"],
+                correctIndex: 0,
+                explanation: "Same subject general preference: use the base verb ('invest')."
+            },
+            {
+                id: 18,
+                sentence: "I'd rather you ____ so fast on these narrow country lanes; it makes me nervous.",
+                options: ["don't drive", "didn't drive", "not drive", "hadn't driven"],
+                correctIndex: 1,
+                explanation: "Different subject ('you') referring to the present moment: use Past Simple ('didn't drive')."
+            },
+            {
+                id: 19,
+                sentence: "They'd rather their son ____ a gap year before starting his engineering degree last autumn.",
+                options: ["took", "takes", "had taken", "has taken"],
+                correctIndex: 2,
+                explanation: "Different subject ('their son') wishing a past event ('last autumn') had happened: use Past Perfect ('had taken')."
+            },
+            {
+                id: 20,
+                sentence: "She'd rather ____ up late tonight because she has an early flight to catch.",
+                options: ["not stay", "didn't stay", "not to stay", "not staying"],
+                correctIndex: 0,
+                explanation: "Same subject negative future preference: use 'not + base verb' ('not stay')."
+            },
+            {
+                id: 21,
+                sentence: "I'd rather ____ the original novel before watching the film adaptation last night.",
+                options: ["read", "have read", "had read", "to read"],
+                correctIndex: 1,
+                explanation: "Same subject past wish ('last night'): use 'have + past participle' ('have read'—pronounced /red/)."
+            },
+            {
+                id: 22,
+                sentence: "We'd rather you ____ the contract carefully before signing anything today.",
+                options: ["review", "reviewed", "had reviewed", "reviewing"],
+                correctIndex: 1,
+                explanation: "Different subject ('you') present/future preference: use Past Simple ('reviewed')."
+            },
+            {
+                id: 23,
+                sentence: "He'd rather ____ a remote cabin in the mountains than stay at a crowded beach resort.",
+                options: ["rented", "to rent", "rent", "renting"],
+                correctIndex: 2,
+                explanation: "Same subject preference: both verbs around 'than' take the base form ('rent' ... 'stay')."
+            },
+            {
+                id: 24,
+                sentence: "I'd rather they ____ the antique oak tree in the backyard yesterday; it provided lovely shade.",
+                options: ["didn't cut down", "hadn't cut down", "not cut down", "not have cut down"],
+                correctIndex: 1,
+                explanation: "Different subject ('they') expressing regret about yesterday's action: use Past Perfect ('hadn't cut down')."
+            },
+            {
+                id: 25,
+                sentence: "She'd rather her flatmate ____ loud music after midnight on weekdays.",
+                options: ["didn't play", "doesn't play", "not play", "hadn't played"],
+                correctIndex: 0,
+                explanation: "Different subject ('her flatmate') present preference: use Past Simple negative ('didn't play')."
+            },
+            {
+                id: 26,
+                sentence: "We'd rather ____ for our flight online than queue at the airport check-in desk.",
+                options: ["checked in", "to check in", "checking in", "check in"],
+                correctIndex: 3,
+                explanation: "Same subject preference: use base verb ('check in')."
+            },
+            {
+                id: 27,
+                sentence: "He'd rather ____ his boss in front of the whole team during yesterday's meeting.",
+                options: ["not contradict", "didn't contradict", "not have contradicted", "hadn't contradicted"],
+                correctIndex: 2,
+                explanation: "Same subject ('he') past regret ('yesterday's meeting'): use 'not have + past participle' ('not have contradicted')."
+            },
+            {
+                id: 28,
+                sentence: "I'd rather we ____ this discussion until everyone has had time to cool down.",
+                options: ["postpone", "postponed", "had postponed", "will postpone"],
+                correctIndex: 1,
+                explanation: "Different subject ('we') referring to the present/immediate future: use Past Simple ('postponed')."
+            },
+            {
+                id: 29,
+                sentence: "They'd rather ____ in cash at small local markets so they can track their spending.",
+                options: ["pay", "paid", "to pay", "paying"],
+                correctIndex: 0,
+                explanation: "Same subject general preference: use base verb ('pay')."
+            },
+            {
+                id: 30,
+                sentence: "She'd rather he ____ her flowers instead of that generic gift card for her birthday last week.",
+                options: ["bought", "has bought", "had bought", "buys"],
+                correctIndex: 2,
+                explanation: "Different subject ('he') wishing a past event ('last week') had been different: use Past Perfect ('had bought')."
+            }
+        ];
+
+        const TASK2_DATA = [
+            {
+                id: 1,
+                prefix: "I'd rather",
+                bracket: "(walk)",
+                suffix: "along the river than take the crowded underground.",
+                answers: ["walk"],
+                explanation: "Same subject present preference: use the bare infinitive ('walk') without 'to'."
+            },
+            {
+                id: 2,
+                prefix: "She'd rather",
+                bracket: "(we / not / mention)",
+                suffix: "the budget cuts during today's client presentation.",
+                answers: ["we didn't mention", "we did not mention"],
+                explanation: "Different subject ('we') referring to today (present/future): use Past Simple negative ('we didn't mention')."
+            },
+            {
+                id: 3,
+                prefix: "He'd rather",
+                bracket: "(not / accept)",
+                suffix: "that freelance project last month; the deadlines were completely unrealistic.",
+                answers: ["not have accepted"],
+                explanation: "Same subject ('he') past regret ('last month'): use 'not have + past participle' ('not have accepted')."
+            },
+            {
+                id: 4,
+                prefix: "We'd rather",
+                bracket: "(you / send)",
+                suffix: "the updated figures by tomorrow afternoon.",
+                answers: ["you sent"],
+                explanation: "Different subject ('you') referring to tomorrow: use the Past Simple ('you sent')."
+            },
+            {
+                id: 5,
+                prefix: "They'd rather",
+                bracket: "(not / eat)",
+                suffix: "anything heavy before boarding a long-haul flight.",
+                answers: ["not eat"],
+                explanation: "Same subject general negative preference: put 'not' directly before the base verb ('not eat')."
+            },
+            {
+                id: 6,
+                prefix: "I'd rather",
+                bracket: "(she / ask)",
+                suffix: "my permission before posting those photos online yesterday.",
+                answers: ["she had asked", "she'd asked"],
+                explanation: "Different subject ('she') referring to a past event ('yesterday'): use Past Perfect ('she had asked')."
+            },
+            {
+                id: 7,
+                prefix: "She'd rather",
+                bracket: "(book)",
+                suffix: "a direct flight even if it costs a little more.",
+                answers: ["book"],
+                explanation: "Same subject future preference: use the base verb ('book')."
+            },
+            {
+                id: 8,
+                prefix: "We'd rather",
+                bracket: "(the guests / arrive)",
+                suffix: "around seven so we have plenty of time to set the table.",
+                answers: ["the guests arrived"],
+                explanation: "Different subject ('the guests') referring to tonight/future: use the Past Simple ('the guests arrived')."
+            },
+            {
+                id: 9,
+                prefix: "I'd rather",
+                bracket: "(stay)",
+                suffix: "at the cosy guesthouse last weekend instead of that noisy city hotel.",
+                answers: ["have stayed"],
+                explanation: "Same subject past wish ('last weekend'): use 'have + past participle' ('have stayed')."
+            },
+            {
+                id: 10,
+                prefix: "He'd rather",
+                bracket: "(his assistant / not / schedule)",
+                suffix: "any meetings on Friday afternoons.",
+                answers: ["his assistant didn't schedule", "his assistant did not schedule"],
+                explanation: "Different subject ('his assistant') general/present preference: use Past Simple negative ('his assistant didn't schedule')."
+            },
+            {
+                id: 11,
+                prefix: "They'd rather",
+                bracket: "(rent)",
+                suffix: "an apartment in the old town than stay in the business district.",
+                answers: ["rent"],
+                explanation: "Same subject preference: use the base verb ('rent')."
+            },
+            {
+                id: 12,
+                prefix: "I'd rather",
+                bracket: "(you / not / leave)",
+                suffix: "your wet umbrella on the wooden floor yesterday; it left a watermark.",
+                answers: ["you hadn't left", "you had not left"],
+                explanation: "Different subject ('you') expressing regret about yesterday: use Past Perfect negative ('you hadn't left')."
+            },
+            {
+                id: 13,
+                prefix: "She'd rather",
+                bracket: "(not / spend)",
+                suffix: "her entire weekend answering work emails.",
+                answers: ["not spend"],
+                explanation: "Same subject negative preference: use 'not + base verb' ('not spend')."
+            },
+            {
+                id: 14,
+                prefix: "We'd rather",
+                bracket: "(he / speak)",
+                suffix: "directly to the manager about his concerns tomorrow.",
+                answers: ["he spoke"],
+                explanation: "Different subject ('he') referring to tomorrow: use the Past Simple ('he spoke')."
+            },
+            {
+                id: 15,
+                prefix: "He'd rather",
+                bracket: "(take)",
+                suffix: "the earlier train yesterday; he missed the opening keynote speech.",
+                answers: ["have taken"],
+                explanation: "Same subject ('he') past regret ('yesterday'): use 'have + past participle' ('have taken')."
+            },
+            {
+                id: 16,
+                prefix: "I'd rather",
+                bracket: "(my neighbours / keep)",
+                suffix: "their dog indoors late at night.",
+                answers: ["my neighbours kept", "my neighbors kept"],
+                explanation: "Different subject ('my neighbours') present preference: use the Past Simple ('my neighbours kept')."
+            },
+            {
+                id: 17,
+                prefix: "They'd rather",
+                bracket: "(not / rush)",
+                suffix: "into signing the lease without reading every clause.",
+                answers: ["not rush"],
+                explanation: "Same subject negative preference: use 'not + base verb' ('not rush')."
+            },
+            {
+                id: 18,
+                prefix: "She'd rather",
+                bracket: "(her brother / not / borrow)",
+                suffix: "her camera without asking last summer—he scratched the lens.",
+                answers: ["her brother hadn't borrowed", "her brother had not borrowed"],
+                explanation: "Different subject ('her brother') past regret ('last summer'): use Past Perfect negative ('her brother hadn't borrowed')."
+            },
+            {
+                id: 19,
+                prefix: "I'd rather",
+                bracket: "(cook)",
+                suffix: "something fresh at home tonight than order takeaway again.",
+                answers: ["cook"],
+                explanation: "Same subject present/future preference: use the base verb ('cook')."
+            },
+            {
+                id: 20,
+                prefix: "We'd rather",
+                bracket: "(you / come)",
+                suffix: "with us to the exhibition on Saturday if you're free.",
+                answers: ["you came"],
+                explanation: "Different subject ('you') referring to Saturday (future): use the Past Simple ('you came')."
+            },
+            {
+                id: 21,
+                prefix: "He'd rather",
+                bracket: "(not / say)",
+                suffix: "anything during the argument last night; it only made things worse.",
+                answers: ["not have said"],
+                explanation: "Same subject ('he') past regret ('last night'): use 'not have + past participle' ('not have said')."
+            },
+            {
+                id: 22,
+                prefix: "I'd rather",
+                bracket: "(they / pay)",
+                suffix: "by bank transfer rather than cheque.",
+                answers: ["they paid"],
+                explanation: "Different subject ('they') present/future preference: use the Past Simple ('they paid')."
+            },
+            {
+                id: 23,
+                prefix: "She'd rather",
+                bracket: "(learn)",
+                suffix: "Spanish than French when she starts evening classes next term.",
+                answers: ["learn"],
+                explanation: "Same subject future preference: use the base verb ('learn')."
+            },
+            {
+                id: 24,
+                prefix: "We'd rather",
+                bracket: "(the supplier / deliver)",
+                suffix: "the materials two days earlier; the delay held up the whole crew.",
+                answers: ["the supplier had delivered"],
+                explanation: "Different subject ('the supplier') past regret ('held up the whole crew'): use Past Perfect ('the supplier had delivered')."
+            },
+            {
+                id: 25,
+                prefix: "I'd rather",
+                bracket: "(not / drive)",
+                suffix: "through the city centre during rush hour if we can avoid it.",
+                answers: ["not drive"],
+                explanation: "Same subject negative preference: use 'not + base verb' ('not drive')."
+            },
+            {
+                id: 26,
+                prefix: "They'd rather",
+                bracket: "(we / not / bring)",
+                suffix: "any gifts to the housewarming party tonight.",
+                answers: ["we didn't bring", "we did not bring"],
+                explanation: "Different subject ('we') referring to tonight: use Past Simple negative ('we didn't bring')."
+            },
+            {
+                id: 27,
+                prefix: "She'd rather",
+                bracket: "(save)",
+                suffix: "her bonus last year instead of spending it on luxury gadgets.",
+                answers: ["have saved"],
+                explanation: "Same subject ('she') past regret ('last year'): use 'have + past participle' ('have saved')."
+            },
+            {
+                id: 28,
+                prefix: "He'd rather",
+                bracket: "(his team / focus)",
+                suffix: "on quality rather than speed this quarter.",
+                answers: ["his team focused", "his team focussed"],
+                explanation: "Different subject ('his team') present/current preference: use the Past Simple ('his team focused')."
+            },
+            {
+                id: 29,
+                prefix: "I'd rather",
+                bracket: "(cycle)",
+                suffix: "to the office whenever the weather is dry.",
+                answers: ["cycle"],
+                explanation: "Same subject general preference: use the base verb ('cycle')."
+            },
+            {
+                id: 30,
+                prefix: "We'd rather",
+                bracket: "(you / not / cancel)",
+                suffix: "our reservation at the last minute yesterday.",
+                answers: ["you hadn't cancelled", "you had not cancelled", "you hadn't canceled", "you had not canceled"],
+                explanation: "Different subject ('you') expressing regret about yesterday: use Past Perfect negative ('you hadn't cancelled')."
+            }
+        ];
+
+        const TASK3_DATA = [
+            {
+                id: 1,
+                prompt: "Sarah doesn't want her brother to borrow her car this weekend.",
+                starter: "Sarah'd rather",
+                answers: [
+                    "her brother didn't borrow her car this weekend",
+                    "her brother did not borrow her car this weekend",
+                    "her brother didn't borrow her car",
+                    "her brother did not borrow her car"
+                ],
+                displayAnswer: "Sarah'd rather her brother didn't borrow her car this weekend.",
+                explanation: "Different subject ('her brother') referring to this weekend (future): use Past Simple negative ('didn't borrow')."
+            },
+            {
+                id: 2,
+                prompt: "I prefer to drink herbal tea instead of coffee in the evening.",
+                starter: "I'd rather",
+                answers: [
+                    "drink herbal tea than coffee in the evening",
+                    "drink herbal tea instead of coffee in the evening",
+                    "drink herbal tea than drink coffee in the evening"
+                ],
+                displayAnswer: "I'd rather drink herbal tea than coffee in the evening.",
+                explanation: "Same subject present preference: use base verb ('drink') + 'than'."
+            },
+            {
+                id: 3,
+                prompt: "Tom regrets telling his colleagues about his resignation before talking to HR.",
+                starter: "Tom'd rather",
+                answers: [
+                    "not have told his colleagues about his resignation before talking to hr",
+                    "not have told his colleagues about his resignation"
+                ],
+                displayAnswer: "Tom'd rather not have told his colleagues about his resignation before talking to HR.",
+                explanation: "Same subject past regret: use 'not have + past participle' ('not have told')."
+            },
+            {
+                id: 4,
+                prompt: "We would prefer you to arrive ten minutes before the interview starts.",
+                starter: "We'd rather",
+                answers: [
+                    "you arrived ten minutes before the interview starts",
+                    "you arrived 10 minutes before the interview starts"
+                ],
+                displayAnswer: "We'd rather you arrived ten minutes before the interview starts.",
+                explanation: "Different subject ('you') referring to a future event: use Past Simple ('arrived')."
+            },
+            {
+                id: 5,
+                prompt: "Claire doesn't feel like going to a noisy nightclub tonight.",
+                starter: "Claire'd rather",
+                answers: [
+                    "not go to a noisy nightclub tonight",
+                    "not go to a nightclub tonight"
+                ],
+                displayAnswer: "Claire'd rather not go to a noisy nightclub tonight.",
+                explanation: "Same subject negative future preference: use 'not + base verb' ('not go')."
+            },
+            {
+                id: 6,
+                prompt: "I am annoyed that my flatmate invited guests over last night without warning me.",
+                starter: "I'd rather",
+                answers: [
+                    "my flatmate hadn't invited guests over last night without warning me",
+                    "my flatmate had not invited guests over last night without warning me",
+                    "my flatmate hadn't invited guests over last night",
+                    "my flatmate had not invited guests over last night"
+                ],
+                displayAnswer: "I'd rather my flatmate hadn't invited guests over last night without warning me.",
+                explanation: "Different subject ('my flatmate') wishing a past event ('last night') hadn't happened: use Past Perfect negative ('hadn't invited')."
+            },
+            {
+                id: 7,
+                prompt: "They prefer renting a cottage in Scotland to flying abroad this summer.",
+                starter: "They'd rather",
+                answers: [
+                    "rent a cottage in scotland than fly abroad this summer",
+                    "rent a cottage in scotland than flying abroad this summer"
+                ],
+                displayAnswer: "They'd rather rent a cottage in Scotland than fly abroad this summer.",
+                explanation: "Same subject future comparison: use base verbs ('rent ... than fly')."
+            },
+            {
+                id: 8,
+                prompt: "David doesn't want his children to spend so much time on tablets.",
+                starter: "David'd rather",
+                answers: [
+                    "his children didn't spend so much time on tablets",
+                    "his children did not spend so much time on tablets"
+                ],
+                displayAnswer: "David'd rather his children didn't spend so much time on tablets.",
+                explanation: "Different subject ('his children') present preference: use Past Simple negative ('didn't spend')."
+            },
+            {
+                id: 9,
+                prompt: "I wish I had bought tickets for the concert when they first went on sale.",
+                starter: "I'd rather",
+                answers: [
+                    "have bought tickets for the concert when they first went on sale",
+                    "have bought tickets for the concert"
+                ],
+                displayAnswer: "I'd rather have bought tickets for the concert when they first went on sale.",
+                explanation: "Same subject past wish: use 'have + past participle' ('have bought')."
+            },
+            {
+                id: 10,
+                prompt: "She wants her partner to cook dinner tonight because she is exhausted.",
+                starter: "She'd rather",
+                answers: [
+                    "her partner cooked dinner tonight because she is exhausted",
+                    "her partner cooked dinner tonight"
+                ],
+                displayAnswer: "She'd rather her partner cooked dinner tonight because she is exhausted.",
+                explanation: "Different subject ('her partner') referring to tonight: use Past Simple ('cooked')."
+            },
+            {
+                id: 11,
+                prompt: "We prefer not to discuss financial matters over the phone.",
+                starter: "We'd rather",
+                answers: [
+                    "not discuss financial matters over the phone"
+                ],
+                displayAnswer: "We'd rather not discuss financial matters over the phone.",
+                explanation: "Same subject negative preference: use 'not + base verb' ('not discuss')."
+            },
+            {
+                id: 12,
+                prompt: "Mark was disappointed that his sister didn't attend his graduation ceremony.",
+                starter: "Mark'd rather",
+                answers: [
+                    "his sister had attended his graduation ceremony",
+                    "his sister'd attended his graduation ceremony"
+                ],
+                displayAnswer: "Mark'd rather his sister had attended his graduation ceremony.",
+                explanation: "Different subject ('his sister') wishing a past event had happened: use Past Perfect ('had attended')."
+            },
+            {
+                id: 13,
+                prompt: "I prefer to read a printed book rather than stare at an e-reader screen.",
+                starter: "I'd rather",
+                answers: [
+                    "read a printed book than stare at an e-reader screen",
+                    "read a printed book than an e-reader screen"
+                ],
+                displayAnswer: "I'd rather read a printed book than stare at an e-reader screen.",
+                explanation: "Same subject comparison: use base verbs ('read ... than stare')."
+            },
+            {
+                id: 14,
+                prompt: "The teacher doesn't want the students to use dictionaries during the mock exam.",
+                starter: "The teacher'd rather",
+                answers: [
+                    "the students didn't use dictionaries during the mock exam",
+                    "the students did not use dictionaries during the mock exam"
+                ],
+                displayAnswer: "The teacher'd rather the students didn't use dictionaries during the mock exam.",
+                explanation: "Different subject ('the students') present/future rule: use Past Simple negative ('didn't use')."
+            },
+            {
+                id: 15,
+                prompt: "Elena regrets leaving her umbrella on the bus this morning.",
+                starter: "Elena'd rather",
+                answers: [
+                    "not have left her umbrella on the bus this morning",
+                    "not have left her umbrella on the bus"
+                ],
+                displayAnswer: "Elena'd rather not have left her umbrella on the bus this morning.",
+                explanation: "Same subject past regret ('this morning'): use 'not have + past participle' ('not have left')."
+            },
+            {
+                id: 16,
+                prompt: "Please don't smoke near the open window.",
+                starter: "I'd rather",
+                answers: [
+                    "you didn't smoke near the open window",
+                    "you did not smoke near the open window"
+                ],
+                displayAnswer: "I'd rather you didn't smoke near the open window.",
+                explanation: "Polite request directed at another person ('you') right now: use Past Simple negative ('you didn't smoke')."
+            },
+            {
+                id: 17,
+                prompt: "He prefers working from home on Mondays to commuting into London.",
+                starter: "He'd rather",
+                answers: [
+                    "work from home on mondays than commute into london",
+                    "work from home on mondays than commuting into london"
+                ],
+                displayAnswer: "He'd rather work from home on Mondays than commute into London.",
+                explanation: "Same subject general preference: use base verbs ('work ... than commute')."
+            },
+            {
+                id: 18,
+                prompt: "We wish the estate agent had told us about the noisy construction next door before we moved in.",
+                starter: "We'd rather",
+                answers: [
+                    "the estate agent had told us about the noisy construction next door before we moved in",
+                    "the estate agent had told us about the noisy construction next door"
+                ],
+                displayAnswer: "We'd rather the estate agent had told us about the noisy construction next door before we moved in.",
+                explanation: "Different subject ('the estate agent') past wish: use Past Perfect ('had told')."
+            },
+            {
+                id: 19,
+                prompt: "She doesn't want to take on any extra responsibilities until her current project ends.",
+                starter: "She'd rather",
+                answers: [
+                    "not take on any extra responsibilities until her current project ends",
+                    "not take on any extra responsibilities"
+                ],
+                displayAnswer: "She'd rather not take on any extra responsibilities until her current project ends.",
+                explanation: "Same subject negative preference: use 'not + base verb' ('not take on')."
+            },
+            {
+                id: 20,
+                prompt: "I would prefer it if you kept this recipe a secret.",
+                starter: "I'd rather",
+                answers: [
+                    "you kept this recipe a secret"
+                ],
+                displayAnswer: "I'd rather you kept this recipe a secret.",
+                explanation: "Different subject ('you') present/future preference: use Past Simple ('kept')."
+            },
+            {
+                id: 21,
+                prompt: "They wish they had booked their flights three months ago when prices were lower.",
+                starter: "They'd rather",
+                answers: [
+                    "have booked their flights three months ago when prices were lower",
+                    "have booked their flights three months ago"
+                ],
+                displayAnswer: "They'd rather have booked their flights three months ago when prices were lower.",
+                explanation: "Same subject past wish ('three months ago'): use 'have + past participle' ('have booked')."
+            },
+            {
+                id: 22,
+                prompt: "My parents don't want me to move to another country right now.",
+                starter: "My parents'd rather",
+                answers: [
+                    "i didn't move to another country right now",
+                    "i did not move to another country right now",
+                    "i didn't move to another country",
+                    "i did not move to another country"
+                ],
+                displayAnswer: "My parents'd rather I didn't move to another country right now.",
+                explanation: "Different subject ('I') referring to right now: use Past Simple negative ('didn't move')."
+            },
+            {
+                id: 23,
+                prompt: "I prefer to cycle in the park instead of running on a treadmill.",
+                starter: "I'd rather",
+                answers: [
+                    "cycle in the park than run on a treadmill",
+                    "cycle in the park than running on a treadmill"
+                ],
+                displayAnswer: "I'd rather cycle in the park than run on a treadmill.",
+                explanation: "Same subject comparison: use base verbs ('cycle ... than run')."
+            },
+            {
+                id: 24,
+                prompt: "Lucas was upset that his friend posted an unflattering photo of him yesterday.",
+                starter: "Lucas'd rather",
+                answers: [
+                    "his friend hadn't posted an unflattering photo of him yesterday",
+                    "his friend had not posted an unflattering photo of him yesterday",
+                    "his friend hadn't posted an unflattering photo of him",
+                    "his friend had not posted an unflattering photo of him"
+                ],
+                displayAnswer: "Lucas'd rather his friend hadn't posted an unflattering photo of him yesterday.",
+                explanation: "Different subject ('his friend') past regret ('yesterday'): use Past Perfect negative ('hadn't posted')."
+            },
+            {
+                id: 25,
+                prompt: "We would prefer you to pay the deposit by Friday.",
+                starter: "We'd rather",
+                answers: [
+                    "you paid the deposit by friday"
+                ],
+                displayAnswer: "We'd rather you paid the deposit by Friday.",
+                explanation: "Different subject ('you') referring to Friday (future): use Past Simple ('paid')."
+            },
+            {
+                id: 26,
+                prompt: "He regrets not apologising to his neighbour after the misunderstanding.",
+                starter: "He'd rather",
+                answers: [
+                    "have apologised to his neighbour after the misunderstanding",
+                    "have apologized to his neighbor after the misunderstanding",
+                    "have apologised to his neighbour",
+                    "have apologized to his neighbor"
+                ],
+                displayAnswer: "He'd rather have apologised to his neighbour after the misunderstanding.",
+                explanation: "Same subject past wish: use 'have + past participle' ('have apologised')."
+            },
+            {
+                id: 27,
+                prompt: "I don't want to watch the news tonight; it's too depressing.",
+                starter: "I'd rather",
+                answers: [
+                    "not watch the news tonight"
+                ],
+                displayAnswer: "I'd rather not watch the news tonight.",
+                explanation: "Same subject negative future preference: use 'not + base verb' ('not watch')."
+            },
+            {
+                id: 28,
+                prompt: "She wants her team to submit their progress reports every Monday morning.",
+                starter: "She'd rather",
+                answers: [
+                    "her team submitted their progress reports every monday morning",
+                    "her team submitted their progress reports"
+                ],
+                displayAnswer: "She'd rather her team submitted their progress reports every Monday morning.",
+                explanation: "Different subject ('her team') present/habitual preference: use Past Simple ('submitted')."
+            },
+            {
+                id: 29,
+                prompt: "They wish they hadn't eaten at that overpriced tourist restaurant last night.",
+                starter: "They'd rather",
+                answers: [
+                    "not have eaten at that overpriced tourist restaurant last night",
+                    "not have eaten at that overpriced tourist restaurant"
+                ],
+                displayAnswer: "They'd rather not have eaten at that overpriced tourist restaurant last night.",
+                explanation: "Same subject past regret ('last night'): use 'not have + past participle' ('not have eaten')."
+            },
+            {
+                id: 30,
+                prompt: "I am sorry you didn't tell me earlier that you needed a lift to the station.",
+                starter: "I'd rather",
+                answers: [
+                    "you had told me earlier that you needed a lift to the station",
+                    "you'd told me earlier that you needed a lift to the station",
+                    "you had told me earlier",
+                    "you'd told me earlier"
+                ],
+                displayAnswer: "I'd rather you had told me earlier that you needed a lift to the station.",
+                explanation: "Different subject ('you') wishing a past action ('earlier') had happened: use Past Perfect ('you had told')."
+            }
+        ];
+
+        // State Management: stores checked status, user answer, isCorrect, etc.
+        const state = {
+            task1: {}, // id -> { selectedIndex, checked, isCorrect }
+            task2: {}, // id -> { userText, checked, isCorrect }
+            task3: {}  // id -> { userText, checked, isCorrect }
+        };
+
+        /**
+         * Normalizes user text input for flexible, fair comparison:
+         * - Trims leading/trailing spaces & trailing periods
+         * - Collapses multiple internal spaces
+         * - Standardizes curly apostrophes to straight apostrophes
+         * - Lowercases for comparison
+         */
+        function normalizeText(str) {
+            return str
+                .replace(/[\u2018\u2019]/g, "'")
+                .trim()
+                .replace(/[.!?]+$/, "")
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+        }
+
+        /**
+         * Also allows users who accidentally type the starter again in Task 3
+         * (e.g., typing "Sarah'd rather her brother..." instead of just "her brother...")
+         */
+        function normalizeTask3Input(rawInput, starter) {
+            let normInput = normalizeText(rawInput);
+            const normStarter = normalizeText(starter);
+            // Also handle "would rather" vs "'d rather" in starter
+            const altStarter = normStarter.replace(/'d rather$/, " would rather");
+
+            if (normInput.startsWith(normStarter + " ")) {
+                normInput = normInput.slice(normStarter.length).trim();
+            } else if (normInput.startsWith(altStarter + " ")) {
+                normInput = normInput.slice(altStarter.length).trim();
+            }
+            return normInput;
+        }
+
+        // Render Task 1
+        function renderTask1() {
+            const container = document.getElementById("list-task1");
+            const letters = ["a", "b", "c", "d"];
+
+            container.innerHTML = TASK1_DATA.map((item) => {
+                const optionsHtml = item.options.map((opt, idx) => `
+                    <label id="t1-opt-${item.id}-${idx}" class="option-card flex items-center gap-3 p-3 rounded-xl border border-brand-200/80 bg-white/95 hover:border-brand-400 cursor-pointer transition select-none">
+                        <input type="radio" name="t1-q-${item.id}" value="${idx}" class="w-4 h-4 text-brand-600 focus:ring-brand-500 border-brand-300">
+                        <span class="text-xs font-bold uppercase text-brand-500 w-4">${letters[idx]})</span>
+                        <span class="text-sm font-medium text-brand-900">${opt}</span>
+                    </label>
+                `).join("");
+
+                return `
+                    <article id="card-t1-${item.id}" class="frosted-card rounded-2xl border border-brand-200 p-5 shadow-sm transition-colors">
+                        <div class="flex items-start justify-between gap-3 mb-3.5">
+                            <p class="text-sm sm:text-base font-medium text-brand-900 leading-relaxed">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-50 text-brand-600 border border-brand-200 text-xs font-bold mr-2">${item.id}</span>
+                                ${item.sentence.replace("____", '<span class="inline-block w-16 border-b-2 border-brand-500 mx-1"></span>')}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                            ${optionsHtml}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <button type="button" onclick="checkTask1(${item.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                                Check Answer
+                            </button>
+                            <span id="t1-status-${item.id}" class="text-xs font-bold"></span>
+                        </div>
+
+                        <div id="t1-feedback-${item.id}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm fade-in"></div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Render Task 2
+        function renderTask2() {
+            const container = document.getElementById("list-task2");
+
+            container.innerHTML = TASK2_DATA.map((item) => `
+                <article id="card-t2-${item.id}" class="frosted-card rounded-2xl border border-brand-200 p-5 shadow-sm transition-colors">
+                    <div class="text-sm sm:text-base font-medium text-brand-900 leading-loose mb-4">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-50 text-brand-600 border border-brand-200 text-xs font-bold mr-2 align-middle">${item.id}</span>
+                        <span>${item.prefix}</span>
+                        <input
+                            type="text"
+                            id="t2-input-${item.id}"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="type verb form..."
+                            onkeydown="if(event.key==='Enter'){checkTask2(${item.id})}"
+                            class="mx-1.5 my-1 px-3 py-1.5 w-48 sm:w-56 text-sm font-semibold text-brand-600 bg-white border border-brand-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+                        />
+                        <span class="text-brand-700 font-semibold text-xs sm:text-sm bg-brand-50 border border-brand-200/70 px-2 py-0.5 rounded-md mr-1">${item.bracket}</span>
+                        <span>${item.suffix}</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="checkTask2(${item.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                            Check Answer
+                        </button>
+                        <span id="t2-status-${item.id}" class="text-xs font-bold"></span>
+                    </div>
+
+                    <div id="t2-feedback-${item.id}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm fade-in"></div>
+                </article>
+            `).join("");
+        }
+
+        // Render Task 3
+        function renderTask3() {
+            const container = document.getElementById("list-task3");
+
+            container.innerHTML = TASK3_DATA.map((item) => `
+                <article id="card-t3-${item.id}" class="frosted-card rounded-2xl border border-brand-200 p-5 shadow-sm transition-colors">
+                    <div class="mb-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-50 text-brand-600 border border-brand-200 text-xs font-bold shrink-0 mt-0.5">${item.id}</span>
+                            <p class="text-sm sm:text-base font-medium text-brand-900">${item.prompt}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-4 bg-brand-50/70 p-3 rounded-xl border border-brand-200/80">
+                        <span class="text-sm sm:text-base font-bold text-brand-900 shrink-0">${item.starter}</span>
+                        <input
+                            type="text"
+                            id="t3-input-${item.id}"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="complete the paraphrase..."
+                            onkeydown="if(event.key==='Enter'){checkTask3(${item.id})}"
+                            class="w-full px-3 py-2 text-sm font-medium text-brand-900 bg-white border border-brand-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 transition"
+                        />
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="checkTask3(${item.id})" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                            Check Answer
+                        </button>
+                        <span id="t3-status-${item.id}" class="text-xs font-bold"></span>
+                    </div>
+
+                    <div id="t3-feedback-${item.id}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm fade-in"></div>
+                </article>
+            `).join("");
+        }
+
+        // Check Task 1 Item
+        window.checkTask1 = function(id) {
+            const item = TASK1_DATA.find(q => q.id === id);
+            const selectedRadio = document.querySelector(`input[name="t1-q-${id}"]:checked`);
+            const feedbackEl = document.getElementById(`t1-feedback-${id}`);
+            const statusEl = document.getElementById(`t1-status-${id}`);
+            const cardEl = document.getElementById(`card-t1-${id}`);
+            const letters = ["a", "b", "c", "d"];
+
+            if (!selectedRadio) {
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-amber-50 border border-amber-200 text-amber-800 fade-in";
+                feedbackEl.innerHTML = "<strong>Please select an option (a, b, c, or d)</strong> before checking.";
+                feedbackEl.classList.remove("hidden");
+                return;
+            }
+
+            const chosenIdx = parseInt(selectedRadio.value, 10);
+            const isCorrect = chosenIdx === item.correctIndex;
+
+            // Reset option highlights
+            for (let i = 0; i < 4; i++) {
+                const optLabel = document.getElementById(`t1-opt-${id}-${i}`);
+                optLabel.classList.remove("correct-choice", "wrong-choice");
+            }
+
+            // Highlight correct and wrong choices
+            document.getElementById(`t1-opt-${id}-${item.correctIndex}`).classList.add("correct-choice");
+            if (!isCorrect) {
+                document.getElementById(`t1-opt-${id}-${chosenIdx}`).classList.add("wrong-choice");
+            }
+
+            // Update card border & feedback
+            cardEl.classList.remove("border-brand-200", "border-emerald-400", "border-rose-400");
+            if (isCorrect) {
+                cardEl.classList.add("border-emerald-400");
+                statusEl.className = "text-xs font-bold text-emerald-700";
+                statusEl.textContent = "✓ Correct!";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in";
+                feedbackEl.innerHTML = `<p><strong>Spot on!</strong> ${item.explanation}</p>`;
+            } else {
+                cardEl.classList.add("border-rose-400");
+                statusEl.className = "text-xs font-bold text-rose-600";
+                statusEl.textContent = "✗ Incorrect";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-900 fade-in";
+                feedbackEl.innerHTML = `
+                    <p class="mb-1"><strong>Correct answer:</strong> ${letters[item.correctIndex]}) <span class="underline font-bold">${item.options[item.correctIndex]}</span></p>
+                    <p><strong>Explanation:</strong> ${item.explanation}</p>
+                `;
+            }
+            feedbackEl.classList.remove("hidden");
+
+            state.task1[id] = {
+                selectedIndex: chosenIdx,
+                userAnswerText: `${letters[chosenIdx]}) ${item.options[chosenIdx]}`,
+                correctAnswerText: `${letters[item.correctIndex]}) ${item.options[item.correctIndex]}`,
+                checked: true,
+                isCorrect
+            };
+            updateDashboardStats();
+        };
+
+        // Check Task 2 Item
+        window.checkTask2 = function(id) {
+            const item = TASK2_DATA.find(q => q.id === id);
+            const inputEl = document.getElementById(`t2-input-${id}`);
+            const feedbackEl = document.getElementById(`t2-feedback-${id}`);
+            const statusEl = document.getElementById(`t2-status-${id}`);
+            const cardEl = document.getElementById(`card-t2-${id}`);
+
+            const rawVal = inputEl.value;
+            const normVal = normalizeText(rawVal);
+
+            if (!normVal) {
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-amber-50 border border-amber-200 text-amber-800 fade-in";
+                feedbackEl.innerHTML = "<strong>Please type your answer</strong> in the gap before checking.";
+                feedbackEl.classList.remove("hidden");
+                inputEl.focus();
+                return;
+            }
+
+            const isCorrect = item.answers.some(ans => normalizeText(ans) === normVal);
+
+            cardEl.classList.remove("border-brand-200", "border-emerald-400", "border-rose-400");
+            inputEl.classList.remove("border-brand-200", "border-emerald-500", "bg-emerald-50/50", "border-rose-500", "bg-rose-50/50");
+
+            if (isCorrect) {
+                cardEl.classList.add("border-emerald-400");
+                inputEl.classList.add("border-emerald-500", "bg-emerald-50/50");
+                statusEl.className = "text-xs font-bold text-emerald-700";
+                statusEl.textContent = "✓ Correct!";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in";
+                feedbackEl.innerHTML = `<p><strong>Correct!</strong> ${item.explanation}</p>`;
+            } else {
+                cardEl.classList.add("border-rose-400");
+                inputEl.classList.add("border-rose-500", "bg-rose-50/50");
+                statusEl.className = "text-xs font-bold text-rose-600";
+                statusEl.textContent = "✗ Incorrect";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-900 fade-in";
+                feedbackEl.innerHTML = `
+                    <p class="mb-1"><strong>Correct form:</strong> <span class="underline font-bold">${item.answers[0]}</span></p>
+                    <p><strong>Explanation:</strong> ${item.explanation}</p>
+                `;
+            }
+            feedbackEl.classList.remove("hidden");
+
+            state.task2[id] = {
+                userAnswerText: rawVal.trim(),
+                correctAnswerText: item.answers[0],
+                checked: true,
+                isCorrect
+            };
+            updateDashboardStats();
+        };
+
+        // Check Task 3 Item
+        window.checkTask3 = function(id) {
+            const item = TASK3_DATA.find(q => q.id === id);
+            const inputEl = document.getElementById(`t3-input-${id}`);
+            const feedbackEl = document.getElementById(`t3-feedback-${id}`);
+            const statusEl = document.getElementById(`t3-status-${id}`);
+            const cardEl = document.getElementById(`card-t3-${id}`);
+
+            const rawVal = inputEl.value;
+            const normVal = normalizeTask3Input(rawVal, item.starter);
+
+            if (!normVal) {
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-amber-50 border border-amber-200 text-amber-800 fade-in";
+                feedbackEl.innerHTML = "<strong>Please complete the paraphrased sentence</strong> before checking.";
+                feedbackEl.classList.remove("hidden");
+                inputEl.focus();
+                return;
+            }
+
+            const isCorrect = item.answers.some(ans => normalizeText(ans) === normVal);
+
+            cardEl.classList.remove("border-brand-200", "border-emerald-400", "border-rose-400");
+            inputEl.classList.remove("border-brand-200", "border-emerald-500", "bg-emerald-50/50", "border-rose-500", "bg-rose-50/50");
+
+            if (isCorrect) {
+                cardEl.classList.add("border-emerald-400");
+                inputEl.classList.add("border-emerald-500", "bg-emerald-50/50");
+                statusEl.className = "text-xs font-bold text-emerald-700";
+                statusEl.textContent = "✓ Correct!";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 fade-in";
+                feedbackEl.innerHTML = `<p><strong>Well done!</strong> ${item.explanation}</p>`;
+            } else {
+                cardEl.classList.add("border-rose-400");
+                inputEl.classList.add("border-rose-500", "bg-rose-50/50");
+                statusEl.className = "text-xs font-bold text-rose-600";
+                statusEl.textContent = "✗ Incorrect";
+                feedbackEl.className = "mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-900 fade-in";
+                feedbackEl.innerHTML = `
+                    <p class="mb-1"><strong>Model answer:</strong> <span class="underline font-bold">${item.displayAnswer}</span></p>
+                    <p><strong>Explanation:</strong> ${item.explanation}</p>
+                `;
+            }
+            feedbackEl.classList.remove("hidden");
+
+            state.task3[id] = {
+                userAnswerText: `${item.starter} ${rawVal.trim()}`,
+                correctAnswerText: item.displayAnswer,
+                checked: true,
+                isCorrect
+            };
+            updateDashboardStats();
+        };
+
+        // Update Header & Tab Counters
+        function updateDashboardStats() {
+            const t1Entries = Object.values(state.task1);
+            const t2Entries = Object.values(state.task2);
+            const t3Entries = Object.values(state.task3);
+
+            const t1Checked = t1Entries.length;
+            const t2Checked = t2Entries.length;
+            const t3Checked = t3Entries.length;
+
+            const totalChecked = t1Checked + t2Checked + t3Checked;
+            const totalCorrect = [...t1Entries, ...t2Entries, ...t3Entries].filter(x => x.isCorrect).length;
+            const totalWrong = totalChecked - totalCorrect;
+
+            document.getElementById("header-checked").textContent = `${totalChecked}/90`;
+            document.getElementById("header-correct").textContent = `${totalCorrect} ✓`;
+            document.getElementById("header-wrong").textContent = `${totalWrong} ✗`;
+
+            const pct = Math.round((totalChecked / 90) * 100);
+            document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+            document.getElementById("badge-task1").textContent = `(${t1Checked}/30)`;
+            document.getElementById("badge-task2").textContent = `(${t2Checked}/30)`;
+            document.getElementById("badge-task3").textContent = `(${t3Checked}/30)`;
+        }
+
+        // Generate Detailed Error & Score Report
+        function generateFinalReport() {
+            const reportOutput = document.getElementById("report-output");
+
+            const calcTaskStats = (taskObj, total) => {
+                const entries = Object.values(taskObj);
+                const checked = entries.length;
+                const correct = entries.filter(e => e.isCorrect).length;
+                const wrong = checked - correct;
+                const unanswered = total - checked;
+                return { checked, correct, wrong, unanswered };
+            };
+
+            const s1 = calcTaskStats(state.task1, 30);
+            const s2 = calcTaskStats(state.task2, 30);
+            const s3 = calcTaskStats(state.task3, 30);
+
+            const totalCorrect = s1.correct + s2.correct + s3.correct;
+            const totalWrong = s1.wrong + s2.wrong + s3.wrong;
+            const totalChecked = s1.checked + s2.checked + s3.checked;
+            const totalUnanswered = 90 - totalChecked;
+            const overallScorePct = Math.round((totalCorrect / 90) * 100);
+
+            // Gather all mistakes across all 3 tasks
+            const mistakes = [];
+
+            TASK1_DATA.forEach(item => {
+                const res = state.task1[item.id];
+                if (res && !res.isCorrect) {
+                    mistakes.push({
+                        task: "Task 1 (Multiple Choice)",
+                        num: item.id,
+                        context: item.sentence,
+                        userAnswer: res.userAnswerText,
+                        correctAnswer: res.correctAnswerText,
+                        explanation: item.explanation
+                    });
+                }
+            });
+
+            TASK2_DATA.forEach(item => {
+                const res = state.task2[item.id];
+                if (res && !res.isCorrect) {
+                    mistakes.push({
+                        task: "Task 2 (Open Brackets)",
+                        num: item.id,
+                        context: `${item.prefix} ${item.bracket} ${item.suffix}`,
+                        userAnswer: res.userAnswerText,
+                        correctAnswer: res.correctAnswerText,
+                        explanation: item.explanation
+                    });
+                }
+            });
+
+            TASK3_DATA.forEach(item => {
+                const res = state.task3[item.id];
+                if (res && !res.isCorrect) {
+                    mistakes.push({
+                        task: "Task 3 (Paraphrase)",
+                        num: item.id,
+                        context: item.prompt,
+                        userAnswer: res.userAnswerText,
+                        correctAnswer: res.correctAnswerText,
+                        explanation: item.explanation
+                    });
+                }
+            });
+
+            let mistakesHtml = "";
+            if (mistakes.length === 0 && totalChecked > 0) {
+                mistakesHtml = `
+                    <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                        <div class="text-2xl mb-1">🎉</div>
+                        <h3 class="font-bold text-emerald-900 text-base">Zero Mistakes Recorded!</h3>
+                        <p class="text-sm text-emerald-800 mt-1">
+                            You got every single checked question right (${totalCorrect}/${totalChecked}).
+                            ${totalUnanswered > 0 ? `You still have ${totalUnanswered} unanswered question(s) remaining.` : "Incredible mastery of 'would rather'!"}
+                        </p>
+                    </div>
+                `;
+            } else if (mistakes.length === 0 && totalChecked === 0) {
+                mistakesHtml = `
+                    <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 text-center text-amber-900 text-sm">
+                        You haven't checked any answers yet! Click <strong>"Check Answer"</strong> on the exercises above, then generate your report.
+                    </div>
+                `;
+            } else {
+                mistakesHtml = `
+                    <div class="mt-6">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            Detailed Mistake Log (${mistakes.length} ${mistakes.length === 1 ? "Error" : "Errors"})
+                        </h3>
+                        <div class="space-y-3">
+                            ${mistakes.map(m => `
+                                <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 text-sm">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200">
+                                            ${m.task} &bull; #${m.num}
+                                        </span>
+                                    </div>
+                                    <p class="text-slate-700 italic mb-2">"${m.context}"</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2 text-xs sm:text-sm">
+                                        <div class="p-2.5 rounded-lg bg-white border border-rose-200">
+                                            <span class="font-semibold text-rose-700 block text-xs">Your Answer:</span>
+                                            <span class="text-rose-900 line-through">${m.userAnswer}</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                                            <span class="font-semibold text-emerald-700 block text-xs">Correct Answer:</span>
+                                            <span class="text-emerald-950 font-semibold">${m.correctAnswer}</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-700 bg-white/80 p-2.5 rounded-lg border border-slate-200/70">
+                                        <strong class="text-slate-900">Rule:</strong> ${m.explanation}
+                                    </p>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+            }
+
+            reportOutput.innerHTML = `
+                <div class="fade-in">
+                    <!-- Score Summary Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        <div class="p-4 rounded-xl bg-brand-900 text-white border border-brand-700 text-center shadow-sm">
+                            <span class="text-xs font-semibold text-brand-200 uppercase">Overall Score</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${totalCorrect} / 90</div>
+                            <span class="text-xs font-bold text-brand-400">${overallScorePct}% Mastery</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-50/80 border border-brand-200 text-center">
+                            <span class="text-xs font-semibold text-brand-600 uppercase">Task 1 (MCQ)</span>
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand-900 mt-1">${s1.correct} / 30</div>
+                            <span class="text-xs text-slate-600">${s1.wrong} wrong, ${s1.unanswered} left</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-50/80 border border-brand-200 text-center">
+                            <span class="text-xs font-semibold text-brand-600 uppercase">Task 2 (Brackets)</span>
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand-900 mt-1">${s2.correct} / 30</div>
+                            <span class="text-xs text-slate-600">${s2.wrong} wrong, ${s2.unanswered} left</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-50/80 border border-brand-200 text-center">
+                            <span class="text-xs font-semibold text-brand-600 uppercase">Task 3 (Paraphrase)</span>
+                            <div class="text-xl sm:text-2xl font-extrabold text-brand-900 mt-1">${s3.correct} / 30</div>
+                            <span class="text-xs text-slate-600">${s3.wrong} wrong, ${s3.unanswered} left</span>
+                        </div>
+                    </div>
+
+                    ${mistakesHtml}
+                </div>
+            `;
+        }
+
+        // Reset Everything
+        function resetAllProgress() {
+            state.task1 = {};
+            state.task2 = {};
+            state.task3 = {};
+            renderTask1();
+            renderTask2();
+            renderTask3();
+            updateDashboardStats();
+            document.getElementById("report-output").innerHTML = `
+                <div class="text-center py-8 px-4 bg-brand-50/60 rounded-xl border border-dashed border-brand-200 text-slate-600 text-sm">
+                    Progress reset! Complete the exercises above and click <strong>"Generate Final Report"</strong> to see your diagnostic summary.
+                </div>
+            `;
+        }
+
+        // Initialize Tabs & Event Listeners on Window Load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderTask1();
+            renderTask2();
+            renderTask3();
+            updateDashboardStats();
+
+            // Cheat sheet toggle
+            const toggleBtn = document.getElementById("toggle-cheat-sheet");
+            const cheatBody = document.getElementById("cheat-sheet-body");
+            const cheatArrow = document.getElementById("cheat-sheet-arrow");
+            toggleBtn.addEventListener("click", () => {
+                const isHidden = cheatBody.classList.contains("hidden");
+                cheatBody.classList.toggle("hidden");
+                cheatArrow.textContent = isHidden ? "Hide ▲" : "Show ▼";
+            });
+
+            // Task Tabs switching
+            const tabBtns = document.querySelectorAll(".tab-btn");
+            const sections = {
+                task1: document.getElementById("section-task1"),
+                task2: document.getElementById("section-task2"),
+                task3: document.getElementById("section-task3")
+            };
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const target = btn.getAttribute("data-tab");
+
+                    // Update active tab styling
+                    tabBtns.forEach(b => {
+                        b.classList.remove("bg-brand-600", "text-white", "shadow-sm");
+                        b.classList.add("text-brand-900", "hover:bg-brand-50");
+                    });
+                    btn.classList.add("bg-brand-600", "text-white", "shadow-sm");
+                    btn.classList.remove("text-brand-900", "hover:bg-brand-50");
+
+                    // Toggle sections visibility
+                    if (target === "all") {
+                        Object.values(sections).forEach(sec => sec.classList.remove("hidden"));
+                    } else {
+                        Object.entries(sections).forEach(([key, sec]) => {
+                            if (key === target) sec.classList.remove("hidden");
+                            else sec.classList.add("hidden");
+                        });
+                    }
+                });
+            });
+
+            // Report & Reset buttons
+            document.getElementById("btn-generate-report").addEventListener("click", generateFinalReport);
+
+            const resetBox = document.getElementById("reset-confirm-box");
+            document.getElementById("btn-reset-all").addEventListener("click", () => {
+                resetBox.classList.remove("hidden");
+            });
+            document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+                resetBox.classList.add("hidden");
+            });
+            document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+                resetAllProgress();
+                resetBox.classList.add("hidden");
+            });
+        });
+    </script>
+</body>
+</html>

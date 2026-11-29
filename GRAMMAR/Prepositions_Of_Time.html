@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prepositions of Time — Interactive Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --winter-bg: #EAF2F8;
+      --winter-mid: #D6E6F2;
+      --winter-border: #A9C8E2;
+      --navy-primary: #1B365D;
+      --navy-deep: #102442;
+      --slate-muted: #516885;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #EAF2F8 0%, #D6E6F2 100%);
+      color: #102442;
+    }
+
+    /* Scandinavian Frosted Card */
+    .scandi-card {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid #A9C8E2;
+      box-shadow: 0 4px 18px -4px rgba(27, 54, 93, 0.08);
+    }
+
+    /* Real Student Photo Background Frames with Winter-Blue Duotone Tint */
+    .student-bg-frame {
+      position: absolute;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 40px -12px rgba(27, 54, 93, 0.18);
+      opacity: 0.24;
+      background-color: #1B365D;
+    }
+
+    .student-bg-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(35%) contrast(1.04) brightness(1.03);
+      mix-blend-mode: luminosity;
+    }
+
+    .student-bg-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(27, 54, 93, 0.35), rgba(169, 200, 226, 0.45));
+      pointer-events: none;
+    }
+
+    /* Task 1 Sentence Option Styling */
+    .option-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #D6E6F2;
+      background-color: #F7FBFE;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-card:hover {
+      border-color: #1B365D;
+      background-color: #EAF2F8;
+    }
+
+    .option-card.selected {
+      border-color: #1B365D;
+      background-color: #D6E6F2;
+      font-weight: 600;
+    }
+
+    .option-card.option-correct {
+      border-color: #15803d;
+      background-color: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-card.option-incorrect {
+      border-color: #b91c1c;
+      background-color: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .tick-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #516885;
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      font-size: 14px;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .option-card.selected .tick-box {
+      border-color: #1B365D;
+      background-color: #1B365D;
+      color: #FFFFFF;
+    }
+
+    .option-card.option-correct .tick-box {
+      border-color: #15803d;
+      background-color: #15803d;
+      color: #FFFFFF;
+    }
+
+    .option-card.option-incorrect .tick-box {
+      border-color: #b91c1c;
+      background-color: #b91c1c;
+      color: #FFFFFF;
+    }
+
+    /* Task 2 Inline Preposition Dropdown */
+    .prep-select {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-block;
+      min-width: 78px;
+      padding: 3px 28px 3px 12px;
+      margin: 2px 4px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1B365D;
+      background-color: #EAF2F8;
+      border: 1.5px solid #1B365D;
+      border-radius: 10px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231B365D'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      background-size: 16px 16px;
+      transition: all 0.18s ease;
+    }
+
+    .prep-select:focus {
+      outline: none;
+      background-color: #D6E6F2;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.18);
+    }
+
+    .prep-select.select-correct {
+      border-color: #15803d;
+      background-color: #dcfce7;
+      color: #14532d;
+    }
+
+    .prep-select.select-incorrect {
+      border-color: #b91c1c;
+      background-color: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .explanation-panel {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .scandi-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Fixed Scandinavian Background Layer: Real Photographic Images of Students Studying -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none no-print">
+    <!-- Top Left: Student Writing Notes & Reading in a Library -->
+    <div class="student-bg-frame top-20 -left-8 w-64 h-48 sm:w-80 sm:h-60 -rotate-3">
+      <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Top Right: University Students Collaborating with Books & Laptop -->
+    <div class="student-bg-frame hidden md:block top-24 -right-6 w-72 h-52 lg:w-80 lg:h-60 rotate-3">
+      <img
+        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Bottom Left: Student Studying with Textbooks at Desk -->
+    <div class="student-bg-frame hidden md:block bottom-10 -left-6 w-72 h-52 lg:w-80 lg:h-60 rotate-2">
+      <img
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Bottom Right: Students Studying Together on Campus -->
+    <div class="student-bg-frame bottom-6 -right-8 w-64 h-48 sm:w-80 sm:h-60 -rotate-2">
+      <img
+        src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+  </div>
+
+  <!-- Navy Blue Sticky Header -->
+  <header class="bg-[#1B365D] text-white border-b-4 border-[#A9C8E2] sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white text-[#1B365D] font-extrabold text-sm shadow-xs">EN</span>
+          <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">Prepositions of Time: at, in, on, or —</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[#D6E6F2] mt-1">Complete both 30-sentence tasks, check your answers individually, and generate your final mistake report.</p>
+      </div>
+
+      <!-- Live Score & Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 bg-[#102442] border border-[#A9C8E2]/50 px-3.5 py-1.5 rounded-full">
+          <span class="text-xs font-semibold text-[#A9C8E2] uppercase tracking-wider">Score</span>
+          <span id="liveScoreDisplay" class="text-sm font-bold text-white">0 / 60</span>
+        </div>
+        <button
+          type="button"
+          onclick="generateFullReport(true)"
+          class="px-3.5 py-1.5 rounded-full bg-[#EAF2F8] hover:bg-white text-[#1B365D] text-xs font-bold transition cursor-pointer shadow-xs"
+        >
+          Finish &amp; Report
+        </button>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-[#A9C8E2]/50 text-xs font-semibold transition cursor-pointer"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Scandinavian Grammar Reference Card -->
+    <section class="scandi-card rounded-2xl p-5 sm:p-6 mb-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-xs font-extrabold uppercase tracking-widest text-[#1B365D]">Scandinavian Grammar Guide — Prepositions of Time</h2>
+        <span class="text-xs font-medium text-[#516885]">Click <strong>Check</strong> after each sentence for instant rules</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+        <div class="bg-[#EAF2F8] rounded-xl p-3.5 border border-[#D6E6F2]">
+          <div class="font-extrabold text-[#1B365D] text-base mb-1">AT</div>
+          <p class="text-[#102442]/85 leading-relaxed">Exact clock times (<em>at 5 o'clock, at 8 am</em>), meal times (<em>at lunchtime</em>), and specific points or holiday periods (<em>at night, at midnight, at sunset, at Christmas, at New Year, at the time</em>).</p>
+        </div>
+        <div class="bg-[#EAF2F8] rounded-xl p-3.5 border border-[#D6E6F2]">
+          <div class="font-extrabold text-[#1B365D] text-base mb-1">ON</div>
+          <p class="text-[#102442]/85 leading-relaxed">Days of the week (<em>on Wednesday, on Monday mornings</em>), specific calendar dates (<em>on February the 13th, on the 4th of March</em>), and named special days (<em>on Christmas Day, on my birthday</em>).</p>
+        </div>
+        <div class="bg-[#EAF2F8] rounded-xl p-3.5 border border-[#D6E6F2]">
+          <div class="font-extrabold text-[#1B365D] text-base mb-1">IN</div>
+          <p class="text-[#102442]/85 leading-relaxed">Months (<em>in January, in October</em>), seasons (<em>in the summer</em>), years (<em>in 2001</em>), decades &amp; centuries (<em>in the 1960s, in the 16th century</em>), and parts of the day (<em>in the morning, in the afternoon</em>).</p>
+        </div>
+        <div class="bg-[#1B365D] text-white rounded-xl p-3.5 border border-[#102442]">
+          <div class="font-extrabold text-[#A9C8E2] text-base mb-1">— (NO PREPOSITION)</div>
+          <p class="text-[#EAF2F8] leading-relaxed">Do <strong>not</strong> use <em>at, in,</em> or <em>on</em> before <strong>this, last, next, every, tomorrow,</strong> or <strong>yesterday</strong> (<em>this day, last week, next month, this year, last Wednesday, next Tuesday, tomorrow morning</em>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Navigation Pills -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#task1Section" class="px-4 py-2 rounded-xl bg-[#1B365D] text-white text-xs sm:text-sm font-semibold hover:bg-[#102442] transition shadow-xs">
+          Task 1: Choose the Correct Sentence (30)
+        </a>
+        <a href="#task2Section" class="px-4 py-2 rounded-xl bg-white text-[#1B365D] border border-[#A9C8E2] text-xs sm:text-sm font-semibold hover:bg-[#EAF2F8] transition shadow-xs">
+          Task 2: Fill in at, in, on, or — (30)
+        </a>
+      </div>
+      <div class="text-xs font-semibold text-[#516885]">
+        Task 1: <span id="task1ScorePill" class="text-[#1B365D] font-bold">0/30</span> &nbsp;|&nbsp; Task 2: <span id="task2ScorePill" class="text-[#1B365D] font-bold">0/30</span>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TASK 1: SENTENCE COMPARISON (30 SENTENCES)                -->
+    <!-- ========================================================= -->
+    <section id="task1Section" class="mb-10 scroll-mt-24">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 1 • 30 Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Tick the Sentence with the Correct Grammar</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Select the correct option, then click Check</span>
+        </div>
+      </div>
+
+      <div id="task1Container" class="space-y-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TASK 2: FILL IN THE PREPOSITION (30 SENTENCES)            -->
+    <!-- ========================================================= -->
+    <section id="task2Section" class="mb-10 scroll-mt-24">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 2 • 30 Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Choose the Correct Preposition: 'at', 'in', 'on', or '—' (No Preposition)</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Select each preposition, then click Check</span>
+        </div>
+      </div>
+
+      <div id="task2Container" class="space-y-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- END-OF-WORKSHEET CONTROL & REPORT GENERATOR               -->
+    <!-- ========================================================= -->
+    <section class="scandi-card rounded-2xl p-5 sm:p-6 mb-8 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[#1B365D]">Ready to Review Your Performance?</h2>
+          <p class="text-xs sm:text-sm text-[#516885] mt-0.5">
+            Click below to check all 60 sentences and generate a complete report of any mistakes with their correct answers.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-5 py-2.5 rounded-xl border border-[#1B365D] bg-white text-[#1B365D] font-semibold text-sm hover:bg-[#EAF2F8] transition cursor-pointer"
+          >
+            Reset Worksheet
+          </button>
+          <button
+            type="button"
+            onclick="generateFullReport(true)"
+            class="px-6 py-2.5 rounded-xl bg-[#1B365D] text-white font-bold text-sm shadow-sm hover:bg-[#102442] transition cursor-pointer flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd" />
+            </svg>
+            Check All &amp; Generate Report
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- FINAL MISTAKE & ANSWER REPORT SECTION                     -->
+    <!-- ========================================================= -->
+    <section id="finalReportSection" class="hidden scandi-card rounded-2xl p-5 sm:p-7 mb-10 border-2 border-[#1B365D]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D6E6F2]">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#1B365D] bg-[#EAF2F8] px-3 py-1 rounded-full mb-2">Student Assessment Report</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#102442]">Worksheet Summary &amp; Mistake Review</h2>
+          <p id="reportTimestamp" class="text-xs text-[#516885] mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="copyReportText()"
+            class="px-4 py-2 rounded-xl bg-[#EAF2F8] hover:bg-[#D6E6F2] text-[#1B365D] border border-[#A9C8E2] text-xs font-bold transition cursor-pointer"
+          >
+            Copy Report
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#102442] text-white text-xs font-bold transition cursor-pointer"
+          >
+            Print Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast message for Copy Report -->
+      <div id="copyToast" class="hidden mt-3 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold">
+        Report summary copied to clipboard!
+      </div>
+
+      <!-- Score Breakdown Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="bg-[#1B365D] text-white rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#A9C8E2]">Total Score</div>
+          <div id="reportTotalScore" class="text-2xl sm:text-3xl font-extrabold mt-1">0 / 60 (0%)</div>
+          <div id="reportGradeLabel" class="text-xs text-[#D6E6F2] mt-1"></div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 1 (Sentence Choice)</div>
+          <div id="reportTask1Score" class="text-2xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">Grammar comparison items</div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 2 (Preposition Gaps)</div>
+          <div id="reportTask2Score" class="text-2xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">at, in, on, or no preposition</div>
+        </div>
+      </div>
+
+      <!-- Mistakes List Container -->
+      <div id="mistakesContainer">
+        <!-- Dynamically populated with all mistakes and correct answers -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-[#516885] font-medium no-print">
+    English Grammar Practice — Prepositions of Time (at, in, on, or no preposition)
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-[#102442]/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#A9C8E2]">
+      <h3 class="text-lg font-bold text-[#102442]">Reset Entire Worksheet?</h3>
+      <p class="text-sm text-[#516885] mt-1.5">This will clear all 60 answers, reset your score to zero, and hide the final report. Do you want to continue?</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-[#1B365D] text-white text-sm font-semibold hover:bg-[#102442] cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * TASK 1 DATA: 30 SENTENCE-PAIR ITEMS (Inspired by Adventure Time PDF +
+     * expanded with this/last/next + day/week/month/year expressions)
+     * =========================================================================
+     */
+    const task1Data = [
+      {
+        options: [
+          "I arrived with a backpack on 5 o'clock.",
+          "I arrived with a backpack at 5 o'clock."
+        ],
+        correctIndex: 1,
+        explanation: "Use <strong>at</strong> with exact clock times (<em>at 5 o'clock</em>)."
+      },
+      {
+        options: [
+          "You liked the camp at October.",
+          "You liked the camp in October."
+        ],
+        correctIndex: 1,
+        explanation: "Use <strong>in</strong> with months of the year (<em>in October</em>)."
+      },
+      {
+        options: [
+          "He had a challenge on Wednesday.",
+          "He had a challenge at Wednesday."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>on</strong> with specific days of the week (<em>on Wednesday</em>)."
+      },
+      {
+        options: [
+          "She had faith at the time.",
+          "She had faith in the time."
+        ],
+        correctIndex: 0,
+        explanation: "The fixed expression is <strong>at the time</strong> (meaning at that particular moment in the past)."
+      },
+      {
+        options: [
+          "We were in the forest in the afternoon.",
+          "We were in the forest at the afternoon."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>in</strong> with general parts of the day (<em>in the morning, in the afternoon, in the evening</em>)."
+      },
+      {
+        options: [
+          "Oliver lent me his guidebook on Thursday.",
+          "Oliver lent me his guidebook in Thursday."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>on</strong> with days of the week (<em>on Thursday</em>)."
+      },
+      {
+        options: [
+          "You admired the nature at sunset.",
+          "You admired the nature on sunset."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>at</strong> with specific points of the day such as <em>at sunset, at sunrise, at dawn,</em> and <em>at noon</em>."
+      },
+      {
+        options: [
+          "I was at a river at December.",
+          "I was at a river in December."
+        ],
+        correctIndex: 1,
+        explanation: "Use <strong>in</strong> with months (<em>in December</em>)."
+      },
+      {
+        options: [
+          "She was concerned about safety at Friday.",
+          "She was concerned about safety on Friday."
+        ],
+        correctIndex: 1,
+        explanation: "Use <strong>on</strong> with days of the week (<em>on Friday</em>)."
+      },
+      {
+        options: [
+          "He stared at the sky on midnight.",
+          "He stared at the sky at midnight."
+        ],
+        correctIndex: 1,
+        explanation: "Use <strong>at</strong> with <em>midnight</em> and <em>night</em> (<em>at midnight</em>)."
+      },
+      {
+        options: [
+          "They waited for the sunrise in the morning.",
+          "They waited for the sunrise at the morning."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>in</strong> with <em>the morning</em> (<em>in the morning</em>)."
+      },
+      {
+        options: [
+          "Olivia talked about enjoying her youth on Saturday.",
+          "Olivia talked about enjoying her youth at Saturday."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>on</strong> with days of the week (<em>on Saturday</em>)."
+      },
+      {
+        options: [
+          "We are going hiking in this weekend.",
+          "We are going hiking this weekend."
+        ],
+        correctIndex: 1,
+        explanation: "Do <strong>not</strong> use a preposition before <strong>this</strong> (say <em>this weekend</em>, not <em>in this weekend</em>)."
+      },
+      {
+        options: [
+          "Our hiking club climbed the mountain last year.",
+          "Our hiking club climbed the mountain in last year."
+        ],
+        correctIndex: 0,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>last year</strong> (say <em>last year</em>)."
+      },
+      {
+        options: [
+          "The campers will return to the valley on next week.",
+          "The campers will return to the valley next week."
+        ],
+        correctIndex: 1,
+        explanation: "Do <strong>not</strong> use <em>on</em> before <strong>next week</strong> (say <em>next week</em>)."
+      },
+      {
+        options: [
+          "I have never felt so peaceful on this day.",
+          "I have never felt so peaceful this day."
+        ],
+        correctIndex: 1,
+        explanation: "Time expressions starting with <strong>this</strong> (<em>this day, this week, this month, this year</em>) take <strong>no preposition</strong>."
+      },
+      {
+        options: [
+          "We explored the northern lakes last month.",
+          "We explored the northern lakes in last month."
+        ],
+        correctIndex: 0,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>last month</strong>."
+      },
+      {
+        options: [
+          "They plan to visit Norway in next year.",
+          "They plan to visit Norway next year."
+        ],
+        correctIndex: 1,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>next year</strong>."
+      },
+      {
+        options: [
+          "The expedition team reached the base camp on 14 July.",
+          "The expedition team reached the base camp in 14 July."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>on</strong> with specific calendar dates (<em>on 14 July</em>)."
+      },
+      {
+        options: [
+          "Wildflowers bloom across the valley in spring.",
+          "Wildflowers bloom across the valley on spring."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>in</strong> with seasons of the year (<em>in spring, in summer, in autumn, in winter</em>)."
+      },
+      {
+        options: [
+          "The mountain shelter closes at night.",
+          "The mountain shelter closes in night."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>at</strong> with <em>night</em> when speaking generally (<em>at night</em>)."
+      },
+      {
+        options: [
+          "She finished writing her travel journal this month.",
+          "She finished writing her travel journal in this month."
+        ],
+        correctIndex: 0,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>this month</strong>."
+      },
+      {
+        options: [
+          "A heavy snowstorm blocked the road on last day of our trip.",
+          "A heavy snowstorm blocked the road last day of our trip."
+        ],
+        correctIndex: 1,
+        explanation: "When using <strong>last</strong> directly with a time unit (<em>last day, last week, last month, last year</em>), omit the preposition."
+      },
+      {
+        options: [
+          "Our guide will check the weather forecast next day.",
+          "Our guide will check the weather forecast on next day."
+        ],
+        correctIndex: 0,
+        explanation: "Time expressions with <strong>next</strong> (<em>next day, next week, next month, next year</em>) do <strong>not</strong> take a preposition."
+      },
+      {
+        options: [
+          "The first national park was established in the 19th century.",
+          "The first national park was established on the 19th century."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>in</strong> with centuries (<em>in the 19th century</em>)."
+      },
+      {
+        options: [
+          "We always light the campfire at dusk.",
+          "We always light the campfire in dusk."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>at</strong> with exact moments of transition in the day (<em>at dawn, at dusk, at sunset</em>)."
+      },
+      {
+        options: [
+          "My boots dried completely in this week.",
+          "My boots dried completely this week."
+        ],
+        correctIndex: 1,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>this week</strong>."
+      },
+      {
+        options: [
+          "We packed our rucksacks on Sunday morning.",
+          "We packed our rucksacks in Sunday morning."
+        ],
+        correctIndex: 0,
+        explanation: "When a part of the day is combined with a specific day of the week (<em>Sunday morning</em>), use <strong>on</strong>."
+      },
+      {
+        options: [
+          "The pine forest looked magical in 2022.",
+          "The pine forest looked magical on 2022."
+        ],
+        correctIndex: 0,
+        explanation: "Use <strong>in</strong> with years (<em>in 2022</em>)."
+      },
+      {
+        options: [
+          "I bought a new compass in last week.",
+          "I bought a new compass last week."
+        ],
+        correctIndex: 1,
+        explanation: "Do <strong>not</strong> use <em>in</em> before <strong>last week</strong>."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * TASK 2 DATA: 30 FILL-IN-THE-BLANK ITEMS ('at', 'in', 'on', or '—')
+     * Includes all 20 unique items from Perfect English Grammar PDF + 10
+     * completely distinct items practicing this/last/next + day/week/month/year
+     * =========================================================================
+     */
+    const task2Data = [
+      {
+        segments: [
+          "Lucy is arriving ",
+          { id: "t2_1_a", answer: "on" },
+          " February the 13th ",
+          { id: "t2_1_b", answer: "at" },
+          " 8 o'clock ",
+          { id: "t2_1_c", answer: "in" },
+          " the morning."
+        ],
+        explanation: "Use <strong>on</strong> for a specific date (<em>February the 13th</em>), <strong>at</strong> for an exact clock time (<em>8 o'clock</em>), and <strong>in</strong> for a part of the day (<em>the morning</em>)."
+      },
+      {
+        segments: [
+          "The weather is often terrible in London ",
+          { id: "t2_2_a", answer: "in" },
+          " January."
+        ],
+        explanation: "Use <strong>in</strong> before months (<em>in January</em>)."
+      },
+      {
+        segments: [
+          "It's better to get a taxi if you are out alone ",
+          { id: "t2_3_a", answer: "at" },
+          " night."
+        ],
+        explanation: "Use <strong>at</strong> with <em>night</em> (<em>at night</em>)."
+      },
+      {
+        segments: [
+          "She got married ",
+          { id: "t2_4_a", answer: "in" },
+          " September."
+        ],
+        explanation: "Use <strong>in</strong> before months (<em>in September</em>)."
+      },
+      {
+        segments: [
+          "They usually go to the south of France ",
+          { id: "t2_5_a", answer: "in" },
+          " the summer."
+        ],
+        explanation: "Use <strong>in</strong> with seasons (<em>in the summer</em>)."
+      },
+      {
+        segments: [
+          "Columbus sailed to the Americas ",
+          { id: "t2_6_a", answer: "in" },
+          " the 16th century."
+        ],
+        explanation: "Use <strong>in</strong> with centuries (<em>in the 16th century</em>)."
+      },
+      {
+        segments: [
+          "The Beatles were popular ",
+          { id: "t2_7_a", answer: "in" },
+          " the 1960s."
+        ],
+        explanation: "Use <strong>in</strong> with decades (<em>in the 1960s</em>)."
+      },
+      {
+        segments: [
+          "I graduated from university ",
+          { id: "t2_8_a", answer: "in" },
+          " 2001."
+        ],
+        explanation: "Use <strong>in</strong> with years (<em>in 2001</em>)."
+      },
+      {
+        segments: [
+          "His birthday is ",
+          { id: "t2_9_a", answer: "in" },
+          " June."
+        ],
+        explanation: "Use <strong>in</strong> with months (<em>in June</em>)."
+      },
+      {
+        segments: [
+          "I usually go to my parents' house ",
+          { id: "t2_10_a", answer: "at" },
+          " Christmas. We eat turkey together ",
+          { id: "t2_10_b", answer: "on" },
+          " Christmas Day."
+        ],
+        explanation: "Use <strong>at</strong> for the general holiday season (<em>at Christmas</em>), but use <strong>on</strong> when the word <em>Day</em> is included (<em>on Christmas Day</em>)."
+      },
+      {
+        segments: [
+          "The train leaves ",
+          { id: "t2_11_a", answer: "—" },
+          " tomorrow morning ",
+          { id: "t2_11_b", answer: "at" },
+          " 8 am."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <em>tomorrow morning</em>, and use <strong>at</strong> before the clock time <em>8 am</em>."
+      },
+      {
+        segments: [
+          "I love going skiing ",
+          { id: "t2_12_a", answer: "in" },
+          " January."
+        ],
+        explanation: "Use <strong>in</strong> with months (<em>in January</em>)."
+      },
+      {
+        segments: [
+          "We met at the restaurant ",
+          { id: "t2_13_a", answer: "at" },
+          " 8 pm."
+        ],
+        explanation: "Use <strong>at</strong> with exact clock times (<em>at 8 pm</em>)."
+      },
+      {
+        segments: [
+          "The class is ",
+          { id: "t2_14_a", answer: "at" },
+          " 9 am ",
+          { id: "t2_14_b", answer: "on" },
+          " Monday mornings."
+        ],
+        explanation: "Use <strong>at</strong> with clock times (<em>at 9 am</em>), and use <strong>on</strong> when a day of the week is named (<em>on Monday mornings</em>)."
+      },
+      {
+        segments: [
+          "I like to drink coffee ",
+          { id: "t2_15_a", answer: "in" },
+          " the morning and tea ",
+          { id: "t2_15_b", answer: "in" },
+          " the afternoon."
+        ],
+        explanation: "Use <strong>in</strong> with parts of the day (<em>in the morning</em> and <em>in the afternoon</em>)."
+      },
+      {
+        segments: [
+          "We went out for dinner ",
+          { id: "t2_16_a", answer: "—" },
+          " last Wednesday."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before expressions beginning with <strong>last</strong> (<em>last Wednesday</em>)."
+      },
+      {
+        segments: [
+          "She left London ",
+          { id: "t2_17_a", answer: "on" },
+          " the 4th of March."
+        ],
+        explanation: "Use <strong>on</strong> with specific dates (<em>on the 4th of March</em>)."
+      },
+      {
+        segments: [
+          "I had a party ",
+          { id: "t2_18_a", answer: "on" },
+          " my birthday."
+        ],
+        explanation: "Use <strong>on</strong> with specific special days (<em>on my birthday</em>)."
+      },
+      {
+        segments: [
+          "Lucy went to New York ",
+          { id: "t2_19_a", answer: "at" },
+          " New Year."
+        ],
+        explanation: "In British English, use <strong>at</strong> for the holiday period <em>at New Year</em> (whereas <em>on New Year's Day</em> takes <em>on</em>)."
+      },
+      {
+        segments: [
+          "We're meeting ",
+          { id: "t2_20_a", answer: "at" },
+          " lunchtime ",
+          { id: "t2_20_b", answer: "—" },
+          " next Tuesday."
+        ],
+        explanation: "Use <strong>at</strong> with meal times (<em>at lunchtime</em>), and <strong>— (no preposition)</strong> before <strong>next</strong> (<em>next Tuesday</em>)."
+      },
+      {
+        segments: [
+          "Our university seminar begins ",
+          { id: "t2_21_a", answer: "—" },
+          " next week, specifically ",
+          { id: "t2_21_b", answer: "on" },
+          " Monday."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>next week</strong>, and use <strong>on</strong> before a specific day of the week (<em>on Monday</em>)."
+      },
+      {
+        segments: [
+          "I attended three grammar lectures ",
+          { id: "t2_22_a", answer: "—" },
+          " last month."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before time expressions with <strong>last</strong> (<em>last month</em>)."
+      },
+      {
+        segments: [
+          "Our department is launching an international exchange ",
+          { id: "t2_23_a", answer: "—" },
+          " this year."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before time expressions with <strong>this</strong> (<em>this year</em>)."
+      },
+      {
+        segments: [
+          "They relocated to Copenhagen ",
+          { id: "t2_24_a", answer: "—" },
+          " last year ",
+          { id: "t2_24_b", answer: "in" },
+          " August."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>last year</strong>, and use <strong>in</strong> before the month <em>August</em>."
+      },
+      {
+        segments: [
+          "Are you submitting your dissertation ",
+          { id: "t2_25_a", answer: "—" },
+          " this week or ",
+          { id: "t2_25_b", answer: "—" },
+          " next month?"
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before both <strong>this week</strong> and <strong>next month</strong>."
+      },
+      {
+        segments: [
+          "The central library stays open until 10 pm ",
+          { id: "t2_26_a", answer: "—" },
+          " this day."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>this day</strong>."
+      },
+      {
+        segments: [
+          "We arrived in Helsinki ",
+          { id: "t2_27_a", answer: "—" },
+          " last week and checked in ",
+          { id: "t2_27_b", answer: "at" },
+          " noon."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>last week</strong>, and use <strong>at</strong> before <em>noon</em>."
+      },
+      {
+        segments: [
+          "My cousin is defending her thesis ",
+          { id: "t2_28_a", answer: "—" },
+          " next year ",
+          { id: "t2_28_b", answer: "in" },
+          " May."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>next year</strong>, and use <strong>in</strong> before the month <em>May</em>."
+      },
+      {
+        segments: [
+          "Our study group plans to finish the syllabus ",
+          { id: "t2_29_a", answer: "—" },
+          " this month ",
+          { id: "t2_29_b", answer: "on" },
+          " Thursday."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>this month</strong>, and use <strong>on</strong> before <em>Thursday</em>."
+      },
+      {
+        segments: [
+          "The photography exhibition closes ",
+          { id: "t2_30_a", answer: "—" },
+          " next day ",
+          { id: "t2_30_b", answer: "at" },
+          " 6 pm."
+        ],
+        explanation: "Use <strong>— (no preposition)</strong> before <strong>next day</strong>, and use <strong>at</strong> before the exact clock time <em>6 pm</em>."
+      }
+    ];
+
+    // State storage
+    const task1Selections = new Array(task1Data.length).fill(null);
+    const task1CheckedState = new Array(task1Data.length).fill(null); // null | true | false
+    const task2CheckedState = new Array(task2Data.length).fill(null); // null | true | false
+
+    /**
+     * Updates the top live score counters for Task 1, Task 2, and Total (out of 60)
+     */
+    function updateAllScoreCounters() {
+      const t1Correct = task1CheckedState.filter(v => v === true).length;
+      const t2Correct = task2CheckedState.filter(v => v === true).length;
+      const total = t1Correct + t2Correct;
+
+      document.getElementById("task1ScorePill").textContent = `${t1Correct}/30`;
+      document.getElementById("task2ScorePill").textContent = `${t2Correct}/30`;
+      document.getElementById("liveScoreDisplay").textContent = `${total} / 60`;
+    }
+
+    /**
+     * Renders Task 1 (30 Sentence Choice Cards)
+     */
+    function renderTask1() {
+      const container = document.getElementById("task1Container");
+      container.innerHTML = "";
+
+      task1Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t1_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        const optionsHtml = item.options
+          .map((optText, optIdx) => {
+            const letter = optIdx === 0 ? "A" : "B";
+            return `
+              <div
+                id="t1_opt_${idx}_${optIdx}"
+                role="button"
+                tabindex="0"
+                onclick="selectTask1Option(${idx}, ${optIdx})"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTask1Option(${idx}, ${optIdx});}"
+                class="option-card text-sm sm:text-base text-[#102442]"
+              >
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white border border-[#A9C8E2] text-xs font-bold text-[#1B365D] shrink-0">${letter}</span>
+                  <span>${optText}</span>
+                </div>
+                <span class="tick-box" aria-hidden="true">✓</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 space-y-2.5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                ${optionsHtml}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="checkTask1Item(${idx})"
+                    class="px-3.5 py-1 rounded-lg bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    Check
+                  </button>
+                  <span id="t1_status_${idx}" class="hidden items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+                    ✓ Correct!
+                  </span>
+                </div>
+              </div>
+
+              <!-- Mistake Explanation Panel -->
+              <div id="t1_exp_${idx}" class="hidden explanation-panel mt-2 pt-3 border-t border-red-200 bg-red-50/90 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800">
+                <div class="flex items-start gap-2.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs shrink-0 mt-0.5">!</span>
+                  <div class="space-y-1 flex-1">
+                    <div id="t1_exp_ans_${idx}" class="font-bold text-red-900"></div>
+                    <div class="text-slate-700 leading-relaxed">${item.explanation}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Handles selecting Option A or B in Task 1
+     */
+    function selectTask1Option(idx, optIdx) {
+      task1Selections[idx] = optIdx;
+      task1CheckedState[idx] = null;
+
+      const card = document.getElementById(`t1_card_${idx}`);
+      card.classList.remove("border-emerald-400", "border-red-300");
+
+      const statusBadge = document.getElementById(`t1_status_${idx}`);
+      statusBadge.classList.add("hidden");
+      statusBadge.classList.remove("inline-flex");
+
+      document.getElementById(`t1_exp_${idx}`).classList.add("hidden");
+
+      [0, 1].forEach(i => {
+        const optEl = document.getElementById(`t1_opt_${idx}_${i}`);
+        optEl.classList.remove("selected", "option-correct", "option-incorrect");
+        if (i === optIdx) {
+          optEl.classList.add("selected");
+        }
+      });
+
+      updateAllScoreCounters();
+    }
+
+    /**
+     * Checks a single Task 1 item
+     */
+    function checkTask1Item(idx) {
+      const item = task1Data[idx];
+      const chosen = task1Selections[idx];
+      const card = document.getElementById(`t1_card_${idx}`);
+      const statusBadge = document.getElementById(`t1_status_${idx}`);
+      const expBox = document.getElementById(`t1_exp_${idx}`);
+      const expAns = document.getElementById(`t1_exp_ans_${idx}`);
+
+      [0, 1].forEach(i => {
+        const optEl = document.getElementById(`t1_opt_${idx}_${i}`);
+        optEl.classList.remove("option-correct", "option-incorrect");
+      });
+
+      if (chosen === item.correctIndex) {
+        task1CheckedState[idx] = true;
+        document.getElementById(`t1_opt_${idx}_${chosen}`).classList.add("option-correct");
+        card.classList.remove("border-red-300");
+        card.classList.add("border-emerald-400");
+
+        expBox.classList.add("hidden");
+        statusBadge.classList.remove("hidden");
+        statusBadge.classList.add("inline-flex");
+      } else {
+        task1CheckedState[idx] = false;
+        if (chosen !== null) {
+          document.getElementById(`t1_opt_${idx}_${chosen}`).classList.add("option-incorrect");
+        }
+        card.classList.remove("border-emerald-400");
+        card.classList.add("border-red-300");
+
+        statusBadge.classList.add("hidden");
+        statusBadge.classList.remove("inline-flex");
+
+        const prefix = chosen === null ? "No option selected. " : "";
+        expAns.innerHTML = `${prefix}Correct sentence: “${item.options[item.correctIndex]}”`;
+        expBox.classList.remove("hidden");
+      }
+
+      updateAllScoreCounters();
+      return task1CheckedState[idx] === true;
+    }
+
+    /**
+     * Renders Task 2 (30 Preposition Dropdown Sentences)
+     */
+    function renderTask2() {
+      const container = document.getElementById("task2Container");
+      container.innerHTML = "";
+
+      task2Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t2_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        let sentenceHtml = "";
+        item.segments.forEach(seg => {
+          if (typeof seg === "string") {
+            sentenceHtml += seg;
+          } else {
+            sentenceHtml += `
+              <select
+                id="${seg.id}"
+                data-item-idx="${idx}"
+                aria-label="Choose preposition"
+                class="prep-select"
+              >
+                <option value="">choose</option>
+                <option value="at">at</option>
+                <option value="in">in</option>
+                <option value="on">on</option>
+                <option value="—">— (no preposition)</option>
+              </select>
+            `;
+          }
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-1">${idx + 1}</span>
+            <div class="flex-1 text-[#102442] text-sm sm:text-base leading-loose">
+              ${sentenceHtml}
+              <span class="inline-flex items-center gap-2 ml-2 align-middle">
+                <button
+                  type="button"
+                  onclick="checkTask2Item(${idx})"
+                  class="px-3.5 py-1 rounded-lg bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                >
+                  Check
+                </button>
+                <span id="t2_status_${idx}" class="hidden items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+                  ✓ Correct!
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Mistake Explanation Panel -->
+          <div id="t2_exp_${idx}" class="hidden explanation-panel mt-3 pt-3 border-t border-red-200 bg-red-50/90 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-100 text-red-700 font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div class="space-y-1 flex-1">
+                <div id="t2_exp_ans_${idx}" class="font-bold text-red-900"></div>
+                <div class="text-slate-700 leading-relaxed">${item.explanation}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Reset visual state whenever a student changes a dropdown selection
+      container.querySelectorAll(".prep-select").forEach(selectEl => {
+        const idx = Number(selectEl.dataset.itemIdx);
+        selectEl.addEventListener("change", () => {
+          selectEl.classList.remove("select-correct", "select-incorrect");
+          task2CheckedState[idx] = null;
+
+          const card = document.getElementById(`t2_card_${idx}`);
+          card.classList.remove("border-emerald-400", "border-red-300");
+
+          const statusBadge = document.getElementById(`t2_status_${idx}`);
+          statusBadge.classList.add("hidden");
+          statusBadge.classList.remove("inline-flex");
+
+          updateAllScoreCounters();
+        });
+      });
+    }
+
+    /**
+     * Formats preposition label cleanly for display in explanations and reports
+     */
+    function formatPrepDisplay(val) {
+      if (!val) return "(blank)";
+      if (val === "—") return "— (no preposition)";
+      return val;
+    }
+
+    /**
+     * Checks a single Task 2 item
+     */
+    function checkTask2Item(idx) {
+      const item = task2Data[idx];
+      const card = document.getElementById(`t2_card_${idx}`);
+      const statusBadge = document.getElementById(`t2_status_${idx}`);
+      const expBox = document.getElementById(`t2_exp_${idx}`);
+      const expAns = document.getElementById(`t2_exp_ans_${idx}`);
+
+      let hasMistake = false;
+      const expectedAnswers = [];
+
+      item.segments.forEach(seg => {
+        if (typeof seg === "object") {
+          const selectEl = document.getElementById(seg.id);
+          const userVal = selectEl.value;
+          selectEl.classList.remove("select-correct", "select-incorrect");
+
+          if (userVal === seg.answer) {
+            selectEl.classList.add("select-correct");
+          } else {
+            hasMistake = true;
+            selectEl.classList.add("select-incorrect");
+          }
+          expectedAnswers.push(formatPrepDisplay(seg.answer));
+        }
+      });
+
+      if (hasMistake) {
+        task2CheckedState[idx] = false;
+        card.classList.remove("border-emerald-400");
+        card.classList.add("border-red-300");
+
+        statusBadge.classList.add("hidden");
+        statusBadge.classList.remove("inline-flex");
+
+        const label = expectedAnswers.length > 1 ? "Correct answers (in order):" : "Correct answer:";
+        expAns.innerHTML = `${label} ${expectedAnswers.join(" , ")}`;
+        expBox.classList.remove("hidden");
+      } else {
+        task2CheckedState[idx] = true;
+        card.classList.remove("border-red-300");
+        card.classList.add("border-emerald-400");
+
+        expBox.classList.add("hidden");
+        statusBadge.classList.remove("hidden");
+        statusBadge.classList.add("inline-flex");
+      }
+
+      updateAllScoreCounters();
+      return !hasMistake;
+    }
+
+    /**
+     * Evaluates all 60 items and renders the comprehensive Mistake & Answer Report
+     */
+    function generateFullReport(scrollToReport = true) {
+      const mistakes = [];
+      let t1Correct = 0;
+      let t2Correct = 0;
+
+      // Evaluate all Task 1 items
+      task1Data.forEach((item, idx) => {
+        const isCorrect = checkTask1Item(idx);
+        if (isCorrect) {
+          t1Correct++;
+        } else {
+          const chosenIdx = task1Selections[idx];
+          const studentAns = chosenIdx !== null ? item.options[chosenIdx] : "No option selected";
+          const correctAns = item.options[item.correctIndex];
+          mistakes.push({
+            task: "Task 1",
+            number: idx + 1,
+            prompt: `${item.options[0]} / ${item.options[1]}`,
+            studentAnswer: studentAns,
+            correctAnswer: correctAns,
+            explanation: item.explanation
+          });
+        }
+      });
+
+      // Evaluate all Task 2 items
+      task2Data.forEach((item, idx) => {
+        const isCorrect = checkTask2Item(idx);
+        if (isCorrect) {
+          t2Correct++;
+        } else {
+          let sentenceTemplate = "";
+          const studentParts = [];
+          const correctParts = [];
+
+          item.segments.forEach(seg => {
+            if (typeof seg === "string") {
+              sentenceTemplate += seg;
+            } else {
+              const val = document.getElementById(seg.id).value;
+              sentenceTemplate += "[ ___ ]";
+              studentParts.push(formatPrepDisplay(val));
+              correctParts.push(formatPrepDisplay(seg.answer));
+            }
+          });
+
+          mistakes.push({
+            task: "Task 2",
+            number: idx + 1,
+            prompt: sentenceTemplate,
+            studentAnswer: studentParts.join(" , "),
+            correctAnswer: correctParts.join(" , "),
+            explanation: item.explanation
+          });
+        }
+      });
+
+      const totalCorrect = t1Correct + t2Correct;
+      const pct = Math.round((totalCorrect / 60) * 100);
+
+      document.getElementById("reportTotalScore").textContent = `${totalCorrect} / 60 (${pct}%)`;
+      document.getElementById("reportTask1Score").textContent = `${t1Correct} / 30`;
+      document.getElementById("reportTask2Score").textContent = `${t2Correct} / 30`;
+
+      const now = new Date();
+      document.getElementById("reportTimestamp").textContent = `Generated on ${now.toLocaleDateString()} at ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+      const gradeLabel = document.getElementById("reportGradeLabel");
+      if (totalCorrect === 60) {
+        gradeLabel.textContent = "Outstanding mastery! Zero mistakes across all 60 sentences.";
+      } else if (pct >= 80) {
+        gradeLabel.textContent = "Strong result! Review the items below to reach 100%.";
+      } else if (pct >= 60) {
+        gradeLabel.textContent = "Good progress. Focus on the rules in your mistake list below.";
+      } else {
+        gradeLabel.textContent = "Keep practicing! Study each explanation below and try again.";
+      }
+
+      const mistakesContainer = document.getElementById("mistakesContainer");
+
+      if (mistakes.length === 0) {
+        mistakesContainer.innerHTML = `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-600 text-white font-bold text-xl mb-2">✓</div>
+            <h3 class="text-lg font-extrabold text-emerald-900">Flawless Work! No Mistakes Found</h3>
+            <p class="text-sm text-emerald-800 mt-1">Every single sentence in Task 1 and Task 2 is completely correct.</p>
+          </div>
+        `;
+      } else {
+        const rowsHtml = mistakes
+          .map(m => `
+            <div class="rounded-xl border border-[#D6E6F2] bg-[#F8FBFE] p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#1B365D] text-white text-xs font-bold">${m.task} — #${m.number}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-[#102442]">${m.prompt}</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                <div class="bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-red-900">
+                  <span class="font-bold">Your answer:</span> ${m.studentAnswer}
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-emerald-900">
+                  <span class="font-bold">Correct answer:</span> ${m.correctAnswer}
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm text-[#516885] pt-0.5 leading-relaxed">
+                <span class="font-bold text-[#1B365D]">Rule:</span> ${m.explanation}
+              </div>
+            </div>
+          `)
+          .join("");
+
+        mistakesContainer.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-bold text-[#102442]">Mistakes to Review (${mistakes.length})</h3>
+            <span class="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-1 rounded-full">${mistakes.length} item${mistakes.length === 1 ? "" : "s"} missed</span>
+          </div>
+          <div class="space-y-3" id="reportPlainTextSource">
+            ${rowsHtml}
+          </div>
+        `;
+      }
+
+      const reportSection = document.getElementById("finalReportSection");
+      reportSection.classList.remove("hidden");
+
+      if (scrollToReport) {
+        reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /**
+     * Copies a clean plain-text summary of the report to the clipboard
+     */
+    function copyReportText() {
+      const totalText = document.getElementById("reportTotalScore").textContent;
+      const t1Text = document.getElementById("reportTask1Score").textContent;
+      const t2Text = document.getElementById("reportTask2Score").textContent;
+
+      let summary = `PREPOSITIONS OF TIME — STUDENT REPORT\n`;
+      summary += `Total Score: ${totalText}\n`;
+      summary += `Task 1: ${t1Text} | Task 2: ${t2Text}\n\n`;
+
+      const source = document.getElementById("reportPlainTextSource");
+      if (!source) {
+        summary += `No mistakes! Perfect score.\n`;
+      } else {
+        summary += `MISTAKES & CORRECT ANSWERS:\n`;
+        source.querySelectorAll(":scope > div").forEach(card => {
+          summary += `- ${card.innerText.replace(/\n+/g, " | ")}\n`;
+        });
+      }
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = summary;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      const toast = document.getElementById("copyToast");
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+
+    /**
+     * Reset Modal Controls
+     */
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      closeResetModal();
+      task1Selections.fill(null);
+      task1CheckedState.fill(null);
+      task2CheckedState.fill(null);
+
+      document.getElementById("finalReportSection").classList.add("hidden");
+      renderTask1();
+      renderTask2();
+      updateAllScoreCounters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize worksheet on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTask1();
+      renderTask2();
+      updateAllScoreCounters();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Present Simple &amp; Present Continuous — 120-Sentence Interactive Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --winter-bg: #EAF2F8;
+      --winter-mid: #D6E6F2;
+      --winter-border: #A9C8E2;
+      --navy-primary: #1B365D;
+      --navy-deep: #102442;
+      --slate-muted: #516885;
+      --correct-bg: #E8F6EF;
+      --correct-border: #1E7E4E;
+      --mistake-bg: #FDEDEC;
+      --mistake-border: #C0392B;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #EAF2F8 0%, #D6E6F2 100%);
+      color: #102442;
+    }
+
+    /* Scandinavian Frosted Card */
+    .scandi-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border: 1px solid #A9C8E2;
+      box-shadow: 0 4px 18px -4px rgba(27, 54, 93, 0.08);
+    }
+
+    /* Real Student Photo Background Frames with Winter-Blue Duotone Tint */
+    .student-bg-frame {
+      position: absolute;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 18px 40px -12px rgba(27, 54, 93, 0.18);
+      opacity: 0.22;
+      background-color: #1B365D;
+    }
+
+    .student-bg-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(35%) contrast(1.04) brightness(1.03);
+      mix-blend-mode: luminosity;
+    }
+
+    .student-bg-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(27, 54, 93, 0.35), rgba(169, 200, 226, 0.45));
+      pointer-events: none;
+    }
+
+    /* Solid-underline inline text input (zero ellipsis placeholders) */
+    .blank-input {
+      display: inline-block;
+      border: none;
+      border-bottom: 2px solid #1B365D;
+      background-color: #EAF2F8;
+      color: #102442;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 2px 10px;
+      margin: 2px 4px;
+      border-radius: 7px 7px 0 0;
+      transition: all 0.18s ease;
+      text-align: center;
+      min-width: 96px;
+      max-width: 100%;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      border-bottom-color: #102442;
+      background-color: #D6E6F2;
+      box-shadow: 0 2px 0 0 rgba(27, 54, 93, 0.25);
+    }
+
+    .blank-input.input-correct {
+      border-bottom-color: #1E7E4E;
+      background-color: #E8F6EF;
+      color: #145A32;
+    }
+
+    .blank-input.input-incorrect {
+      border-bottom-color: #C0392B;
+      background-color: #FDEDEC;
+      color: #78281F;
+    }
+
+    /* Full-width question input for Task 2 */
+    .question-input {
+      width: 100%;
+      border: 1.5px solid #A9C8E2;
+      border-bottom: 2.5px solid #1B365D;
+      background-color: #F7FBFE;
+      color: #102442;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .question-input:focus {
+      outline: none;
+      border-color: #1B365D;
+      background-color: #EAF2F8;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+    }
+
+    .question-input.input-correct {
+      border-color: #1E7E4E;
+      background-color: #E8F6EF;
+      color: #145A32;
+    }
+
+    .question-input.input-incorrect {
+      border-color: #C0392B;
+      background-color: #FDEDEC;
+      color: #78281F;
+    }
+
+    .prompt-pill {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1B365D;
+      background-color: #EAF2F8;
+      border: 1px solid #A9C8E2;
+      padding: 1px 9px;
+      border-radius: 9999px;
+      margin: 0 4px 0 1px;
+      white-space: nowrap;
+    }
+
+    /* Task 4 Interactive Checkbox Row */
+    .tick-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #A9C8E2;
+      background-color: #F7FBFE;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s ease;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1B365D;
+    }
+
+    .tick-label:hover {
+      background-color: #EAF2F8;
+      border-color: #1B365D;
+    }
+
+    .tick-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #1B365D;
+      cursor: pointer;
+    }
+
+    @keyframes slideReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .explanation-box {
+      animation: slideReveal 0.22s ease-out forwards;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .scandi-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Fixed Scandinavian Background Layer: Real Photographic Images of Students Studying -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none no-print">
+    <!-- Top Left: Student Writing Notes & Reading in a Library -->
+    <div class="student-bg-frame top-24 -left-8 w-64 h-48 sm:w-80 sm:h-60 -rotate-3">
+      <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Top Right: University Students Collaborating with Books & Laptop -->
+    <div class="student-bg-frame hidden md:block top-28 -right-6 w-72 h-52 lg:w-80 lg:h-60 rotate-3">
+      <img
+        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Bottom Left: Student Studying with Textbooks at Desk -->
+    <div class="student-bg-frame hidden md:block bottom-12 -left-6 w-72 h-52 lg:w-80 lg:h-60 rotate-2">
+      <img
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+
+    <!-- Bottom Right: Students Studying Together on Campus -->
+    <div class="student-bg-frame bottom-8 -right-8 w-64 h-48 sm:w-80 sm:h-60 -rotate-2">
+      <img
+        src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+        alt=""
+        onerror="this.parentElement.style.display='none'"
+      />
+    </div>
+  </div>
+
+  <!-- Navy Blue Sticky Header & Quick-Jump Bar -->
+  <header class="bg-[#1B365D] text-white border-b-4 border-[#A9C8E2] sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white text-[#1B365D] font-extrabold text-sm shadow-xs">EN</span>
+            <h1 class="text-base sm:text-xl font-bold text-white tracking-tight">Present Simple &amp; Present Continuous Mastery</h1>
+          </div>
+          <p class="text-xs text-[#D6E6F2] mt-0.5">120 unique sentences across 4 tasks • Check each sentence immediately or generate your full report at the end.</p>
+        </div>
+
+        <!-- Live Score & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 bg-[#102442] border border-[#A9C8E2]/50 px-3.5 py-1.5 rounded-full">
+            <span class="text-xs font-semibold text-[#A9C8E2] uppercase tracking-wider">Total Score</span>
+            <span id="liveTotalScore" class="text-sm font-extrabold text-white">0 / 120</span>
+          </div>
+          <button
+            type="button"
+            onclick="generateFullReport(true)"
+            class="px-3.5 py-1.5 rounded-full bg-[#EAF2F8] hover:bg-white text-[#1B365D] text-xs font-bold transition cursor-pointer shadow-xs"
+          >
+            Final Report
+          </button>
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-[#A9C8E2]/50 text-xs font-semibold transition cursor-pointer"
+          >
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- Task Quick-Jump Navigation Pills -->
+      <nav aria-label="Task navigation" class="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-white/15 text-xs">
+        <a href="#task1Section" class="px-3 py-1 rounded-lg bg-[#102442] hover:bg-white hover:text-[#1B365D] text-[#EAF2F8] font-semibold transition">
+          Task 1: Guided Tenses (<span id="navScore1">0/30</span>)
+        </a>
+        <a href="#task2Section" class="px-3 py-1 rounded-lg bg-[#102442] hover:bg-white hover:text-[#1B365D] text-[#EAF2F8] font-semibold transition">
+          Task 2: Bold-Word Questions (<span id="navScore2">0/30</span>)
+        </a>
+        <a href="#task3Section" class="px-3 py-1 rounded-lg bg-[#102442] hover:bg-white hover:text-[#1B365D] text-[#EAF2F8] font-semibold transition">
+          Task 3: Open Brackets (<span id="navScore3">0/30</span>)
+        </a>
+        <a href="#task4Section" class="px-3 py-1 rounded-lg bg-[#102442] hover:bg-white hover:text-[#1B365D] text-[#EAF2F8] font-semibold transition">
+          Task 4: Spot Correct Sentences (<span id="navScore4">0/30</span>)
+        </a>
+        <a href="#reportTriggerSection" class="px-3 py-1 rounded-lg bg-[#A9C8E2]/25 hover:bg-white hover:text-[#1B365D] text-white font-semibold transition ml-auto">
+          Jump to Report
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Worksheet Container -->
+  <main class="relative z-10 flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Scandinavian Grammar Quick-Reference Card -->
+    <section class="scandi-card rounded-2xl p-5 sm:p-6 mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <h2 class="text-xs font-extrabold uppercase tracking-widest text-[#1B365D]">Scandinavian Grammar Reference</h2>
+        <span class="text-xs font-medium text-[#516885]">Both full forms (<em>does not, is working</em>) and contractions (<em>doesn't, 's working</em>) are accepted</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <div class="bg-[#EAF2F8] rounded-xl p-4 border border-[#D6E6F2]">
+          <div class="font-extrabold text-[#1B365D] text-sm mb-1">Present Simple — V1 / V1+s (do / does)</div>
+          <p class="text-[#102442]/85 leading-relaxed">Habits and routines (<em>always, usually, twice a week, on Fridays</em>), permanent truths and facts, scheduled timetables (<em>the train leaves, the lecture begins</em>), and stative verbs (<em>know, believe, belong, prefer, understand, own, seem</em>).</p>
+        </div>
+        <div class="bg-[#EAF2F8] rounded-xl p-4 border border-[#D6E6F2]">
+          <div class="font-extrabold text-[#1B365D] text-sm mb-1">Present Continuous — am / is / are + V-ing</div>
+          <p class="text-[#102442]/85 leading-relaxed">Actions happening at the moment of speaking (<em>now, right now, Look!, Listen!</em>), temporary situations (<em>this week, this month, today</em>), changing trends (<em>increasingly, more and more</em>), definite personal arrangements, and repeated irritations with <em>always</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TASK 1: MIXED TENSE PROMPT PRACTICE (30 UNIQUE SENTENCES)           -->
+    <!-- =================================================================== -->
+    <section id="task1Section" class="mb-12 scroll-mt-28">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 1 • 30 Unique Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Complete the Sentences Using the Tense Given in Brackets</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Mixed Present Simple &amp; Present Continuous</span>
+        </div>
+      </div>
+      <div id="task1Container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TASK 2: ASK A QUESTION TO THE BOLD WORD (30 UNIQUE SENTENCES)       -->
+    <!-- =================================================================== -->
+    <section id="task2Section" class="mb-12 scroll-mt-28">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 2 • 30 Unique Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Write a Question to the Bold Word or Phrase</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Keep the same tense as the original sentence</span>
+        </div>
+      </div>
+
+      <!-- Worked Example Box -->
+      <div class="scandi-card rounded-2xl p-4 sm:p-5 mb-4 border-2 border-[#1B365D]/30 bg-[#F7FBFE]">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-[#1B365D] text-white text-xs font-extrabold uppercase tracking-wider">Example</span>
+          <span class="text-xs font-semibold text-[#516885]">Follow this model for all 30 items below:</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl p-3 border border-[#D6E6F2]">
+            <div class="text-xs font-bold text-[#516885] uppercase mb-1">1. Adverb / Object Question</div>
+            <p class="text-[#102442]">Sentence: Daniel walks to the library <strong class="text-[#1B365D] bg-[#D6E6F2] px-1.5 py-0.5 rounded">every afternoon</strong>.</p>
+            <p class="text-[#1E7E4E] font-bold mt-1">Question: When does Daniel walk to the library?</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-[#D6E6F2]">
+            <div class="text-xs font-bold text-[#516885] uppercase mb-1">2. Subject Question (No do / does)</div>
+            <p class="text-[#102442]">Sentence: <strong class="text-[#1B365D] bg-[#D6E6F2] px-1.5 py-0.5 rounded">Sarah</strong> is watering the balcony plants right now.</p>
+            <p class="text-[#1E7E4E] font-bold mt-1">Question: Who is watering the balcony plants right now?</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="task2Container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TASK 3: OPEN THE BRACKETS (30 UNIQUE SENTENCES)                     -->
+    <!-- =================================================================== -->
+    <section id="task3Section" class="mb-12 scroll-mt-28">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 3 • 30 Unique Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Open the Brackets Using Present Simple or Present Continuous</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Analyze time markers, stative verbs &amp; context</span>
+        </div>
+      </div>
+      <div id="task3Container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TASK 4: TICK ONLY THE CORRECT SENTENCES (30 UNIQUE SENTENCES)       -->
+    <!-- =================================================================== -->
+    <section id="task4Section" class="mb-12 scroll-mt-28">
+      <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:p-5 mb-4 border-l-8 border-[#A9C8E2] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#A9C8E2]">Task 4 • 30 Unique Sentences</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Tick Only the Sentences Without Any Mistakes</h2>
+          </div>
+          <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Leave sentences with form or tense errors unticked</span>
+        </div>
+      </div>
+      <div id="task4Container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- END-OF-WORKSHEET CONTROL & REPORT GENERATOR                         -->
+    <!-- =================================================================== -->
+    <section id="reportTriggerSection" class="scandi-card rounded-2xl p-5 sm:p-6 mb-8 no-print scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[#1B365D]">Complete Worksheet &amp; Generate Mistake Report</h2>
+          <p class="text-xs sm:text-sm text-[#516885] mt-0.5">
+            Click below to evaluate all 120 sentences across Tasks 1 to 4 and view a detailed breakdown of every mistake with correct answers.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-5 py-2.5 rounded-xl border border-[#1B365D] bg-white text-[#1B365D] font-semibold text-sm hover:bg-[#EAF2F8] transition cursor-pointer"
+          >
+            Reset Worksheet
+          </button>
+          <button
+            type="button"
+            onclick="generateFullReport(true)"
+            class="px-6 py-2.5 rounded-xl bg-[#1B365D] text-white font-bold text-sm shadow-sm hover:bg-[#102442] transition cursor-pointer flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd" />
+            </svg>
+            Generate Full Report
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FINAL MISTAKE & ANSWER REPORT SECTION                               -->
+    <!-- =================================================================== -->
+    <section id="finalReportSection" class="hidden scandi-card rounded-2xl p-5 sm:p-7 mb-10 border-2 border-[#1B365D]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#D6E6F2]">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#1B365D] bg-[#EAF2F8] px-3 py-1 rounded-full mb-2">Student Assessment Report</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#102442]">Full Score Breakdown &amp; Mistake Log</h2>
+          <p id="reportTimestamp" class="text-xs text-[#516885] mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-2.5 no-print">
+          <button
+            type="button"
+            onclick="copyReportText()"
+            class="px-4 py-2 rounded-xl bg-[#EAF2F8] hover:bg-[#D6E6F2] text-[#1B365D] border border-[#A9C8E2] text-xs font-bold transition cursor-pointer"
+          >
+            Copy Report
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#102442] text-white text-xs font-bold transition cursor-pointer"
+          >
+            Print Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast message for Copy Report -->
+      <div id="copyToast" class="hidden mt-3 px-4 py-2 rounded-xl bg-[#E8F6EF] border border-[#1E7E4E] text-[#145A32] text-xs font-semibold">
+        Complete report copied to clipboard!
+      </div>
+
+      <!-- Overall + Per-Task Score Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 my-6">
+        <div class="bg-[#1B365D] text-white rounded-2xl p-4 sm:col-span-2 lg:col-span-1">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#A9C8E2]">Overall Score</div>
+          <div id="reportOverallScore" class="text-2xl font-extrabold mt-1">0 / 120</div>
+          <div id="reportOverallPct" class="text-xs text-[#D6E6F2] mt-1">0% accuracy</div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 1</div>
+          <div id="reportT1Score" class="text-xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">Guided tense prompts</div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 2</div>
+          <div id="reportT2Score" class="text-xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">Bold-word questions</div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 3</div>
+          <div id="reportT3Score" class="text-xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">Open the brackets</div>
+        </div>
+        <div class="bg-[#EAF2F8] border border-[#D6E6F2] rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#516885]">Task 4</div>
+          <div id="reportT4Score" class="text-xl font-extrabold text-[#1B365D] mt-1">0 / 30</div>
+          <div class="text-xs text-[#516885] mt-1">Error detection</div>
+        </div>
+      </div>
+
+      <!-- Mistake Log Container -->
+      <div id="mistakesLogContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-[#516885] font-medium no-print">
+    English Grammar Practice — Present Simple &amp; Present Continuous (120 Unique Exercises)
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-[#102442]/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#A9C8E2]">
+      <h3 class="text-lg font-bold text-[#102442]">Reset All 120 Sentences?</h3>
+      <p class="text-sm text-[#516885] mt-1.5">This will clear every answer across all four tasks, reset your score to zero, and hide the report. Continue?</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-[#1B365D] text-white text-sm font-semibold hover:bg-[#102442] cursor-pointer">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * TASK 1 DATA: 30 UNIQUE MIXED SENTENCES WITH EXPLICIT TENSE IN BRACKETS
+     * Carefully interleaved Present Simple & Present Continuous (affirmative,
+     * negative, and interrogative). Zero suspension marks.
+     * =========================================================================
+     */
+    const task1Data = [
+      {
+        segments: [
+          "Marcus ",
+          { id: "t1_1_a", prompt: "check / Present Simple", width: 145, answers: ["checks"], displayAnswer: "checks" },
+          " his email before breakfast every morning."
+        ],
+        explanation: "In the <strong>Present Simple</strong>, 3rd-person singular subjects (<em>Marcus = he</em>) take <strong>-s</strong> on the main verb: <em>checks</em>."
+      },
+      {
+        segments: [
+          "Look outside! The wind ",
+          { id: "t1_2_a", prompt: "blow / Present Continuous", width: 165, answers: ["is blowing", "'s blowing"], displayAnswer: "is blowing" },
+          " the autumn leaves across the courtyard."
+        ],
+        explanation: "In the <strong>Present Continuous</strong>, use <strong>is + verb-ing</strong> for singular <em>The wind</em>: <em>is blowing</em> (or <em>'s blowing</em>)."
+      },
+      {
+        segments: [
+          "Our neighbours ",
+          { id: "t1_3_a", prompt: "not keep / Present Simple", width: 170, answers: ["do not keep", "don't keep"], displayAnswer: "don't keep" },
+          " their bicycles in the hallway."
+        ],
+        explanation: "In the negative <strong>Present Simple</strong> with a plural subject (<em>Our neighbours = they</em>), use <strong>do not / don't + base verb</strong>: <em>don't keep</em>."
+      },
+      {
+        segments: [
+          "Why ",
+          { id: "t1_4_a", prompt: "you / pack / Present Continuous", width: 195, answers: ["are you packing"], displayAnswer: "are you packing" },
+          " your suitcase so early tonight?"
+        ],
+        explanation: "In a <strong>Present Continuous</strong> question with <em>you</em>, invert <strong>are</strong> before the subject + <strong>verb-ing</strong>: <em>are you packing</em>."
+      },
+      {
+        segments: [
+          "I ",
+          { id: "t1_5_a", prompt: "not drink / Present Continuous", width: 185, answers: ["am not drinking", "'m not drinking"], displayAnswer: "am not drinking" },
+          " espresso right now because it is already late."
+        ],
+        explanation: "In the negative <strong>Present Continuous</strong> with <em>I</em>, use <strong>am not / 'm not + verb-ing</strong>: <em>am not drinking</em>."
+      },
+      {
+        segments: [
+          "How often ",
+          { id: "t1_6_a", prompt: "your aunt / visit / Present Simple", width: 215, answers: ["does your aunt visit"], displayAnswer: "does your aunt visit" },
+          " the botanical garden?"
+        ],
+        explanation: "In a <strong>Present Simple</strong> question with a 3rd-person singular subject (<em>your aunt</em>), use <strong>does + subject + base verb</strong>: <em>does your aunt visit</em>."
+      },
+      {
+        segments: [
+          "The ferry from Bergen ",
+          { id: "t1_7_a", prompt: "depart / Present Simple", width: 155, answers: ["departs"], displayAnswer: "departs" },
+          " at half past seven sharp."
+        ],
+        explanation: "In the <strong>Present Simple</strong>, singular <em>The ferry</em> takes <strong>-s</strong>: <em>departs</em>."
+      },
+      {
+        segments: [
+          "Be quiet for a moment; the pharmacist ",
+          { id: "t1_8_a", prompt: "explain / Present Continuous", width: 185, answers: ["is explaining", "'s explaining"], displayAnswer: "is explaining" },
+          " the dosage."
+        ],
+        explanation: "In the <strong>Present Continuous</strong>, singular <em>the pharmacist</em> takes <strong>is + verb-ing</strong>: <em>is explaining</em>."
+      },
+      {
+        segments: [
+          "They ",
+          { id: "t1_9_a", prompt: "renovate / Present Continuous", width: 180, answers: ["are renovating", "'re renovating"], displayAnswer: "are renovating" },
+          " the old wooden boathouse this spring."
+        ],
+        explanation: "In the <strong>Present Continuous</strong> with plural <em>They</em>, use <strong>are + verb-ing</strong> and drop the silent final <em>-e</em> from <em>renovate</em>: <em>are renovating</em>."
+      },
+      {
+        segments: [
+          "Hannah ",
+          { id: "t1_10_a", prompt: "not eat / Present Simple", width: 170, answers: ["does not eat", "doesn't eat"], displayAnswer: "doesn't eat" },
+          " shellfish when she travels abroad."
+        ],
+        explanation: "In the negative <strong>Present Simple</strong> with 3rd-person singular <em>Hannah</em>, use <strong>does not / doesn't + base verb</strong>: <em>doesn't eat</em>."
+      },
+      {
+        segments: [
+          "What ",
+          { id: "t1_11_a", prompt: "the children / build / Present Continuous", width: 235, answers: ["are the children building"], displayAnswer: "are the children building" },
+          " in the snow?"
+        ],
+        explanation: "<em>The children</em> is plural, so a <strong>Present Continuous</strong> question uses <strong>are + subject + verb-ing</strong>: <em>are the children building</em>."
+      },
+      {
+        segments: [
+          "Fresh snow ",
+          { id: "t1_12_a", prompt: "cover / Present Simple", width: 150, answers: ["covers"], displayAnswer: "covers" },
+          " the mountain pass from November until April."
+        ],
+        explanation: "Uncountable singular <em>Fresh snow</em> takes <strong>-s</strong> in the <strong>Present Simple</strong>: <em>covers</em>."
+      },
+      {
+        segments: [
+          "We ",
+          { id: "t1_13_a", prompt: "not wait / Present Continuous", width: 185, answers: ["are not waiting", "aren't waiting", "'re not waiting"], displayAnswer: "aren't waiting" },
+          " for the shuttle bus anymore."
+        ],
+        explanation: "In the negative <strong>Present Continuous</strong> with <em>We</em>, use <strong>are not / aren't + verb-ing</strong>: <em>aren't waiting</em>."
+      },
+      {
+        segments: [
+          "Where ",
+          { id: "t1_14_a", prompt: "those engineers / work / Present Simple", width: 230, answers: ["do those engineers work"], displayAnswer: "do those engineers work" },
+          " during the winter?"
+        ],
+        explanation: "Plural <em>those engineers</em> requires <strong>do + subject + base verb</strong> in a <strong>Present Simple</strong> question: <em>do those engineers work</em>."
+      },
+      {
+        segments: [
+          "Listen! Somebody ",
+          { id: "t1_15_a", prompt: "tune / Present Continuous", width: 165, answers: ["is tuning", "'s tuning"], displayAnswer: "is tuning" },
+          " a cello in the rehearsal hall."
+        ],
+        explanation: "Indefinite pronouns like <em>Somebody</em> take singular <strong>is + verb-ing</strong> in the <strong>Present Continuous</strong> (drop final <em>-e</em>): <em>is tuning</em>."
+      },
+      {
+        segments: [
+          "My grandfather ",
+          { id: "t1_16_a", prompt: "repair / Present Simple", width: 155, answers: ["repairs"], displayAnswer: "repairs" },
+          " vintage mechanical watches as a hobby."
+        ],
+        explanation: "3rd-person singular <em>My grandfather</em> takes <strong>-s</strong> in the <strong>Present Simple</strong>: <em>repairs</em>."
+      },
+      {
+        segments: [
+          "You ",
+          { id: "t1_17_a", prompt: "not listen / Present Continuous", width: 195, answers: ["are not listening", "aren't listening", "'re not listening"], displayAnswer: "aren't listening" },
+          " to the safety instructions at all!"
+        ],
+        explanation: "In the negative <strong>Present Continuous</strong> with <em>You</em>, use <strong>are not / aren't + verb-ing</strong>: <em>aren't listening</em>."
+      },
+      {
+        segments: [
+          "The museum ",
+          { id: "t1_18_a", prompt: "not open / Present Simple", width: 175, answers: ["does not open", "doesn't open"], displayAnswer: "doesn't open" },
+          " on Mondays."
+        ],
+        explanation: "Singular <em>The museum</em> takes <strong>does not / doesn't + base verb</strong> in the negative <strong>Present Simple</strong>: <em>doesn't open</em>."
+      },
+      {
+        segments: [
+          "I ",
+          { id: "t1_19_a", prompt: "compare / Present Continuous", width: 175, answers: ["am comparing", "'m comparing"], displayAnswer: "am comparing" },
+          " train fares to Stockholm right now."
+        ],
+        explanation: "With <em>I</em> in the <strong>Present Continuous</strong>, use <strong>am / 'm + verb-ing</strong> (drop silent <em>-e</em> from <em>compare</em>): <em>am comparing</em>."
+      },
+      {
+        segments: [
+          "Which platform ",
+          { id: "t1_20_a", prompt: "the express train / use / Present Simple", width: 245, answers: ["does the express train use"], displayAnswer: "does the express train use" },
+          "?"
+        ],
+        explanation: "Singular <em>the express train</em> takes <strong>does + subject + base verb</strong> in a <strong>Present Simple</strong> question: <em>does the express train use</em>."
+      },
+      {
+        segments: [
+          "The bakers ",
+          { id: "t1_21_a", prompt: "knead / Present Continuous", width: 175, answers: ["are kneading", "'re kneading"], displayAnswer: "are kneading" },
+          " fresh rye dough in the kitchen."
+        ],
+        explanation: "Plural <em>The bakers</em> takes <strong>are + verb-ing</strong> in the <strong>Present Continuous</strong>: <em>are kneading</em>."
+      },
+      {
+        segments: [
+          "We ",
+          { id: "t1_22_a", prompt: "collect / Present Simple", width: 150, answers: ["collect"], displayAnswer: "collect" },
+          " rainwater for the greenhouse plants."
+        ],
+        explanation: "With plural <em>We</em> in the <strong>Present Simple</strong>, use the base form of the verb without <em>-s</em>: <em>collect</em>."
+      },
+      {
+        segments: [
+          "Why ",
+          { id: "t1_23_a", prompt: "Nora / carry / Present Continuous", width: 195, answers: ["is Nora carrying"], displayAnswer: "is Nora carrying" },
+          " two heavy umbrellas today?"
+        ],
+        explanation: "For singular <em>Nora</em> in a <strong>Present Continuous</strong> question, invert <strong>is</strong> + subject + <strong>carrying</strong> (keep the <em>-y</em> before <em>-ing</em>): <em>is Nora carrying</em>."
+      },
+      {
+        segments: [
+          "This electric kettle ",
+          { id: "t1_24_a", prompt: "switch / Present Simple", width: 160, answers: ["switches"], displayAnswer: "switches" },
+          " off automatically."
+        ],
+        explanation: "Verbs ending in <strong>-ch</strong> take <strong>-es</strong> in the 3rd-person singular <strong>Present Simple</strong>: <em>switches</em>."
+      },
+      {
+        segments: [
+          "The baby ",
+          { id: "t1_25_a", prompt: "not cry / Present Continuous", width: 175, answers: ["is not crying", "isn't crying", "'s not crying"], displayAnswer: "isn't crying" },
+          " anymore; he is fast asleep."
+        ],
+        explanation: "In the negative <strong>Present Continuous</strong> with singular <em>The baby</em>, use <strong>is not / isn't + crying</strong>: <em>isn't crying</em>."
+      },
+      {
+        segments: [
+          "I ",
+          { id: "t1_26_a", prompt: "not understand / Present Simple", width: 195, answers: ["do not understand", "don't understand"], displayAnswer: "don't understand" },
+          " this handwritten note."
+        ],
+        explanation: "In the negative <strong>Present Simple</strong> with <em>I</em>, use <strong>do not / don't + base verb</strong>: <em>don't understand</em>."
+      },
+      {
+        segments: [
+          "Look at the harbour! The icebreaker ",
+          { id: "t1_27_a", prompt: "enter / Present Continuous", width: 175, answers: ["is entering", "'s entering"], displayAnswer: "is entering" },
+          " the channel."
+        ],
+        explanation: "In the <strong>Present Continuous</strong>, singular <em>The icebreaker</em> takes <strong>is + entering</strong> (single <em>r</em> because stress is on the first syllable): <em>is entering</em>."
+      },
+      {
+        segments: [
+          "Birds ",
+          { id: "t1_28_a", prompt: "migrate / Present Simple", width: 155, answers: ["migrate"], displayAnswer: "migrate" },
+          " south when daylight hours shorten."
+        ],
+        explanation: "Plural <em>Birds</em> takes the base form <em>migrate</em> in the <strong>Present Simple</strong>."
+      },
+      {
+        segments: [
+          "Who ",
+          { id: "t1_29_a", prompt: "sit / Present Continuous", width: 160, answers: ["is sitting", "'s sitting"], displayAnswer: "is sitting" },
+          " in the front row next to the projector?"
+        ],
+        explanation: "In a subject question with <em>Who</em> in the <strong>Present Continuous</strong>, double the final consonant <em>-t</em> in <em>sit</em>: <em>is sitting</em>."
+      },
+      {
+        segments: [
+          "The librarian ",
+          { id: "t1_30_a", prompt: "stamp / Present Simple", width: 155, answers: ["stamps"], displayAnswer: "stamps" },
+          " the return date inside every cover."
+        ],
+        explanation: "3rd-person singular <em>The librarian</em> takes <strong>-s</strong> in the <strong>Present Simple</strong>: <em>stamps</em>."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * TASK 2 DATA: 30 UNIQUE SENTENCES WITH ONE BOLD WORD/PHRASE FOR QUESTIONS
+     * Mixes Present Simple & Present Continuous, covering Who (subject/object),
+     * What, Where, When, Why, How, How often, How many, How much, Whose, Which.
+     * =========================================================================
+     */
+    const task2Data = [
+      {
+        sentenceHtml: "Henrik lives <strong>in Oslo</strong>.",
+        answers: ["Where does Henrik live?", "Where does Henrik live"],
+        displayAnswer: "Where does Henrik live?",
+        explanation: "<strong>In Oslo</strong> asks about a place → <strong>Where</strong> + auxiliary <strong>does</strong> (Present Simple, <em>Henrik</em>) + subject + base verb <strong>live</strong>."
+      },
+      {
+        sentenceHtml: "Clara is reading <strong>a detective novel</strong> on the sofa.",
+        answers: ["What is Clara reading on the sofa?", "What is Clara reading?", "What's Clara reading on the sofa?", "What's Clara reading?"],
+        displayAnswer: "What is Clara reading on the sofa?",
+        explanation: "<strong>A detective novel</strong> is the object → <strong>What</strong> + <strong>is</strong> (Present Continuous) + <em>Clara</em> + <strong>reading</strong>."
+      },
+      {
+        sentenceHtml: "<strong>Mr. Lindqvist</strong> teaches architectural drawing at the academy.",
+        answers: ["Who teaches architectural drawing at the academy?", "Who teaches architectural drawing?"],
+        displayAnswer: "Who teaches architectural drawing at the academy?",
+        explanation: "<strong>Mr. Lindqvist</strong> is the <strong>subject</strong> of the sentence. In a subject question, replace the subject with <strong>Who</strong> and keep the 3rd-person singular verb <strong>teaches</strong> (do not use <em>does</em>)."
+      },
+      {
+        sentenceHtml: "The morning train arrives <strong>at 7:45</strong>.",
+        answers: ["When does the morning train arrive?", "What time does the morning train arrive?"],
+        displayAnswer: "When does the morning train arrive? / What time does the morning train arrive?",
+        explanation: "<strong>At 7:45</strong> asks about time → <strong>When / What time</strong> + <strong>does</strong> + <em>the morning train</em> + base verb <strong>arrive</strong>."
+      },
+      {
+        sentenceHtml: "They are whispering <strong>because the baby is sleeping</strong>.",
+        answers: ["Why are they whispering?", "Why are they whispering"],
+        displayAnswer: "Why are they whispering?",
+        explanation: "<strong>Because the baby is sleeping</strong> gives a reason → <strong>Why</strong> + <strong>are</strong> (Present Continuous) + <em>they</em> + <strong>whispering</strong>."
+      },
+      {
+        sentenceHtml: "Astrid drinks <strong>three cups of herbal tea</strong> every evening.",
+        answers: ["How many cups of herbal tea does Astrid drink every evening?", "How many cups of herbal tea does Astrid drink?", "What does Astrid drink every evening?"],
+        displayAnswer: "How many cups of herbal tea does Astrid drink every evening?",
+        explanation: "<strong>Three cups of herbal tea</strong> asks about quantity → <strong>How many cups of herbal tea</strong> + <strong>does</strong> + <em>Astrid</em> + base verb <strong>drink</strong>."
+      },
+      {
+        sentenceHtml: "<strong>The volunteers</strong> are clearing the snow from the footpath.",
+        answers: ["Who is clearing the snow from the footpath?", "Who is clearing the snow?", "Who's clearing the snow from the footpath?", "Who's clearing the snow?"],
+        displayAnswer: "Who is clearing the snow from the footpath?",
+        explanation: "<strong>The volunteers</strong> is the <strong>subject</strong>. Subject questions with <strong>Who</strong> always take a singular verb (<strong>is clearing</strong>)."
+      },
+      {
+        sentenceHtml: "My sister goes to her pottery class <strong>twice a week</strong>.",
+        answers: ["How often does your sister go to her pottery class?", "How often does my sister go to her pottery class?", "How often does your sister go to pottery class?"],
+        displayAnswer: "How often does your sister go to her pottery class?",
+        explanation: "<strong>Twice a week</strong> expresses frequency → <strong>How often</strong> + <strong>does</strong> + <em>your sister</em> + base verb <strong>go</strong>."
+      },
+      {
+        sentenceHtml: "Lucas is fixing <strong>his brother's</strong> bicycle in the garage.",
+        answers: ["Whose bicycle is Lucas fixing in the garage?", "Whose bicycle is Lucas fixing?", "Whose bike is Lucas fixing in the garage?"],
+        displayAnswer: "Whose bicycle is Lucas fixing in the garage?",
+        explanation: "<strong>His brother's</strong> shows possession → <strong>Whose bicycle</strong> + <strong>is</strong> (Present Continuous) + <em>Lucas</em> + <strong>fixing</strong>."
+      },
+      {
+        sentenceHtml: "The students travel to campus <strong>by tram</strong>.",
+        answers: ["How do the students travel to campus?", "How do the students travel?"],
+        displayAnswer: "How do the students travel to campus?",
+        explanation: "<strong>By tram</strong> describes the means of transport → <strong>How</strong> + <strong>do</strong> (Present Simple, plural) + <em>the students</em> + <strong>travel</strong>."
+      },
+      {
+        sentenceHtml: "Sofia is meeting her advisor <strong>in the main hall</strong>.",
+        answers: ["Where is Sofia meeting her advisor?", "Where is Sofia meeting her adviser?", "Where's Sofia meeting her advisor?"],
+        displayAnswer: "Where is Sofia meeting her advisor?",
+        explanation: "<strong>In the main hall</strong> is a location → <strong>Where</strong> + <strong>is</strong> (Present Continuous) + <em>Sofia</em> + <strong>meeting her advisor</strong>."
+      },
+      {
+        sentenceHtml: "This woollen scarf costs <strong>forty euros</strong>.",
+        answers: ["How much does this woollen scarf cost?", "How much does this woolen scarf cost?", "How much does the woollen scarf cost?"],
+        displayAnswer: "How much does this woollen scarf cost?",
+        explanation: "<strong>Forty euros</strong> is a price → <strong>How much</strong> + <strong>does</strong> + <em>this woollen scarf</em> + base verb <strong>cost</strong>."
+      },
+      {
+        sentenceHtml: "Oliver is wearing <strong>the navy blue</strong> jacket today.",
+        answers: ["Which jacket is Oliver wearing today?", "Which jacket is Oliver wearing?", "What jacket is Oliver wearing today?"],
+        displayAnswer: "Which jacket is Oliver wearing today?",
+        explanation: "<strong>The navy blue</strong> specifies a choice among jackets → <strong>Which jacket</strong> + <strong>is</strong> + <em>Oliver</em> + <strong>wearing today</strong>."
+      },
+      {
+        sentenceHtml: "<strong>Heavy fog</strong> delays coastal flights in November.",
+        answers: ["What delays coastal flights in November?", "What delays coastal flights?"],
+        displayAnswer: "What delays coastal flights in November?",
+        explanation: "<strong>Heavy fog</strong> is a non-human <strong>subject</strong> → replace it with <strong>What</strong> + 3rd-person singular verb <strong>delays</strong> (no <em>does</em>)."
+      },
+      {
+        sentenceHtml: "Maja practises the violin <strong>for two hours</strong> every afternoon.",
+        answers: ["How long does Maja practise the violin every afternoon?", "How long does Maja practice the violin every afternoon?", "How long does Maja practise the violin?", "How long does Maja practice the violin?"],
+        displayAnswer: "How long does Maja practise the violin every afternoon?",
+        explanation: "<strong>For two hours</strong> asks about duration → <strong>How long</strong> + <strong>does</strong> + <em>Maja</em> + base verb <strong>practise</strong>."
+      },
+      {
+        sentenceHtml: "The technicians are testing <strong>the new solar panels</strong> right now.",
+        answers: ["What are the technicians testing right now?", "What are the technicians testing?"],
+        displayAnswer: "What are the technicians testing right now?",
+        explanation: "<strong>The new solar panels</strong> is the object → <strong>What</strong> + <strong>are</strong> (Present Continuous) + <em>the technicians</em> + <strong>testing right now</strong>."
+      },
+      {
+        sentenceHtml: "We buy fresh sourdough bread <strong>on Saturdays</strong>.",
+        answers: ["When do you buy fresh sourdough bread?", "When do we buy fresh sourdough bread?", "On which days do you buy fresh sourdough bread?"],
+        displayAnswer: "When do you buy fresh sourdough bread?",
+        explanation: "<strong>On Saturdays</strong> asks about time → <strong>When</strong> + <strong>do</strong> + <em>you / we</em> + base verb <strong>buy</strong>."
+      },
+      {
+        sentenceHtml: "Freja is smiling <strong>because she passed her driving test</strong>.",
+        answers: ["Why is Freja smiling?", "Why's Freja smiling?"],
+        displayAnswer: "Why is Freja smiling?",
+        explanation: "<strong>Because she passed her driving test</strong> states a reason → <strong>Why</strong> + <strong>is</strong> + <em>Freja</em> + <strong>smiling</strong>."
+      },
+      {
+        sentenceHtml: "<strong>Twenty-four</strong> passengers are waiting at Gate 6.",
+        answers: ["How many passengers are waiting at Gate 6?", "How many passengers are waiting?"],
+        displayAnswer: "How many passengers are waiting at Gate 6?",
+        explanation: "<strong>Twenty-four</strong> is the count of the subject → <strong>How many passengers</strong> + <strong>are waiting at Gate 6</strong>."
+      },
+      {
+        sentenceHtml: "Erik keeps his winter skates <strong>in the attic</strong>.",
+        answers: ["Where does Erik keep his winter skates?", "Where does Erik keep his skates?"],
+        displayAnswer: "Where does Erik keep his winter skates?",
+        explanation: "<strong>In the attic</strong> is a place → <strong>Where</strong> + <strong>does</strong> + <em>Erik</em> + base verb <strong>keep</strong>."
+      },
+      {
+        sentenceHtml: "The chef is preparing <strong>mushroom risotto</strong> for tonight's guests.",
+        answers: ["What is the chef preparing for tonight's guests?", "What is the chef preparing?", "What's the chef preparing for tonight's guests?"],
+        displayAnswer: "What is the chef preparing for tonight's guests?",
+        explanation: "<strong>Mushroom risotto</strong> is the object → <strong>What</strong> + <strong>is</strong> (Present Continuous) + <em>the chef</em> + <strong>preparing</strong>."
+      },
+      {
+        sentenceHtml: "<strong>Dr. Bergman</strong> signs all research permits.",
+        answers: ["Who signs all research permits?"],
+        displayAnswer: "Who signs all research permits?",
+        explanation: "<strong>Dr. Bergman</strong> is the <strong>subject</strong> → replace with <strong>Who</strong> + 3rd-person singular verb <strong>signs</strong>."
+      },
+      {
+        sentenceHtml: "The library closes <strong>at nine o'clock</strong> on weekdays.",
+        answers: ["When does the library close on weekdays?", "What time does the library close on weekdays?", "When does the library close?", "What time does the library close?"],
+        displayAnswer: "What time does the library close on weekdays?",
+        explanation: "<strong>At nine o'clock</strong> asks about clock time → <strong>What time / When</strong> + <strong>does</strong> + <em>the library</em> + base verb <strong>close</strong>."
+      },
+      {
+        sentenceHtml: "Jonas is calling <strong>his parents in Trondheim</strong>.",
+        answers: ["Who is Jonas calling?", "Whom is Jonas calling?", "Who's Jonas calling?"],
+        displayAnswer: "Who is Jonas calling?",
+        explanation: "<strong>His parents in Trondheim</strong> is the <strong>object</strong> of the verb <em>calling</em> → <strong>Who</strong> + <strong>is</strong> + <em>Jonas</em> + <strong>calling</strong>."
+      },
+      {
+        sentenceHtml: "They grow organic strawberries <strong>in their backyard greenhouse</strong>.",
+        answers: ["Where do they grow organic strawberries?", "Where do they grow strawberries?"],
+        displayAnswer: "Where do they grow organic strawberries?",
+        explanation: "<strong>In their backyard greenhouse</strong> asks about location → <strong>Where</strong> + <strong>do</strong> + <em>they</em> + base verb <strong>grow</strong>."
+      },
+      {
+        sentenceHtml: "Ingrid is carrying <strong>four heavy dictionaries</strong> upstairs.",
+        answers: ["How many heavy dictionaries is Ingrid carrying upstairs?", "How many dictionaries is Ingrid carrying upstairs?", "What is Ingrid carrying upstairs?"],
+        displayAnswer: "How many heavy dictionaries is Ingrid carrying upstairs?",
+        explanation: "<strong>Four heavy dictionaries</strong> asks about number → <strong>How many heavy dictionaries</strong> + <strong>is</strong> + <em>Ingrid</em> + <strong>carrying upstairs</strong>."
+      },
+      {
+        sentenceHtml: "The ferry crosses the fjord <strong>every forty minutes</strong>.",
+        answers: ["How often does the ferry cross the fjord?", "How often does the ferry cross?"],
+        displayAnswer: "How often does the ferry cross the fjord?",
+        explanation: "<strong>Every forty minutes</strong> expresses frequency → <strong>How often</strong> + <strong>does</strong> + <em>the ferry</em> + base verb <strong>cross</strong>."
+      },
+      {
+        sentenceHtml: "<strong>Strong ocean currents</strong> bring warm water to the coast.",
+        answers: ["What brings warm water to the coast?", "What brings warm water?"],
+        displayAnswer: "What brings warm water to the coast?",
+        explanation: "<strong>Strong ocean currents</strong> is the <strong>subject</strong>. Subject questions with <strong>What</strong> use a singular verb: <strong>What brings</strong>."
+      },
+      {
+        sentenceHtml: "Linnea is packing <strong>her hiking boots</strong> into the blue duffel bag.",
+        answers: ["What is Linnea packing into the blue duffel bag?", "What is Linnea packing?", "What's Linnea packing into the blue duffel bag?"],
+        displayAnswer: "What is Linnea packing into the blue duffel bag?",
+        explanation: "<strong>Her hiking boots</strong> is the object → <strong>What</strong> + <strong>is</strong> + <em>Linnea</em> + <strong>packing into the blue duffel bag</strong>."
+      },
+      {
+        sentenceHtml: "Axel walks his terrier <strong>before sunrise</strong>.",
+        answers: ["When does Axel walk his terrier?", "When does Axel walk his dog?"],
+        displayAnswer: "When does Axel walk his terrier?",
+        explanation: "<strong>Before sunrise</strong> asks about time → <strong>When</strong> + <strong>does</strong> + <em>Axel</em> + base verb <strong>walk</strong>."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * TASK 3 DATA: 30 UNIQUE SENTENCES WITH ONLY VERB IN BRACKETS
+     * Student must choose Present Simple or Present Continuous from context.
+     * =========================================================================
+     */
+    const task3Data = [
+      {
+        segments: [
+          "Pure water ",
+          { id: "t3_1_a", prompt: "boil", width: 120, answers: ["boils"], displayAnswer: "boils" },
+          " at 100 degrees Celsius at sea level."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>boils</em>) because scientific facts and universal laws of nature are always true."
+      },
+      {
+        segments: [
+          "Why ",
+          { id: "t3_2_a", prompt: "you / wear", width: 155, answers: ["are you wearing"], displayAnswer: "are you wearing" },
+          " a thick woollen sweater indoors today?"
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>are you wearing</em>) because <strong>“today”</strong> refers to a temporary situation happening right now."
+      },
+      {
+        segments: [
+          "This antique silver compass ",
+          { id: "t3_3_a", prompt: "belong", width: 130, answers: ["belongs"], displayAnswer: "belongs" },
+          " to my grandfather."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>belongs</em>) because <strong>belong</strong> is a <strong>stative verb</strong> of possession and is never used in continuous tenses."
+      },
+      {
+        segments: [
+          "Look at the harbour! Two cruise ships ",
+          { id: "t3_4_a", prompt: "approach", width: 165, answers: ["are approaching", "'re approaching"], displayAnswer: "are approaching" },
+          " the pier."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>are approaching</em>) because <strong>“Look at the harbour!”</strong> points to an action happening right at this moment."
+      },
+      {
+        segments: [
+          "My brother ",
+          { id: "t3_5_a", prompt: "usually / take", width: 165, answers: ["usually takes"], displayAnswer: "usually takes" },
+          " the commuter train, but this week he ",
+          { id: "t3_5_b", prompt: "cycle", width: 145, answers: ["is cycling", "'s cycling"], displayAnswer: "is cycling" },
+          " to the office."
+        ],
+        explanation: "• First blank: <strong>Present Simple</strong> (<em>usually takes</em>) for a regular habit.<br>• Second blank: <strong>Present Continuous</strong> (<em>is cycling</em>) for a temporary change (<strong>“this week”</strong>)."
+      },
+      {
+        segments: [
+          "Excuse me, ",
+          { id: "t3_6_a", prompt: "you / know", width: 155, answers: ["do you know"], displayAnswer: "do you know" },
+          " where the nearest pharmacy is?"
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>do you know</em>) because <strong>know</strong> is a <strong>stative verb</strong> of mental state."
+      },
+      {
+        segments: [
+          "Urban cycling ",
+          { id: "t3_7_a", prompt: "become", width: 160, answers: ["is becoming", "'s becoming"], displayAnswer: "is becoming" },
+          " more and more popular across northern Europe."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>is becoming</em>) because <strong>“more and more popular”</strong> describes a changing or developing trend."
+      },
+      {
+        segments: [
+          "The last ferry to the island ",
+          { id: "t3_8_a", prompt: "leave", width: 125, answers: ["leaves"], displayAnswer: "leaves" },
+          " at 22:15 every night."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>leaves</em>) for fixed timetables and schedules (<strong>“every night”</strong>)."
+      },
+      {
+        segments: [
+          "Please lower your voice; I ",
+          { id: "t3_9_a", prompt: "try", width: 145, answers: ["am trying", "'m trying"], displayAnswer: "am trying" },
+          " to concentrate on this translation."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>am trying</em>) because the action is happening right now at the moment of speaking."
+      },
+      {
+        segments: [
+          "Sander ",
+          { id: "t3_10_a", prompt: "not believe", width: 165, answers: ["does not believe", "doesn't believe"], displayAnswer: "doesn't believe" },
+          " a single word of that rumour."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>doesn't believe</em>) because <strong>believe</strong> is a <strong>stative verb</strong>."
+      },
+      {
+        segments: [
+          "You ",
+          { id: "t3_11_a", prompt: "always / leave", width: 185, answers: ["are always leaving", "'re always leaving"], displayAnswer: "are always leaving" },
+          " wet towels on the wooden floor!"
+        ],
+        explanation: "Use <strong>Present Continuous + always</strong> (<em>are always leaving</em>) to express annoyance or criticism about an irritating repeated habit."
+      },
+      {
+        segments: [
+          "What ",
+          { id: "t3_12_a", prompt: "that strange symbol / mean", width: 225, answers: ["does that strange symbol mean"], displayAnswer: "does that strange symbol mean" },
+          " on the map?"
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>does that strange symbol mean</em>) because <strong>mean</strong> is a <strong>stative verb</strong>."
+      },
+      {
+        segments: [
+          "We ",
+          { id: "t3_13_a", prompt: "stay", width: 150, answers: ["are staying", "'re staying"], displayAnswer: "are staying" },
+          " at a lakeside cabin until our apartment repairs finish next Friday."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>are staying</em>) because living at the cabin is a <strong>temporary arrangement</strong>."
+      },
+      {
+        segments: [
+          "Maja ",
+          { id: "t3_14_a", prompt: "prefer", width: 130, answers: ["prefers"], displayAnswer: "prefers" },
+          " dark roast coffee without sugar."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>prefers</em>) because <strong>prefer</strong> is a <strong>stative verb</strong> expressing a permanent preference."
+      },
+      {
+        segments: [
+          "The chef ",
+          { id: "t3_15_a", prompt: "taste", width: 145, answers: ["is tasting", "'s tasting"], displayAnswer: "is tasting" },
+          " the saffron sauce right now to check if it needs more salt."
+        ],
+        explanation: "Here <strong>taste</strong> describes an active physical action happening right now (testing the flavour), so use the <strong>Present Continuous</strong> (<em>is tasting</em>)."
+      },
+      {
+        segments: [
+          "This saffron sauce ",
+          { id: "t3_16_a", prompt: "taste", width: 125, answers: ["tastes"], displayAnswer: "tastes" },
+          " delicious with grilled salmon."
+        ],
+        explanation: "Here <strong>taste</strong> describes a permanent sensory quality (stative meaning), so use the <strong>Present Simple</strong> (<em>tastes</em>)."
+      },
+      {
+        segments: [
+          "How many languages ",
+          { id: "t3_17_a", prompt: "your cousin / speak", width: 195, answers: ["does your cousin speak"], displayAnswer: "does your cousin speak" },
+          " fluently?"
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>does your cousin speak</em>) for permanent abilities and facts."
+      },
+      {
+        segments: [
+          "Global demand for renewable energy ",
+          { id: "t3_18_a", prompt: "rise", width: 145, answers: ["is rising", "'s rising"], displayAnswer: "is rising" },
+          " steadily every year."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>is rising</em>) to describe a continuous, ongoing trend or change."
+      },
+      {
+        segments: [
+          "I ",
+          { id: "t3_19_a", prompt: "think", width: 115, answers: ["think"], displayAnswer: "think" },
+          " your proposal for the winter exhibition is brilliant."
+        ],
+        explanation: "When <strong>think</strong> means <em>have an opinion</em>, it is a <strong>stative verb</strong> and uses the <strong>Present Simple</strong> (<em>think</em>)."
+      },
+      {
+        segments: [
+          "Don't disturb Emil; he ",
+          { id: "t3_20_a", prompt: "think", width: 150, answers: ["is thinking", "'s thinking"], displayAnswer: "is thinking" },
+          " carefully about his final exam essay."
+        ],
+        explanation: "When <strong>think</strong> means <em>considering / using one's mind right now</em>, it is an action verb and uses the <strong>Present Continuous</strong> (<em>is thinking</em>)."
+      },
+      {
+        segments: [
+          "Our neighbours ",
+          { id: "t3_21_a", prompt: "not own", width: 155, answers: ["do not own", "don't own"], displayAnswer: "don't own" },
+          " a car; they rent one whenever they leave the city."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>don't own</em>) because <strong>own</strong> is a <strong>stative verb</strong> of possession."
+      },
+      {
+        segments: [
+          "Listen! Why ",
+          { id: "t3_22_a", prompt: "the dog / bark", width: 175, answers: ["is the dog barking"], displayAnswer: "is the dog barking" },
+          " at the garden gate?"
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>is the dog barking</em>) because <strong>“Listen!”</strong> signals an action happening right now."
+      },
+      {
+        segments: [
+          "The new university semester ",
+          { id: "t3_23_a", prompt: "begin", width: 125, answers: ["begins"], displayAnswer: "begins" },
+          " on Monday, September 1st."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>begins</em>) for official academic calendars and fixed schedules."
+      },
+      {
+        segments: [
+          "I ",
+          { id: "t3_24_a", prompt: "not remember", width: 175, answers: ["do not remember", "don't remember"], displayAnswer: "don't remember" },
+          " the exact password for the archive server."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>don't remember</em>) because <strong>remember</strong> is a <strong>stative verb</strong>."
+      },
+      {
+        segments: [
+          "Look how fast the tide ",
+          { id: "t3_25_a", prompt: "come", width: 145, answers: ["is coming", "'s coming"], displayAnswer: "is coming" },
+          " in along the rocky shore!"
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>is coming</em>) for a visible action in progress at this moment."
+      },
+      {
+        segments: [
+          "These freshly baked cardamom buns ",
+          { id: "t3_26_a", prompt: "smell", width: 125, answers: ["smell"], displayAnswer: "smell" },
+          " wonderful!"
+        ],
+        explanation: "When <strong>smell</strong> describes the aroma something has (stative sense), use the <strong>Present Simple</strong> (<em>smell</em>)."
+      },
+      {
+        segments: [
+          "We ",
+          { id: "t3_27_a", prompt: "have", width: 145, answers: ["are having", "'re having"], displayAnswer: "are having" },
+          " dinner with our Swedish colleagues at seven tonight."
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>are having</em>) for a fixed personal social arrangement in the near future (<strong>“at seven tonight”</strong>)."
+      },
+      {
+        segments: [
+          "A standard compass needle always ",
+          { id: "t3_28_a", prompt: "point", width: 125, answers: ["points"], displayAnswer: "points" },
+          " toward magnetic north."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>points</em>) for a constant physical fact."
+      },
+      {
+        segments: [
+          "Why ",
+          { id: "t3_29_a", prompt: "the printer / make", width: 195, answers: ["is the printer making"], displayAnswer: "is the printer making" },
+          " that clicking noise right now?"
+        ],
+        explanation: "Use the <strong>Present Continuous</strong> (<em>is the printer making</em>) because <strong>“right now”</strong> indicates an action in progress."
+      },
+      {
+        segments: [
+          "Viktor ",
+          { id: "t3_30_a", prompt: "seem", width: 125, answers: ["seems"], displayAnswer: "seems" },
+          " very confident about tomorrow's presentation."
+        ],
+        explanation: "Use the <strong>Present Simple</strong> (<em>seems</em>) because <strong>seem</strong> is a <strong>stative verb</strong>."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * TASK 4 DATA: 30 UNIQUE SENTENCES (15 CORRECT, 15 WITH FORM OR TENSE ERRORS)
+     * Student must tick ONLY the grammatically correct sentences.
+     * =========================================================================
+     */
+    const task4Data = [
+      {
+        sentence: "Look! The street artist is drawing a portrait in charcoal.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: <em>Look!</em> signals an action happening right now, properly expressed with the Present Continuous (<em>is drawing</em>)."
+      },
+      {
+        sentence: "I am knowing the answer to the final riddle.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> <em>Know</em> is a stative verb and cannot be used in the Present Continuous. Correct form: <em>“I <strong>know</strong> the answer to the final riddle.”</em>"
+      },
+      {
+        sentence: "Does your sister play the oboe in the youth orchestra?",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Simple question with <em>Does + subject + base verb (play)</em> for a regular activity."
+      },
+      {
+        sentence: "She is going to the library by tram every morning.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> <em>Every morning</em> describes a regular routine, which requires the Present Simple, not the Present Continuous. Correct form: <em>“She <strong>goes</strong> to the library by tram every morning.”</em>"
+      },
+      {
+        sentence: "My father doesn't drinks coffee after six o'clock.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Verb form):</strong> After the auxiliary <em>doesn't</em>, use the base verb without <em>-s</em>. Correct form: <em>“My father doesn't <strong>drink</strong> coffee after six o'clock.”</em>"
+      },
+      {
+        sentence: "We are staying with our cousins in Helsinki this week.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous (<em>are staying</em>) is properly used for a temporary stay (<em>this week</em>)."
+      },
+      {
+        sentence: "The joggers are runing along the frozen riverbank.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Spelling / Verb form):</strong> One-syllable verbs ending in consonant-vowel-consonant (<em>run</em>) double the final consonant before <em>-ing</em>. Correct form: <em>“The joggers are <strong>running</strong> along the frozen riverbank.”</em>"
+      },
+      {
+        sentence: "The museum closes at five o'clock on Sundays.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Simple (<em>closes</em>) is properly used for a regular timetable."
+      },
+      {
+        sentence: "Listen! Someone knocks loudly at the front door.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> <em>Listen!</em> indicates an action happening at the exact moment of speaking, so use the Present Continuous. Correct form: <em>“Listen! Someone <strong>is knocking</strong> loudly at the front door.”</em>"
+      },
+      {
+        sentence: "This blue backpack belongs to Lukas.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Stative verb <em>belongs</em> is properly used in the Present Simple with 3rd-person singular <em>-s</em>."
+      },
+      {
+        sentence: "Why you are wearing sunglasses inside the classroom?",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Question word order):</strong> In a Present Continuous question, invert <em>are</em> before the subject <em>you</em>. Correct form: <em>“Why <strong>are you</strong> wearing sunglasses inside the classroom?”</em>"
+      },
+      {
+        sentence: "The children are building a snow fort in the yard right now.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Plural subject <em>The children</em> + <em>are building</em> matches <em>right now</em>."
+      },
+      {
+        sentence: "He is writeing a postcard to his grandmother.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Spelling / Verb form):</strong> Verbs ending in silent <em>-e</em> (<em>write</em>) drop the <em>-e</em> before adding <em>-ing</em>. Correct form: <em>“He is <strong>writing</strong> a postcard to his grandmother.”</em>"
+      },
+      {
+        sentence: "Fresh bread smells wonderful early in the morning.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Stative sense verb <em>smells</em> is properly used in the Present Simple."
+      },
+      {
+        sentence: "My brother watchs ice hockey every Saturday night.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Verb form):</strong> Verbs ending in <em>-ch</em> take <em>-es</em> in the 3rd-person singular Present Simple. Correct form: <em>“My brother <strong>watches</strong> ice hockey every Saturday night.”</em>"
+      },
+      {
+        sentence: "Are they renovating the old lighthouse this summer?",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous question (<em>Are they renovating</em>) for a temporary summer project."
+      },
+      {
+        sentence: "This herbal soup is tasting a bit too salty.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> When describing the flavour/quality of food, <em>taste</em> is a stative verb and takes the Present Simple. Correct form: <em>“This herbal soup <strong>tastes</strong> a bit too salty.”</em>"
+      },
+      {
+        sentence: "We don't usually eat dinner before seven.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Negative Present Simple (<em>don't usually eat</em>) for a regular family habit."
+      },
+      {
+        sentence: "Look at the sky! The clouds moving very fast today.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Missing auxiliary):</strong> The Present Continuous requires the auxiliary verb <em>are</em> before <em>moving</em>. Correct form: <em>“The clouds <strong>are moving</strong> very fast today.”</em>"
+      },
+      {
+        sentence: "Electric bicycles are becoming increasingly common in our town.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous (<em>are becoming</em>) properly expresses a developing trend."
+      },
+      {
+        sentence: "Do your parents speaks Norwegian at home?",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Verb form):</strong> After the auxiliary <em>Do</em>, use the base form <em>speak</em> without <em>-s</em>. Correct form: <em>“Do your parents <strong>speak</strong> Norwegian at home?”</em>"
+      },
+      {
+        sentence: "I am having lunch with my thesis supervisor at noon tomorrow.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous (<em>am having</em>) is properly used for a confirmed personal arrangement (<em>at noon tomorrow</em>)."
+      },
+      {
+        sentence: "She isn't understanding the grammar rules yet.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> <em>Understand</em> is a stative verb and is not used in the Present Continuous. Correct form: <em>“She <strong>doesn't understand</strong> the grammar rules yet.”</em>"
+      },
+      {
+        sentence: "The express ferry leaves the harbour at 8:30 every weekday.",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Simple (<em>leaves</em>) for a scheduled timetable."
+      },
+      {
+        sentence: "You are always forgetting your house keys on the hallway table!",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous + <em>always</em> (<em>are always forgetting</em>) is properly used to express annoyance at a repeated habit."
+      },
+      {
+        sentence: "The baby sleeps peacefully in his cot right now; don't wake him.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage):</strong> <em>Right now</em> and <em>don't wake him</em> show the action is happening at this moment, requiring the Present Continuous. Correct form: <em>“The baby <strong>is sleeping</strong> peacefully in his cot right now; don't wake him.”</em>"
+      },
+      {
+        sentence: "How much does this woollen blanket cost?",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Simple question with stative verb <em>cost</em> (<em>does ... cost</em>)."
+      },
+      {
+        sentence: "They are prefering to take the coastal road instead of the tunnel.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Tense usage & spelling):</strong> <em>Prefer</em> is a stative verb and is not used in the continuous form. Correct form: <em>“They <strong>prefer</strong> to take the coastal road instead of the tunnel.”</em>"
+      },
+      {
+        sentence: "Who is sitting in the corner by the bookshelf?",
+        isCorrect: true,
+        explanation: "This sentence is <strong>100% correct</strong>: Present Continuous subject question with doubled <em>-t</em> in <em>sitting</em>."
+      },
+      {
+        sentence: "Our physics teacher always explain complex formulas clearly.",
+        isCorrect: false,
+        explanation: "<strong>Mistake (Verb form):</strong> 3rd-person singular subject <em>Our physics teacher</em> requires <em>-s</em> in the Present Simple. Correct form: <em>“Our physics teacher always <strong>explains</strong> complex formulas clearly.”</em>"
+      }
+    ];
+
+    // Live state arrays tracking whether each sentence is solved (true | false | null)
+    const stateT1 = new Array(task1Data.length).fill(null);
+    const stateT2 = new Array(task2Data.length).fill(null);
+    const stateT3 = new Array(task3Data.length).fill(null);
+    const stateT4 = new Array(task4Data.length).fill(null);
+
+    /**
+     * Normalizes gap answers (Task 1 & Task 3)
+     */
+    function normalizeGap(str) {
+      return str
+        .trim()
+        .replace(/’/g, "'")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    /**
+     * Normalizes full questions (Task 2): ignores trailing '?' or '.', curly apostrophes,
+     * extra spaces, and expands standard question contractions so both "What's" and "What is" pass.
+     */
+    function normalizeQuestion(str) {
+      return str
+        .trim()
+        .replace(/’/g, "'")
+        .replace(/[?.!]+$/g, "")
+        .replace(/\bwhat's\b/gi, "what is")
+        .replace(/\bwhere's\b/gi, "where is")
+        .replace(/\bwho's\b/gi, "who is")
+        .replace(/\bwhy's\b/gi, "why is")
+        .replace(/\bwhen's\b/gi, "when is")
+        .replace(/\bhow's\b/gi, "how is")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    /**
+     * Updates sticky header and navigation score badges (out of 120 total)
+     */
+    function updateAllScores() {
+      const s1 = stateT1.filter(v => v === true).length;
+      const s2 = stateT2.filter(v => v === true).length;
+      const s3 = stateT3.filter(v => v === true).length;
+      const s4 = stateT4.filter(v => v === true).length;
+      const total = s1 + s2 + s3 + s4;
+
+      document.getElementById("navScore1").textContent = `${s1}/30`;
+      document.getElementById("navScore2").textContent = `${s2}/30`;
+      document.getElementById("navScore3").textContent = `${s3}/30`;
+      document.getElementById("navScore4").textContent = `${s4}/30`;
+      document.getElementById("liveTotalScore").textContent = `${total} / 120`;
+    }
+
+    /**
+     * Renders Task 1 (30 sentences with explicit tense in brackets)
+     */
+    function renderTask1() {
+      const container = document.getElementById("task1Container");
+      container.innerHTML = "";
+
+      task1Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t1_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        let sentenceHtml = "";
+        item.segments.forEach(seg => {
+          if (typeof seg === "string") {
+            sentenceHtml += seg;
+          } else {
+            sentenceHtml += `
+              <span class="inline-flex flex-wrap items-baseline">
+                <input
+                  type="text"
+                  id="${seg.id}"
+                  data-idx="${idx}"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-label="Answer for ${seg.prompt}"
+                  style="width: ${seg.width}px;"
+                  class="blank-input"
+                /><span class="prompt-pill">(${seg.prompt})</span>
+              </span>
+            `;
+          }
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 text-[#102442] text-sm sm:text-base leading-loose">
+              ${sentenceHtml}
+              <span class="inline-flex items-center gap-2 ml-2 align-middle">
+                <button
+                  type="button"
+                  onclick="checkTask1(${idx})"
+                  class="px-3.5 py-1 rounded-lg bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                >
+                  Check
+                </button>
+                <span id="t1_badge_${idx}" class="hidden items-center gap-1 text-xs font-bold text-[#145A32] bg-[#E8F6EF] border border-[#1E7E4E] px-2.5 py-0.5 rounded-full">
+                  ✓ Correct!
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div id="t1_exp_${idx}" class="hidden explanation-box mt-3 pt-3 border-t border-[#C0392B]/30 bg-[#FDEDEC] rounded-xl p-3.5 text-xs sm:text-sm text-[#102442]">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#C0392B] text-white font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div class="space-y-1 flex-1">
+                <div id="t1_exp_ans_${idx}" class="font-bold text-[#78281F]"></div>
+                <div class="leading-relaxed">${item.explanation}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".blank-input").forEach(input => {
+        const idx = Number(input.dataset.idx);
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkTask1(idx);
+          }
+        });
+        input.addEventListener("input", () => {
+          input.classList.remove("input-correct", "input-incorrect");
+          stateT1[idx] = null;
+          document.getElementById(`t1_card_${idx}`).classList.remove("border-[#1E7E4E]", "border-[#C0392B]");
+          const badge = document.getElementById(`t1_badge_${idx}`);
+          badge.classList.add("hidden");
+          badge.classList.remove("inline-flex");
+          updateAllScores();
+        });
+      });
+    }
+
+    /**
+     * Checks a single Task 1 sentence
+     */
+    function checkTask1(idx) {
+      const item = task1Data[idx];
+      const card = document.getElementById(`t1_card_${idx}`);
+      const badge = document.getElementById(`t1_badge_${idx}`);
+      const expBox = document.getElementById(`t1_exp_${idx}`);
+      const expAns = document.getElementById(`t1_exp_ans_${idx}`);
+
+      let hasMistake = false;
+      const expectedParts = [];
+
+      item.segments.forEach(seg => {
+        if (typeof seg === "object") {
+          const input = document.getElementById(seg.id);
+          const userNorm = normalizeGap(input.value);
+          const ok = seg.answers.some(ans => normalizeGap(ans) === userNorm);
+
+          input.classList.remove("input-correct", "input-incorrect");
+          if (ok) {
+            input.classList.add("input-correct");
+          } else {
+            hasMistake = true;
+            input.classList.add("input-incorrect");
+          }
+
+          const alts = seg.answers.filter(a => normalizeGap(a) !== normalizeGap(seg.displayAnswer));
+          if (alts.length > 0) {
+            expectedParts.push(`<strong>${seg.displayAnswer}</strong> <span class="font-normal">(or <em>${alts[0]}</em>)</span>`);
+          } else {
+            expectedParts.push(`<strong>${seg.displayAnswer}</strong>`);
+          }
+        }
+      });
+
+      if (hasMistake) {
+        stateT1[idx] = false;
+        card.classList.remove("border-[#1E7E4E]");
+        card.classList.add("border-[#C0392B]");
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        expAns.innerHTML = `Correct answer: ${expectedParts.join(" / ")}`;
+        expBox.classList.remove("hidden");
+      } else {
+        stateT1[idx] = true;
+        card.classList.remove("border-[#C0392B]");
+        card.classList.add("border-[#1E7E4E]");
+        expBox.classList.add("hidden");
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+      }
+
+      updateAllScores();
+      return !hasMistake;
+    }
+
+    /**
+     * Renders Task 2 (30 sentences with a bold word/phrase to write a question to)
+     */
+    function renderTask2() {
+      const container = document.getElementById("task2Container");
+      container.innerHTML = "";
+
+      task2Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t2_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        // Style the bold target word/phrase cleanly
+        const styledSentence = item.sentenceHtml.replace(
+          /<strong>(.*?)<\/strong>/g,
+          '<strong class="text-[#1B365D] bg-[#D6E6F2] px-2 py-0.5 rounded-md font-extrabold">$1</strong>'
+        );
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 space-y-2.5">
+              <div class="text-[#102442] text-sm sm:text-base leading-relaxed">
+                ${styledSentence}
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <div class="flex-1">
+                  <input
+                    type="text"
+                    id="t2_in_${idx}"
+                    data-idx="${idx}"
+                    autocomplete="off"
+                    spellcheck="true"
+                    aria-label="Write your question for sentence ${idx + 1}"
+                    class="question-input"
+                  />
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onclick="checkTask2(${idx})"
+                    class="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    Check
+                  </button>
+                  <span id="t2_badge_${idx}" class="hidden items-center gap-1 text-xs font-bold text-[#145A32] bg-[#E8F6EF] border border-[#1E7E4E] px-2.5 py-1 rounded-full">
+                    ✓ Correct!
+                  </span>
+                </div>
+              </div>
+
+              <div id="t2_exp_${idx}" class="hidden explanation-box mt-2 pt-3 border-t border-[#C0392B]/30 bg-[#FDEDEC] rounded-xl p-3.5 text-xs sm:text-sm text-[#102442]">
+                <div class="flex items-start gap-2.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#C0392B] text-white font-bold text-xs shrink-0 mt-0.5">!</span>
+                  <div class="space-y-1 flex-1">
+                    <div id="t2_exp_ans_${idx}" class="font-bold text-[#78281F]"></div>
+                    <div class="leading-relaxed">${item.explanation}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".question-input").forEach(input => {
+        const idx = Number(input.dataset.idx);
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkTask2(idx);
+          }
+        });
+        input.addEventListener("input", () => {
+          input.classList.remove("input-correct", "input-incorrect");
+          stateT2[idx] = null;
+          document.getElementById(`t2_card_${idx}`).classList.remove("border-[#1E7E4E]", "border-[#C0392B]");
+          const badge = document.getElementById(`t2_badge_${idx}`);
+          badge.classList.add("hidden");
+          badge.classList.remove("inline-flex");
+          updateAllScores();
+        });
+      });
+    }
+
+    /**
+     * Checks a single Task 2 question
+     */
+    function checkTask2(idx) {
+      const item = task2Data[idx];
+      const input = document.getElementById(`t2_in_${idx}`);
+      const card = document.getElementById(`t2_card_${idx}`);
+      const badge = document.getElementById(`t2_badge_${idx}`);
+      const expBox = document.getElementById(`t2_exp_${idx}`);
+      const expAns = document.getElementById(`t2_exp_ans_${idx}`);
+
+      const userNorm = normalizeQuestion(input.value);
+      const isOk = userNorm.length > 0 && item.answers.some(ans => normalizeQuestion(ans) === userNorm);
+
+      input.classList.remove("input-correct", "input-incorrect");
+
+      if (isOk) {
+        stateT2[idx] = true;
+        input.classList.add("input-correct");
+        card.classList.remove("border-[#C0392B]");
+        card.classList.add("border-[#1E7E4E]");
+        expBox.classList.add("hidden");
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+      } else {
+        stateT2[idx] = false;
+        input.classList.add("input-incorrect");
+        card.classList.remove("border-[#1E7E4E]");
+        card.classList.add("border-[#C0392B]");
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        expAns.innerHTML = `Correct question: ${item.displayAnswer}`;
+        expBox.classList.remove("hidden");
+      }
+
+      updateAllScores();
+      return isOk;
+    }
+
+    /**
+     * Renders Task 3 (30 sentences with only the verb in brackets)
+     */
+    function renderTask3() {
+      const container = document.getElementById("task3Container");
+      container.innerHTML = "";
+
+      task3Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t3_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        let sentenceHtml = "";
+        item.segments.forEach(seg => {
+          if (typeof seg === "string") {
+            sentenceHtml += seg;
+          } else {
+            sentenceHtml += `
+              <span class="inline-flex flex-wrap items-baseline">
+                <input
+                  type="text"
+                  id="${seg.id}"
+                  data-idx="${idx}"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-label="Open brackets for ${seg.prompt}"
+                  style="width: ${seg.width}px;"
+                  class="blank-input"
+                /><span class="prompt-pill">(${seg.prompt})</span>
+              </span>
+            `;
+          }
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 text-[#102442] text-sm sm:text-base leading-loose">
+              ${sentenceHtml}
+              <span class="inline-flex items-center gap-2 ml-2 align-middle">
+                <button
+                  type="button"
+                  onclick="checkTask3(${idx})"
+                  class="px-3.5 py-1 rounded-lg bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                >
+                  Check
+                </button>
+                <span id="t3_badge_${idx}" class="hidden items-center gap-1 text-xs font-bold text-[#145A32] bg-[#E8F6EF] border border-[#1E7E4E] px-2.5 py-0.5 rounded-full">
+                  ✓ Correct!
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div id="t3_exp_${idx}" class="hidden explanation-box mt-3 pt-3 border-t border-[#C0392B]/30 bg-[#FDEDEC] rounded-xl p-3.5 text-xs sm:text-sm text-[#102442]">
+            <div class="flex items-start gap-2.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#C0392B] text-white font-bold text-xs shrink-0 mt-0.5">!</span>
+              <div class="space-y-1 flex-1">
+                <div id="t3_exp_ans_${idx}" class="font-bold text-[#78281F]"></div>
+                <div class="leading-relaxed">${item.explanation}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".blank-input").forEach(input => {
+        const idx = Number(input.dataset.idx);
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkTask3(idx);
+          }
+        });
+        input.addEventListener("input", () => {
+          input.classList.remove("input-correct", "input-incorrect");
+          stateT3[idx] = null;
+          document.getElementById(`t3_card_${idx}`).classList.remove("border-[#1E7E4E]", "border-[#C0392B]");
+          const badge = document.getElementById(`t3_badge_${idx}`);
+          badge.classList.add("hidden");
+          badge.classList.remove("inline-flex");
+          updateAllScores();
+        });
+      });
+    }
+
+    /**
+     * Checks a single Task 3 sentence
+     */
+    function checkTask3(idx) {
+      const item = task3Data[idx];
+      const card = document.getElementById(`t3_card_${idx}`);
+      const badge = document.getElementById(`t3_badge_${idx}`);
+      const expBox = document.getElementById(`t3_exp_${idx}`);
+      const expAns = document.getElementById(`t3_exp_ans_${idx}`);
+
+      let hasMistake = false;
+      const expectedParts = [];
+
+      item.segments.forEach(seg => {
+        if (typeof seg === "object") {
+          const input = document.getElementById(seg.id);
+          const userNorm = normalizeGap(input.value);
+          const ok = seg.answers.some(ans => normalizeGap(ans) === userNorm);
+
+          input.classList.remove("input-correct", "input-incorrect");
+          if (ok) {
+            input.classList.add("input-correct");
+          } else {
+            hasMistake = true;
+            input.classList.add("input-incorrect");
+          }
+
+          const alts = seg.answers.filter(a => normalizeGap(a) !== normalizeGap(seg.displayAnswer));
+          if (alts.length > 0) {
+            expectedParts.push(`<strong>${seg.displayAnswer}</strong> <span class="font-normal">(or <em>${alts[0]}</em>)</span>`);
+          } else {
+            expectedParts.push(`<strong>${seg.displayAnswer}</strong>`);
+          }
+        }
+      });
+
+      if (hasMistake) {
+        stateT3[idx] = false;
+        card.classList.remove("border-[#1E7E4E]");
+        card.classList.add("border-[#C0392B]");
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        const label = expectedParts.length > 1 ? "Correct answers:" : "Correct answer:";
+        expAns.innerHTML = `${label} ${expectedParts.join(" / ")}`;
+        expBox.classList.remove("hidden");
+      } else {
+        stateT3[idx] = true;
+        card.classList.remove("border-[#C0392B]");
+        card.classList.add("border-[#1E7E4E]");
+        expBox.classList.add("hidden");
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+      }
+
+      updateAllScores();
+      return !hasMistake;
+    }
+
+    /**
+     * Renders Task 4 (30 sentences: Tick ONLY the ones without any mistakes)
+     */
+    function renderTask4() {
+      const container = document.getElementById("task4Container");
+      container.innerHTML = "";
+
+      task4Data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.id = `t4_card_${idx}`;
+        card.className = "scandi-card rounded-2xl p-4 sm:p-5 transition-all";
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="bg-[#EAF2F8] text-[#1B365D] border border-[#A9C8E2] w-8 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 space-y-2.5">
+              <div class="text-[#102442] text-sm sm:text-base font-medium leading-relaxed">
+                ${item.sentence}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="tick-label" id="t4_label_${idx}">
+                  <input type="checkbox" id="t4_chk_${idx}" onchange="onTask4CheckboxChange(${idx})" />
+                  <span>Tick if correct (no mistakes)</span>
+                </label>
+
+                <button
+                  type="button"
+                  onclick="checkTask4(${idx})"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#1B365D] hover:bg-[#102442] active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                >
+                  Check
+                </button>
+
+                <span id="t4_badge_ok_${idx}" class="hidden items-center gap-1 text-xs font-bold text-[#145A32] bg-[#E8F6EF] border border-[#1E7E4E] px-2.5 py-1 rounded-full">
+                  ✓ Correct!
+                </span>
+                <span id="t4_badge_err_${idx}" class="hidden items-center gap-1 text-xs font-bold text-[#78281F] bg-[#FDEDEC] border border-[#C0392B] px-2.5 py-1 rounded-full">
+                  ✕ Mistake!
+                </span>
+              </div>
+
+              <!-- Feedback / Explanation Box -->
+              <div id="t4_exp_${idx}" class="hidden explanation-box mt-2 pt-3 border-t rounded-xl p-3.5 text-xs sm:text-sm text-[#102442]">
+                <div class="flex items-start gap-2.5">
+                  <span id="t4_exp_icon_${idx}" class="inline-flex items-center justify-center w-5 h-5 rounded-full font-bold text-xs shrink-0 mt-0.5">!</span>
+                  <div class="space-y-1 flex-1">
+                    <div id="t4_exp_title_${idx}" class="font-bold"></div>
+                    <div class="leading-relaxed">${item.explanation}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Resets visual badge when student toggles a Task 4 checkbox
+     */
+    function onTask4CheckboxChange(idx) {
+      stateT4[idx] = null;
+      const card = document.getElementById(`t4_card_${idx}`);
+      card.classList.remove("border-[#1E7E4E]", "border-[#C0392B]");
+
+      const okBadge = document.getElementById(`t4_badge_ok_${idx}`);
+      const errBadge = document.getElementById(`t4_badge_err_${idx}`);
+      okBadge.classList.add("hidden");
+      okBadge.classList.remove("inline-flex");
+      errBadge.classList.add("hidden");
+      errBadge.classList.remove("inline-flex");
+
+      document.getElementById(`t4_exp_${idx}`).classList.add("hidden");
+      updateAllScores();
+    }
+
+    /**
+     * Checks a single Task 4 item:
+     * - Correct decision = (checked && item.isCorrect) || (!checked && !item.isCorrect)
+     * - Always shows explanation if it's a mistake OR if the student spotted an incorrect sentence
+     */
+    function checkTask4(idx) {
+      const item = task4Data[idx];
+      const isChecked = document.getElementById(`t4_chk_${idx}`).checked;
+      const card = document.getElementById(`t4_card_${idx}`);
+      const okBadge = document.getElementById(`t4_badge_ok_${idx}`);
+      const errBadge = document.getElementById(`t4_badge_err_${idx}`);
+      const expBox = document.getElementById(`t4_exp_${idx}`);
+      const expIcon = document.getElementById(`t4_exp_icon_${idx}`);
+      const expTitle = document.getElementById(`t4_exp_title_${idx}`);
+
+      const studentDecisionRight = (isChecked && item.isCorrect) || (!isChecked && !item.isCorrect);
+
+      expBox.classList.remove("hidden", "bg-[#E8F6EF]", "border-[#1E7E4E]/30", "bg-[#FDEDEC]", "border-[#C0392B]/30");
+      expIcon.classList.remove("bg-[#1E7E4E]", "bg-[#C0392B]");
+      expTitle.classList.remove("text-[#145A32]", "text-[#78281F]");
+
+      if (studentDecisionRight) {
+        stateT4[idx] = true;
+        card.classList.remove("border-[#C0392B]");
+        card.classList.add("border-[#1E7E4E]");
+
+        errBadge.classList.add("hidden");
+        errBadge.classList.remove("inline-flex");
+        okBadge.classList.remove("hidden");
+        okBadge.classList.add("inline-flex");
+
+        if (item.isCorrect) {
+          expBox.classList.add("hidden");
+        } else {
+          expBox.classList.add("bg-[#E8F6EF]", "border-[#1E7E4E]/30");
+          expIcon.classList.add("bg-[#1E7E4E]", "text-white");
+          expIcon.textContent = "✓";
+          expTitle.classList.add("text-[#145A32]");
+          expTitle.textContent = "Well spotted! You left this sentence unticked because it contains an error:";
+        }
+      } else {
+        stateT4[idx] = false;
+        card.classList.remove("border-[#1E7E4E]");
+        card.classList.add("border-[#C0392B]");
+
+        okBadge.classList.add("hidden");
+        okBadge.classList.remove("inline-flex");
+        errBadge.classList.remove("hidden");
+        errBadge.classList.add("inline-flex");
+
+        expBox.classList.add("bg-[#FDEDEC]", "border-[#C0392B]/30");
+        expIcon.classList.add("bg-[#C0392B]", "text-white");
+        expIcon.textContent = "!";
+        expTitle.classList.add("text-[#78281F]");
+
+        if (isChecked && !item.isCorrect) {
+          expTitle.textContent = "You ticked this sentence, but it actually contains a mistake:";
+        } else {
+          expTitle.textContent = "You left this sentence unticked, but it has NO mistakes:";
+        }
+      }
+
+      updateAllScores();
+      return studentDecisionRight;
+    }
+
+    /**
+     * Evaluates all 120 items across Tasks 1–4 and builds the final Mistake & Answer Report
+     */
+    function generateFullReport(scrollToReport = true) {
+      const mistakesByTask = {
+        "Task 1: Guided Tense Prompts": [],
+        "Task 2: Bold-Word Questions": [],
+        "Task 3: Open the Brackets": [],
+        "Task 4: Spot the Correct Sentences": []
+      };
+
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+
+      // 1. Evaluate Task 1
+      task1Data.forEach((item, idx) => {
+        if (checkTask1(idx)) {
+          s1++;
+        } else {
+          let template = "";
+          const studentVals = [];
+          const correctVals = [];
+          item.segments.forEach(seg => {
+            if (typeof seg === "string") {
+              template += seg;
+            } else {
+              const rawVal = document.getElementById(seg.id).value.trim();
+              template += `[ ____ (${seg.prompt}) ]`;
+              studentVals.push(rawVal || "(blank)");
+              correctVals.push(seg.displayAnswer);
+            }
+          });
+          mistakesByTask["Task 1: Guided Tense Prompts"].push({
+            num: idx + 1,
+            prompt: template,
+            studentAnswer: studentVals.join(" / "),
+            correctAnswer: correctVals.join(" / "),
+            explanation: item.explanation
+          });
+        }
+      });
+
+      // 2. Evaluate Task 2
+      task2Data.forEach((item, idx) => {
+        if (checkTask2(idx)) {
+          s2++;
+        } else {
+          const rawVal = document.getElementById(`t2_in_${idx}`).value.trim();
+          mistakesByTask["Task 2: Bold-Word Questions"].push({
+            num: idx + 1,
+            prompt: item.sentenceHtml,
+            studentAnswer: rawVal || "(blank)",
+            correctAnswer: item.displayAnswer,
+            explanation: item.explanation
+          });
+        }
+      });
+
+      // 3. Evaluate Task 3
+      task3Data.forEach((item, idx) => {
+        if (checkTask3(idx)) {
+          s3++;
+        } else {
+          let template = "";
+          const studentVals = [];
+          const correctVals = [];
+          item.segments.forEach(seg => {
+            if (typeof seg === "string") {
+              template += seg;
+            } else {
+              const rawVal = document.getElementById(seg.id).value.trim();
+              template += `[ ____ (${seg.prompt}) ]`;
+              studentVals.push(rawVal || "(blank)");
+              correctVals.push(seg.displayAnswer);
+            }
+          });
+          mistakesByTask["Task 3: Open the Brackets"].push({
+            num: idx + 1,
+            prompt: template,
+            studentAnswer: studentVals.join(" / "),
+            correctAnswer: correctVals.join(" / "),
+            explanation: item.explanation
+          });
+        }
+      });
+
+      // 4. Evaluate Task 4
+      task4Data.forEach((item, idx) => {
+        if (checkTask4(idx)) {
+          s4++;
+        } else {
+          const isChecked = document.getElementById(`t4_chk_${idx}`).checked;
+          mistakesByTask["Task 4: Spot the Correct Sentences"].push({
+            num: idx + 1,
+            prompt: item.sentence,
+            studentAnswer: isChecked ? "Ticked as correct" : "Left unticked (marked as having a mistake)",
+            correctAnswer: item.isCorrect ? "Tick (Sentence is 100% correct)" : "Leave unticked (Sentence contains a mistake)",
+            explanation: item.explanation
+          });
+        }
+      });
+
+      const totalCorrect = s1 + s2 + s3 + s4;
+      const pct = Math.round((totalCorrect / 120) * 100);
+      const totalMistakes = 120 - totalCorrect;
+
+      document.getElementById("reportOverallScore").textContent = `${totalCorrect} / 120`;
+      document.getElementById("reportOverallPct").textContent = `${pct}% accuracy (${totalMistakes} mistake${totalMistakes === 1 ? "" : "s"})`;
+      document.getElementById("reportT1Score").textContent = `${s1} / 30`;
+      document.getElementById("reportT2Score").textContent = `${s2} / 30`;
+      document.getElementById("reportT3Score").textContent = `${s3} / 30`;
+      document.getElementById("reportT4Score").textContent = `${s4} / 30`;
+
+      const now = new Date();
+      document.getElementById("reportTimestamp").textContent = `Generated on ${now.toLocaleDateString()} at ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+      const logContainer = document.getElementById("mistakesLogContainer");
+
+      if (totalMistakes === 0) {
+        logContainer.innerHTML = `
+          <div class="rounded-2xl bg-[#E8F6EF] border border-[#1E7E4E] p-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#1E7E4E] text-white font-bold text-xl mb-2">✓</div>
+            <h3 class="text-lg font-extrabold text-[#145A32]">Outstanding Mastery! 120 / 120 Correct</h3>
+            <p class="text-sm text-[#145A32]/90 mt-1">Zero mistakes found across all four Present Simple and Present Continuous tasks.</p>
+          </div>
+        `;
+      } else {
+        let sectionsHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#102442]">Detailed Mistake &amp; Answer Log (${totalMistakes} total)</h3>
+            <span class="text-xs font-bold text-[#78281F] bg-[#FDEDEC] border border-[#C0392B] px-3 py-1 rounded-full">${totalMistakes} item${totalMistakes === 1 ? "" : "s"} to review</span>
+          </div>
+          <div id="plainTextReportSource" class="space-y-6">
+        `;
+
+        Object.entries(mistakesByTask).forEach(([taskTitle, items]) => {
+          if (items.length === 0) {
+            sectionsHtml += `
+              <div class="rounded-xl border border-[#1E7E4E]/40 bg-[#E8F6EF]/60 px-4 py-3 flex items-center justify-between">
+                <span class="font-bold text-sm text-[#145A32]">${taskTitle}</span>
+                <span class="text-xs font-bold text-[#145A32]">✓ 30 / 30 — Zero mistakes!</span>
+              </div>
+            `;
+          } else {
+            const itemsHtml = items
+              .map(m => `
+                <div class="rounded-xl border border-[#D6E6F2] bg-[#F8FBFE] p-4 space-y-2">
+                  <div class="flex items-start gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-[#1B365D] text-white text-xs font-bold shrink-0 mt-0.5">#${m.num}</span>
+                    <span class="text-xs sm:text-sm font-semibold text-[#102442] leading-relaxed">${m.prompt}</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                    <div class="bg-[#FDEDEC] border border-[#C0392B]/40 rounded-lg px-3 py-2 text-[#78281F]">
+                      <span class="font-bold">Your answer:</span> ${m.studentAnswer}
+                    </div>
+                    <div class="bg-[#E8F6EF] border border-[#1E7E4E]/40 rounded-lg px-3 py-2 text-[#145A32]">
+                      <span class="font-bold">Correct answer:</span> ${m.correctAnswer}
+                    </div>
+                  </div>
+                  <div class="text-xs sm:text-sm text-[#516885] leading-relaxed">
+                    <span class="font-bold text-[#1B365D]">Rule:</span> ${m.explanation}
+                  </div>
+                </div>
+              `)
+              .join("");
+
+            sectionsHtml += `
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between border-b border-[#D6E6F2] pb-1.5">
+                  <h4 class="text-sm sm:text-base font-extrabold text-[#1B365D]">${taskTitle}</h4>
+                  <span class="text-xs font-semibold text-[#C0392B]">${items.length} mistake${items.length === 1 ? "" : "s"}</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        sectionsHtml += `</div>`;
+        logContainer.innerHTML = sectionsHtml;
+      }
+
+      const reportSection = document.getElementById("finalReportSection");
+      reportSection.classList.remove("hidden");
+
+      if (scrollToReport) {
+        reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /**
+     * Copies a clean plain-text report to the clipboard
+     */
+    function copyReportText() {
+      const overall = document.getElementById("reportOverallScore").textContent;
+      const pct = document.getElementById("reportOverallPct").textContent;
+      const t1 = document.getElementById("reportT1Score").textContent;
+      const t2 = document.getElementById("reportT2Score").textContent;
+      const t3 = document.getElementById("reportT3Score").textContent;
+      const t4 = document.getElementById("reportT4Score").textContent;
+
+      let text = `PRESENT SIMPLE & PRESENT CONTINUOUS — STUDENT REPORT\n`;
+      text += `Overall Score: ${overall} (${pct})\n`;
+      text += `Task 1: ${t1} | Task 2: ${t2} | Task 3: ${t3} | Task 4: ${t4}\n\n`;
+
+      const source = document.getElementById("plainTextReportSource");
+      if (!source) {
+        text += `Perfect score! Zero mistakes across all 120 sentences.\n`;
+      } else {
+        text += `MISTAKES & CORRECT ANSWERS:\n`;
+        source.querySelectorAll(".rounded-xl.border").forEach(card => {
+          text += `- ${card.innerText.replace(/\n+/g, " | ")}\n`;
+        });
+      }
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+
+      const toast = document.getElementById("copyToast");
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    /**
+     * Reset Modal Controls
+     */
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      closeResetModal();
+      stateT1.fill(null);
+      stateT2.fill(null);
+      stateT3.fill(null);
+      stateT4.fill(null);
+
+      document.getElementById("finalReportSection").classList.add("hidden");
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      renderTask4();
+      updateAllScores();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize all 4 tasks on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      renderTask4();
+      updateAllScores();
+    });
+  </script>
+</body>
+</html>

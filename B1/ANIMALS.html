@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature Words – Spelling Practice</title>
+<style>
+  :root{
+    --navy:#1b365d; --dark:#0f2240; --blue:#2f5d8c; --ice:#e8eef5; --snow:#f6f8fb;
+    --line:#cfd9e5; --ink:#16253b; --muted:#5b6b82; --red:#b23a48; --green:#2e7d6b; --sand:#f3ede2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--snow);color:var(--ink);
+       font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* header with a small Nordic-cross motif */
+  .hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:40px 0 32px}
+  .hero::before{content:"";position:absolute;top:0;bottom:0;left:76%;width:16px;background:rgba(255,255,255,.10)}
+  .hero::after{content:"";position:absolute;left:0;right:0;top:52%;height:16px;background:rgba(255,255,255,.10)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{margin:0 0 4px;font-size:2.1rem;font-weight:600;letter-spacing:.3px}
+  .hero p{margin:0 0 18px;color:#c4d3e6}
+  .hero label{font-size:.9rem;color:#c4d3e6;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hero input{padding:8px 12px;border:1px solid #4b6a92;border-radius:6px;background:#17305a;color:#fff;font-size:1rem;min-width:230px}
+  .hero input::placeholder{color:#8ea6c6}
+
+
+  /* studying students */
+  .hero{min-height:250px}
+  .scene{position:absolute;right:24px;bottom:0;width:430px;max-width:55%;z-index:1;pointer-events:none}
+  .scene svg,.bgscene svg{display:block;width:100%;height:auto}
+  .bgscene{position:fixed;left:0;right:0;bottom:0;z-index:0;opacity:.10;pointer-events:none;display:flex;justify-content:space-between}
+  .bgscene svg{width:34vw;max-width:520px}
+  .progress,main{position:relative;z-index:2}
+  .progress{position:sticky}
+  @media (max-width:900px){ .bgscene{display:none} .scene{position:static;margin:14px auto 0;max-width:340px;width:90%} .hero{min-height:0} }
+
+  /* progress */
+  .progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  .progress .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;font-size:.9rem;color:var(--muted)}
+  .bar{flex:1;height:8px;background:var(--ice);border-radius:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+
+  main{padding:28px 0 60px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:26px}
+  .card h2{margin:0 0 4px;font-size:1.35rem;color:var(--navy);display:flex;align-items:center;gap:12px;font-weight:600}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+         background:var(--navy);color:#fff;font-size:1rem;flex:none}
+  .instr{margin:2px 0 18px 46px;color:var(--muted);font-size:.95rem}
+
+  .row{display:grid;grid-template-columns:minmax(150px,1fr) 1.6fr auto;gap:10px 14px;align-items:center;
+       padding:12px 0;border-top:1px solid var(--ice)}
+  .row:first-of-type{border-top:0}
+  .q{font-weight:600;color:var(--navy)}
+  .q small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+  .wrongword{font-size:1.25rem;letter-spacing:1px;color:var(--ink)}
+  .fb{grid-column:1/-1;display:none;padding:9px 13px;border-radius:8px;font-size:.95rem}
+  .fb.show{display:block}
+  .fb.ok{background:#e4f2ee;color:#1d5a4c;border-left:4px solid var(--green)}
+  .fb.no{background:#f9e8ea;color:#8a2a36;border-left:4px solid var(--red)}
+  .fb.info{background:var(--sand);color:#5a4a2c;border-left:4px solid #c8b78f}
+  .fb .hint{color:#5a4a2c}
+
+  select,input[type=text]{font:inherit;padding:9px 12px;border:1px solid #b6c4d6;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  select:focus,input:focus,button:focus-visible{outline:3px solid #9cc0e6;outline-offset:1px}
+  input[disabled],select[disabled]{background:var(--ice);color:var(--ink)}
+
+  .gaps{display:flex;gap:4px;flex-wrap:wrap}
+  .gaps span,.gaps input{width:2.1rem;height:2.6rem;text-align:center;font-size:1.3rem;font-family:inherit}
+  .gaps span{display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+  .gaps input{padding:0;border:2px solid var(--blue);border-radius:6px;background:var(--ice);width:2.1rem}
+
+  button{font:inherit;cursor:pointer;border-radius:8px;border:0;padding:9px 20px}
+  .check{background:var(--navy);color:#fff}
+  .check:hover{background:var(--dark)}
+  .check:disabled{background:#9fb0c6;cursor:default}
+  .primary{background:var(--navy);color:#fff;padding:13px 28px;font-size:1.05rem}
+  .primary:hover{background:var(--dark)}
+  .ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .ghost:hover{background:var(--ice)}
+
+  /* report */
+  #report{display:none}
+  #report.show{display:block}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 20px}
+  .stat{flex:1;min-width:130px;background:var(--ice);border-radius:10px;padding:12px 14px;text-align:center}
+  .stat b{display:block;font-size:1.6rem;color:var(--navy)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+  td{padding:8px 10px;border-bottom:1px solid var(--ice);vertical-align:top}
+  tr.first td.res{color:var(--green)} tr.retry td.res{color:#a06a00}
+  tr.wrong td.res,tr.todo td.res{color:var(--red)}
+  tr.wrong,tr.todo{background:#fbf1f2}
+  tr.retry{background:#fdf8ec}
+  td.res{font-weight:600;white-space:nowrap}
+  .practise{background:var(--sand);border-radius:10px;padding:12px 16px;margin:16px 0}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .center{text-align:center}
+
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr}
+    .instr{margin-left:0}
+    .card{padding:18px}
+    .check{width:100%}
+    .table-scroll{overflow-x:auto}
+  }
+  @media print{
+    body{background:#fff}
+    .scene,.bgscene{display:none!important}
+    .progress,.hero p,.card.task,.actions,.endbox{display:none!important}
+    #report{display:block!important}
+    .card{border:0;padding:0}
+    .hero{background:#fff;color:#000;padding:0}
+    .hero::before,.hero::after{display:none}
+    .hero h1{color:#000}
+    .hero input{background:#fff;color:#000;border:0;border-bottom:1px solid #000}
+    .hero label{color:#000}
+    th{background:#ddd;color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Nature Words</h1>
+    <p>Spelling practice · Unit 2.1 Nature</p>
+    <label>Your name: <input id="name" type="text" placeholder="Write your name" autocomplete="off"></label>
+  </div>
+  <div class="scene" id="sceneHero" aria-hidden="true"></div>
+</header>
+<div class="bgscene" id="sceneBg" aria-hidden="true"></div>
+
+<div class="progress">
+  <div class="wrap">
+    <span id="progText">0 / 0 done</span>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="card task" id="t1">
+    <h2><span class="badge">1</span>Match the words</h2>
+    <p class="instr">Choose the correct English word for each Polish word, then press <b>Check</b>.</p>
+    <div id="t1rows"></div>
+  </section>
+
+  <section class="card task" id="t2">
+    <h2><span class="badge">2</span>Fill in the gaps</h2>
+    <p class="instr">Some letters are missing. Type the missing letters into the boxes and press <b>Check</b>. The same word can come back with different gaps.</p>
+    <div id="t2rows"></div>
+  </section>
+
+  <section class="card task" id="t3">
+    <h2><span class="badge">3</span>Translate into English</h2>
+    <p class="instr">Read the Polish word and write it in English. Watch your spelling!</p>
+    <div id="t3rows"></div>
+  </section>
+
+  <section class="card task" id="t4">
+    <h2><span class="badge">4</span>Find the mistake</h2>
+    <p class="instr">Each word has one spelling mistake. Write the word correctly.</p>
+    <div id="t4rows"></div>
+  </section>
+
+  <div class="center endbox">
+    <button class="primary" id="showReport">Show my report</button>
+  </div>
+
+  <section class="card" id="report" aria-live="polite"></section>
+</main>
+
+<script>
+/* ------------------------------------------------------------------
+   WORD LIST – edit here to change the words.
+   en    = English word
+   pl    = Polish word
+   gaps  = one or more variants; each variant is a list of 2–3 letter
+           positions (0 = first letter) that are left out
+   wrong = the word with ONE spelling mistake (task 4)
+   tip   = explanation shown after checking
+------------------------------------------------------------------- */
+const WORDS = [
+  {en:'amphibian',   pl:'płaz',            gaps:[[2,3],[6,7]],   wrong:'amfibian',    tip:'It starts with <b>amph-</b> (the letters <b>ph</b> sound like f) and ends with <b>-ian</b>: am-PHIB-i-an.'},
+  {en:'aquarium',    pl:'akwarium',        gaps:[[1,2]],         wrong:'aquarum',     tip:'<b>aqu-</b> comes from "aqua" (water), and the word ends with <b>-ium</b>: a-QUAR-i-um.'},
+  {en:'butterfly',   pl:'motyl',           gaps:[[2,3],[4,7]],   wrong:'buterfly',    tip:'Two words in one: <b>butter</b> + <b>fly</b>. Remember the double <b>t</b>.'},
+  {en:'cheetah',     pl:'gepard',          gaps:[[2,3]],         wrong:'cheeta',      tip:'<b>ch</b> + <b>ee</b> + <b>tah</b>. The word ends with <b>-ah</b>.'},
+  {en:'creature',    pl:'stworzenie',      gaps:[[2,3,5]],       wrong:'creture',     tip:'The sound /tʃə/ is written <b>-ture</b>, and the first part has <b>ea</b>: cr-ea-ture.'},
+  {en:'crocodile',   pl:'krokodyl',        gaps:[[3,6,8]],       wrong:'crocodyle',   tip:'It starts with <b>c</b> (not k) and ends with <b>-ile</b>: croc-o-dile.'},
+  {en:'giraffe',     pl:'żyrafa',          gaps:[[4,5],[1,6]],   wrong:'girafe',      tip:'Double <b>f</b>, and the word ends with a silent <b>-e</b>: gi-RAFFE.'},
+  {en:'hedgehog',    pl:'jeż',             gaps:[[2,3],[4,6]],   wrong:'hedghog',     tip:'<b>hedge</b> + <b>hog</b>. The sound /dʒ/ is written <b>dge</b>.'},
+  {en:'kangaroo',    pl:'kangur',          gaps:[[6,7]],         wrong:'kangeroo',    tip:'<b>kan-ga-roo</b>: the middle is <b>a</b> (not e), and it ends with a double <b>o</b>.'},
+  {en:'mosquito',    pl:'komar',           gaps:[[3,4],[2,5]],   wrong:'mosqito',     tip:'<b>qu</b> is spelled like in <i>queen</i>, and the word ends with <b>-ito</b>: mos-QUI-to.'},
+  {en:'penguin',     pl:'pingwin',         gaps:[[4,5]],         wrong:'pengwin',     tip:'Not "w"! It is <b>-guin</b>: pen-gu-in.'},
+  {en:'pigeon',      pl:'gołąb',           gaps:[[2,3]],         wrong:'pidgeon',     tip:'The sound /dʒ/ is written <b>ge</b> here, with no d: pi-geon.'},
+  {en:'species',     pl:'gatunek',         gaps:[[3,4],[2,5]],   wrong:'speices',     tip:'It is spelled <b>-cies</b>. The singular and the plural are the same: one species, two species.'},
+  {en:'squirrel',    pl:'wiewiórka',       gaps:[[1,2],[4,5]],   wrong:'squirel',     tip:'It starts with <b>squ-</b> and has a double <b>r</b>: squ-ir-rel.'},
+  {en:'tortoise',    pl:'żółw lądowy',     gaps:[[4,5,6]],       wrong:'tortoice',    tip:'It ends with <b>-oise</b>: tor-toise. (A <i>turtle</i> lives in water, a <i>tortoise</i> on land.)'},
+  {en:'whistle',     pl:'gwizdać',         gaps:[[1,4]],         wrong:'whisle',      tip:'The <b>t</b> is silent but you must write it, and <b>h</b> comes after w: wh-is-tle.'}
+];
+/* ------------------------------------------------------------------ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).trim().toLowerCase().replace(/\s+/g,' ');
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+const TASKS = {1:'Match', 2:'Gaps', 3:'Translate', 4:'Mistake'};
+const items = [];
+function reg(o){ o.attempts=[]; o.status='todo'; o.locked=false; items.push(o); return o; }
+
+function refresh(){
+  const done = items.filter(i => i.locked).length;
+  $('#progText').textContent = done + ' / ' + items.length + ' done';
+  $('#progBar').style.width = (items.length ? done/items.length*100 : 0) + '%';
+}
+function show(fb, kind, html){ fb.className = 'fb show ' + kind; fb.innerHTML = html; }
+
+/* generic row with Check button + feedback */
+function buildRow(item, qHTML, controlEl, getValue, lock, reveal){
+  const row = document.createElement('div'); row.className = 'row';
+  const q = document.createElement('div'); q.className = 'q'; q.innerHTML = qHTML;
+  const a = document.createElement('div'); a.className = 'a'; a.appendChild(controlEl);
+  const btn = document.createElement('button'); btn.type='button'; btn.className='check'; btn.textContent='Check';
+  const fb = document.createElement('div'); fb.className='fb'; fb.setAttribute('role','status');
+  row.append(q, a, btn, fb);
+
+  btn.addEventListener('click', () => {
+    if (item.locked) return;
+    const v = getValue();
+    if (v === null) { show(fb,'info','Write or choose your answer first.'); return; }
+    item.attempts.push(v);
+    if (norm(v) === norm(item.answer)) {
+      item.status = item.attempts.length === 1 ? 'first' : 'retry';
+      item.locked = true; lock(); btn.disabled = true;
+      show(fb,'ok','✓ Correct! ' + item.tip);
+    } else if (item.attempts.length >= 2) {
+      item.status = 'wrong'; item.locked = true; lock(); reveal(); btn.disabled = true;
+      show(fb,'no','✗ The correct answer is <b>' + esc(item.answer) + '</b>. ' + item.tip);
+    } else {
+      show(fb,'no','✗ Not quite – try once more. <span class="hint">Hint: ' + item.tip + '</span>');
+    }
+    refresh();
+  });
+  return {row, btn};
+}
+
+/* ---------- Task 1: match ---------- */
+const optionOrder = shuffle(WORDS.map(w => w.en));
+WORDS.forEach(w => {
+  const item = reg({task:1, word:w.en, qtext:w.pl, answer:w.en, tip:w.tip});
+  const sel = document.createElement('select');
+  sel.setAttribute('aria-label','English word for ' + w.pl);
+  sel.innerHTML = '<option value="">– choose –</option>' + optionOrder.map(o => '<option value="'+esc(o)+'">'+esc(o)+'</option>').join('');
+  const {row} = buildRow(item, esc(w.pl), sel,
+    () => sel.value || null,
+    () => { sel.disabled = true; },
+    () => { sel.value = w.en; });
+  $('#t1rows').appendChild(row);
+});
+
+/* ---------- Task 2: gaps ---------- */
+shuffle(WORDS.flatMap(w => w.gaps.map(g => ({w, g})))).forEach(({w, g}) => {
+  const letters = w.en.split('');
+  const pattern = letters.map((c,i) => g.includes(i) ? '_' : c).join('');
+  const item = reg({task:2, word:w.en, qtext:pattern, answer:w.en, tip:w.tip});
+  const box = document.createElement('div'); box.className = 'gaps';
+  const inputs = [];
+  letters.forEach((c,i) => {
+    if (g.includes(i)) {
+      const inp = document.createElement('input');
+      inp.type='text'; inp.maxLength=1; inp.autocomplete='off'; inp.spellcheck=false;
+      inp.setAttribute('autocapitalize','none'); inp.setAttribute('aria-label','missing letter ' + (inputs.length+1));
+      inp.dataset.pos = i;
+      inputs.push(inp); box.appendChild(inp);
+    } else {
+      const s = document.createElement('span'); s.textContent = c; box.appendChild(s);
+    }
+  });
+  const {row, btn} = buildRow(item, esc(w.pl) + '<small>' + esc(pattern) + '</small>', box,
+    () => {
+      if (inputs.some(i => !i.value.trim())) return null;
+      return letters.map((c,i) => g.includes(i) ? inputs.find(x => +x.dataset.pos===i).value.trim() : c).join('');
+    },
+    () => inputs.forEach(i => i.disabled = true),
+    () => inputs.forEach(i => i.value = letters[+i.dataset.pos]));
+  inputs.forEach((inp, k) => {
+    inp.addEventListener('input', () => { if (inp.value && inputs[k+1]) inputs[k+1].focus(); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !inp.value && inputs[k-1]) inputs[k-1].focus();
+      if (e.key === 'Enter') btn.click();
+    });
+  });
+  $('#t2rows').appendChild(row);
+});
+
+/* ---------- Task 3 & 4: text answers ---------- */
+function textTask(taskNo, container, list, qHTML, qtext){
+  list.forEach(w => {
+    const item = reg({task:taskNo, word:w.en, qtext:qtext(w), answer:w.en, tip:w.tip});
+    const inp = document.createElement('input');
+    inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false;
+    inp.setAttribute('autocapitalize','none'); inp.setAttribute('autocorrect','off');
+    inp.setAttribute('aria-label','Your answer');
+    inp.placeholder = 'Write the English word';
+    const {row, btn} = buildRow(item, qHTML(w), inp,
+      () => inp.value.trim() ? inp.value : null,
+      () => { inp.disabled = true; },
+      () => { inp.value = w.en; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+    container.appendChild(row);
+  });
+}
+textTask(3, $('#t3rows'), shuffle(WORDS), w => esc(w.pl), w => w.pl);
+textTask(4, $('#t4rows'), shuffle(WORDS),
+  w => '<span class="wrongword">' + esc(w.wrong) + '</span><small>' + esc(w.pl) + '</small>',
+  w => w.wrong);
+$('#t4rows').querySelectorAll('input').forEach(i => i.placeholder = 'Write it correctly');
+
+
+/* ---------- decorative scene: students studying ---------- */
+function kid(x, skin, hair, shirt, style){
+  let h = '';
+  if (style === 'long') h += '<rect x="-30" y="64" width="13" height="52" rx="6" fill="'+hair+'"/><rect x="17" y="64" width="13" height="52" rx="6" fill="'+hair+'"/>';
+  if (style === 'pony') h += '<circle cx="28" cy="70" r="11" fill="'+hair+'"/>';
+  if (style === 'bun')  h += '<circle cx="0" cy="55" r="11" fill="'+hair+'"/>';
+  return '<g transform="translate('+x+',0)">'
+    + '<rect x="-36" y="112" width="72" height="92" rx="24" fill="'+shirt+'"/>'
+    + '<rect x="-7" y="98" width="14" height="18" fill="'+skin+'"/>'
+    + h
+    + '<circle cx="0" cy="84" r="26" fill="'+skin+'"/>'
+    + '<path d="M-27 84 A27 27 0 0 1 27 84 Q14 69 0 71 Q-14 69 -27 84Z" fill="'+hair+'"/>'
+    + '<circle cx="-8" cy="91" r="2.4" fill="#3a2a22"/><circle cx="8" cy="91" r="2.4" fill="#3a2a22"/>'
+    + '<path d="M-5 101 Q0 105 5 101" stroke="#3a2a22" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    /* desk, open book, arms (simple cartoon hands) */
+    + '<rect x="-58" y="150" width="116" height="14" rx="4" fill="#e8dcc6"/>'
+    + '<rect x="-50" y="164" width="7" height="40" fill="#cdbfa4"/>'
+    + '<rect x="43" y="164" width="7" height="40" fill="#cdbfa4"/>'
+    + '<path d="M-40 150 L-1 150 L-1 134 L-40 139Z" fill="#fff"/><path d="M1 150 L40 150 L40 139 L1 134Z" fill="#fff"/>'
+    + '<path d="M-1 134 L-1 150" stroke="#9fb0c6" stroke-width="2"/>'
+    + '<path d="M-30 142 H-8 M-30 146 H-8 M8 142 H30 M8 146 H30" stroke="#b9c7d8" stroke-width="1.5"/>'
+    + '<ellipse cx="-42" cy="138" rx="9" ry="15" fill="'+shirt+'"/><ellipse cx="42" cy="138" rx="9" ry="15" fill="'+shirt+'"/>'
+    + '<circle cx="-38" cy="150" r="6" fill="'+skin+'"/><circle cx="38" cy="150" r="6" fill="'+skin+'"/>'
+    + '</g>';
+}
+function plant(x){
+  return '<g transform="translate('+x+',0)"><rect x="-12" y="168" width="24" height="26" rx="4" fill="#b23a48"/>'
+    + '<path d="M0 168 C-18 150 -20 130 -8 118 C-4 134 -2 150 0 168Z M0 168 C14 150 20 134 12 120 C6 136 2 152 0 168Z M0 168 C-2 140 2 124 0 108 C6 126 6 148 0 168Z" fill="#2e7d6b"/></g>';
+}
+function scene(){
+  return '<svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg">'
+    + kid(60,  '#f1c9a5', '#3b2a20', '#dbe6f3', 'long')
+    + kid(200, '#8d5a3b', '#111111', '#2f5d8c', 'short')
+    + plant(290)
+    + kid(380, '#f6d7bd', '#d9a441', '#b23a48', 'pony')
+    + kid(520, '#c68e63', '#7a3b1d', '#f3ede2', 'bun')
+    + '</svg>';
+}
+$('#sceneHero').innerHTML = scene();
+$('#sceneBg').innerHTML = scene() + scene();
+
+/* ---------- Report ---------- */
+const STATUS = {
+  first:{label:'✓ Correct',            cls:'first'},
+  retry:{label:'↻ Correct (2nd try)',  cls:'retry'},
+  wrong:{label:'✗ Mistake',            cls:'wrong'},
+  todo: {label:'– Not tried',          cls:'todo'}
+};
+
+function buildReport(){
+  const name = $('#name').value.trim();
+  const c = {first:0, retry:0, wrong:0, todo:0};
+  items.forEach(i => c[i.status]++);
+  const total = items.length;
+  const good = c.first + c.retry;
+  const pct = Math.round(good/total*100);
+
+  let html = '<h2>Report' + (name ? ' – ' + esc(name) : '') + '</h2>';
+  html += '<p style="color:var(--muted);margin-top:0">' + new Date().toLocaleDateString('en-GB') + '</p>';
+  html += '<div class="stats">'
+    + '<div class="stat"><b>' + good + ' / ' + total + '</b><span>correct (' + pct + '%)</span></div>'
+    + '<div class="stat"><b>' + c.first + '</b><span>right the first time</span></div>'
+    + '<div class="stat"><b>' + c.retry + '</b><span>right on the 2nd try</span></div>'
+    + '<div class="stat"><b>' + c.wrong + '</b><span>mistakes</span></div>'
+    + (c.todo ? '<div class="stat"><b>' + c.todo + '</b><span>not tried</span></div>' : '')
+    + '</div>';
+
+  /* per task */
+  html += '<table><thead><tr><th>Task</th><th>Correct</th><th>Right first time</th></tr></thead><tbody>';
+  [1,2,3,4].forEach(t => {
+    const li = items.filter(i => i.task === t);
+    const g = li.filter(i => i.status==='first' || i.status==='retry').length;
+    const f = li.filter(i => i.status==='first').length;
+    html += '<tr><td>Task ' + t + ' – ' + TASKS[t] + '</td><td>' + g + ' / ' + li.length + '</td><td>' + f + ' / ' + li.length + '</td></tr>';
+  });
+  html += '</tbody></table>';
+
+  /* words to practise */
+  const again = [...new Set(items.filter(i => i.status !== 'first').map(i => i.word))];
+  html += '<div class="practise">' + (again.length
+    ? '<b>Words to practise again:</b> ' + again.map(esc).join(', ')
+    : '<b>Excellent!</b> Every answer was right the first time.') + '</div>';
+
+  /* full list */
+  html += '<h3 style="color:var(--navy)">All answers</h3><div class="table-scroll"><table><thead><tr>'
+    + '<th>#</th><th>Task</th><th>Question</th><th>Your answer</th><th>Correct answer</th><th>Result</th></tr></thead><tbody>';
+  items.forEach((i, n) => {
+    const st = STATUS[i.status];
+    html += '<tr class="' + st.cls + '"><td>' + (n+1) + '</td><td>' + i.task + '</td><td>' + esc(i.qtext) + '</td>'
+      + '<td>' + (i.attempts.length ? i.attempts.map(esc).join(' → ') : '–') + '</td>'
+      + '<td><b>' + esc(i.answer) + '</b></td><td class="res">' + st.label + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<div class="actions"><button class="primary" onclick="window.print()">Print / save as PDF</button>'
+        + '<button class="ghost" onclick="if(confirm(\'Start again? Your answers will be cleared.\'))location.reload()">Start again</button></div>';
+
+  const rep = $('#report');
+  rep.innerHTML = html;
+  rep.classList.add('show');
+  rep.scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('#showReport').addEventListener('click', buildReport);
+refresh();
+</script>
+</body>
+</html>

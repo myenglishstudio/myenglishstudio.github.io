@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phrasal Verbs Mastery — Interactive Workbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --secondary: #0f172a;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --error: #ef4444;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --border-light: rgba(226, 232, 240, 0.9);
+      --shadow-lg: 0 20px 45px -15px rgba(15, 23, 42, 0.25);
+      --shadow-md: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-color: #0f172a;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Real-People Background Layer with Subtle Slideshow */
+    .bg-gallery {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.8s ease-in-out, transform 12s ease-out;
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.80) 0%,
+        rgba(30, 41, 59, 0.72) 50%,
+        rgba(15, 23, 42, 0.85) 100%
+      );
+      backdrop-filter: blur(4px);
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      color: white;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stat-pill span.num {
+      color: #38bdf8;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-top:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-top.shuffle-btn {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-top.shuffle-btn:hover {
+      background: rgba(14, 165, 233, 0.38);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-top: 0.65rem;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      transition: width 0.4s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.15rem;
+      line-height: 1.2;
+      color: var(--secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .nav-pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .hero-photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 215px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Section Cards */
+    .task-section {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    @media (max-width: 640px) {
+      .task-section {
+        padding: 1.35rem;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .section-score-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Word Bank Helper */
+    .word-bank {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .word-bank-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* Task 1 Matching Grid */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .match-item {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .match-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .match-item.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .match-verb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .match-verb {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .match-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .match-feedback {
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .match-item.correct .match-feedback {
+      display: block;
+      color: #065f46;
+    }
+
+    .match-item.incorrect .match-feedback {
+      display: block;
+      color: #991b1b;
+    }
+
+    .task1-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Question Cards for Tasks 2, 3, 4 */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.05rem 1.2rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-card.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .q-card.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .q-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .q-text {
+      flex: 1 1 560px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      background: #e2e8f0;
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      margin-right: 0.55rem;
+    }
+
+    .gap-input {
+      display: inline-block;
+      width: 135px;
+      padding: 0.28rem 0.6rem;
+      margin: 0 0.25rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .gap-input.verb-input {
+      width: 165px;
+    }
+
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+
+    .q-card.correct .gap-input {
+      border-color: var(--success);
+      color: #065f46;
+      background: #fff;
+    }
+
+    .q-card.incorrect .gap-input {
+      border-color: var(--error);
+      color: #991b1b;
+      background: #fff;
+    }
+
+    /* Task 4 Correction Controls */
+    .t4-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+      width: 100%;
+    }
+
+    .t4-input {
+      flex: 1 1 280px;
+      padding: 0.48rem 0.75rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .t4-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .t4-input:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .no-mistake-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .no-mistake-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Check Button */
+    .btn-check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.05rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-check:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-check:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--secondary);
+      border: 1.5px solid #cbd5e1;
+      padding: 0.55rem 1.15rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* Explanation Box */
+    .explanation {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .q-card.correct .explanation {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      color: #065f46;
+      border-left: 4px solid var(--success);
+    }
+
+    .q-card.incorrect .explanation {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      color: #7f1d1d;
+      border-left: 4px solid var(--error);
+    }
+
+    /* Final Report Section */
+    .report-section {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid #818cf8;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .report-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .summary-card .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .summary-card .value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-top: 0.25rem;
+    }
+
+    .summary-card.highlight {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+    }
+
+    .summary-card.highlight .value {
+      color: var(--primary);
+    }
+
+    .report-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table.report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    table.report-table th {
+      background: #f1f5f9;
+      color: var(--secondary);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    table.report-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-wrong {
+      background: var(--error-bg);
+      color: #b91c1c;
+    }
+
+    .badge-unanswered {
+      background: var(--warning-bg);
+      color: #b45309;
+    }
+
+    .perfect-banner {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #065f46;
+      padding: 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Reference Drawer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ref-list {
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .ref-list strong {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Real People Photography Background Slideshow -->
+  <div class="bg-gallery" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1920&q=80');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation & Score Tracker -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-badge">ESL / C1</span>
+        <span class="brand-title">Phrasal Verbs in Context</span>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill">Checked: <span class="num" id="stat-checked">0 / 95</span></div>
+        <div class="stat-pill">Score: <span class="num" id="stat-score">0 / 95</span></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn-top shuffle-btn" type="button" onclick="reshuffleAll()">Shuffle Questions</button>
+        <button class="btn-top" type="button" onclick="toggleRefModal(true)">17 Source Sentences</button>
+        <button class="btn-top" type="button" onclick="scrollToReport()">Final Report</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Intro -->
+    <section class="hero-card">
+      <div>
+        <span class="hero-tag">Interactive Practice Suite &bull; Randomized Order</span>
+        <h1>Master 17 Essential Phrasal Verbs</h1>
+        <p>
+          Complete all four tasks based on real-life contexts—from workplace dynamics and personal resilience to everyday habits. All items are shuffled into a mixed order so you rely on context rather than sequence. Check each sentence individually for instant feedback and explanations, then review your full diagnostic report at the bottom.
+        </p>
+        <div class="nav-pills">
+          <a href="#task1" class="nav-pill">Task 1: Matching (17)</a>
+          <a href="#task2" class="nav-pill">Task 2: Prepositions (30)</a>
+          <a href="#task3" class="nav-pill">Task 3: Missing Verbs (30)</a>
+          <a href="#task4" class="nav-pill">Task 4: Error Correction (18)</a>
+          <a href="#report" class="nav-pill">Diagnostic Report</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Students collaborating around laptops and notebooks" />
+        <div class="hero-photo-caption">
+          Real-world English usage &bull; Instant feedback &amp; mistake analysis
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK 1: MATCHING -->
+    <section class="task-section" id="task1">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Task 1</span>
+          <h2>Match the Phrasal Verbs with Their Meanings</h2>
+          <p>Select the accurate definition for each of the 17 phrasal verbs as used in the reference sentences.</p>
+        </div>
+        <div class="section-score-box" id="t1-score-box">Score: 0 / 17</div>
+      </div>
+
+      <div class="match-grid" id="task1-container"></div>
+
+      <div class="task1-actions">
+        <button type="button" class="btn-check" onclick="checkTask1()">Check All Matches</button>
+        <button type="button" class="btn-secondary" onclick="resetTask1()">Reset Task 1</button>
+      </div>
+    </section>
+
+    <!-- TASK 2: MISSING PREPOSITIONS / PARTICLES -->
+    <section class="task-section" id="task2">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Task 2</span>
+          <h2>Fill in the Gaps with the Missing Prepositions / Particles</h2>
+          <p>Complete each of the 30 mixed sentences with the missing particle or preposition (e.g., <em>off, over, up, into, at, on, out, aside, down to, away, between, around</em>), then click <strong>Check</strong>.</p>
+        </div>
+        <div class="section-score-box" id="t2-score-box">Score: 0 / 30</div>
+      </div>
+
+      <div class="word-bank">
+        <div class="word-bank-title">Particle / Preposition Bank (can be used multiple times)</div>
+        <div class="word-chips">
+          <span class="word-chip">off</span>
+          <span class="word-chip">over</span>
+          <span class="word-chip">up</span>
+          <span class="word-chip">into</span>
+          <span class="word-chip">out at</span>
+          <span class="word-chip">on</span>
+          <span class="word-chip">out</span>
+          <span class="word-chip">aside</span>
+          <span class="word-chip">down to</span>
+          <span class="word-chip">away</span>
+          <span class="word-chip">between</span>
+          <span class="word-chip">around</span>
+        </div>
+      </div>
+
+      <div class="question-list" id="task2-container"></div>
+    </section>
+
+    <!-- TASK 3: MISSING VERBS -->
+    <section class="task-section" id="task3">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Task 3</span>
+          <h2>Fill in the Gaps with the Missing Verbs</h2>
+          <p>Supply the correct verb in the appropriate tense and form (e.g., past simple, continuous, infinitive, or participle) for each of the 30 randomized sentences, then click <strong>Check</strong>.</p>
+        </div>
+        <div class="section-score-box" id="t3-score-box">Score: 0 / 30</div>
+      </div>
+
+      <div class="word-bank">
+        <div class="word-bank-title">Base Verbs Bank (conjugate to fit the grammar of each sentence)</div>
+        <div class="word-chips">
+          <span class="word-chip">brush</span>
+          <span class="word-chip">run</span>
+          <span class="word-chip">shoot</span>
+          <span class="word-chip">dive</span>
+          <span class="word-chip">hit</span>
+          <span class="word-chip">spur</span>
+          <span class="word-chip">strike</span>
+          <span class="word-chip">sweep</span>
+          <span class="word-chip">boil</span>
+          <span class="word-chip">drag</span>
+          <span class="word-chip">sandwich</span>
+          <span class="word-chip">eat</span>
+          <span class="word-chip">soldier</span>
+          <span class="word-chip">fish</span>
+          <span class="word-chip">drink</span>
+          <span class="word-chip">flood</span>
+          <span class="word-chip">nose</span>
+        </div>
+      </div>
+
+      <div class="question-list" id="task3-container"></div>
+    </section>
+
+    <!-- TASK 4: ERROR CORRECTION -->
+    <section class="task-section" id="task4">
+      <div class="section-header">
+        <div>
+          <span class="section-badge">Task 4</span>
+          <h2>Correct the Mistakes (If Any)</h2>
+          <p>Examine the phrasal verb usage in each sentence (prepositions, pronoun placement, or verb choice). Write the corrected phrase or full sentence, or tick <strong>No mistake</strong> if the sentence is completely accurate.</p>
+        </div>
+        <div class="section-score-box" id="t4-score-box">Score: 0 / 18</div>
+      </div>
+
+      <div class="question-list" id="task4-container"></div>
+    </section>
+
+    <!-- FINAL DIAGNOSTIC REPORT -->
+    <section class="report-section" id="report">
+      <div class="report-header">
+        <div>
+          <span class="section-badge">Performance Summary</span>
+          <h2>Final Diagnostic Report &amp; Mistake Log</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            Updates automatically as you check answers, or click the button to compile all mistakes and unanswered items.
+          </p>
+        </div>
+        <button type="button" class="btn-check" onclick="generateReport(true)">Generate / Refresh Full Report</button>
+      </div>
+
+      <div class="report-summary-grid">
+        <div class="summary-card highlight">
+          <div class="label">Total Score</div>
+          <div class="value" id="rep-total">0 / 95</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Task 1 (Matching)</div>
+          <div class="value" id="rep-t1">0 / 17</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Task 2 (Prepositions)</div>
+          <div class="value" id="rep-t2">0 / 30</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Task 3 (Missing Verbs)</div>
+          <div class="value" id="rep-t3">0 / 30</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Task 4 (Corrections)</div>
+          <div class="value" id="rep-t4">0 / 18</div>
+        </div>
+      </div>
+
+      <div id="report-details-container"></div>
+    </section>
+  </main>
+
+  <!-- Reference Modal with Original 17 Sentences -->
+  <div class="modal-backdrop" id="ref-modal" onclick="if(event.target===this) toggleRefModal(false)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>17 Reference Context Sentences</h3>
+        <button type="button" class="btn-secondary" onclick="toggleRefModal(false)">Close</button>
+      </div>
+      <ol class="ref-list">
+        <li>When I brought up my concerns about the project, my supervisor just <strong>brushed me off</strong>, saying everything would work out on its own.</li>
+        <li>During the storm, I accidentally <strong>ran over</strong> a fallen tree branch, and I had to check if my tires were damaged.</li>
+        <li>Over the last year, food prices have <strong>shot up</strong>, making it difficult for many families to afford basic groceries.</li>
+        <li>After getting home from work, I immediately <strong>dove into</strong> the new TV series everyone’s been talking about, losing track of time.</li>
+        <li>The athlete <strong>hit out at</strong> journalists after receiving harsh criticism for his performance in the last game.</li>
+        <li>Hearing my friend’s success story really <strong>spurred me on</strong> to apply for that challenging job I’ve been hesitant about.</li>
+        <li>He decided to <strong>strike out</strong> on his own and start his own tech company after years of working for large corporations.</li>
+        <li>The committee's decision to <strong>sweep aside</strong> the safety concerns raised by staff led to widespread dissatisfaction.</li>
+        <li>Most debates about national policy ultimately <strong>boil down to</strong> the distribution of wealth and resources.</li>
+        <li>I find it hard to <strong>drag myself away</strong> from social media once I start scrolling, even though I know it’s wasting my time.</li>
+        <li>She often feels <strong>sandwiched between</strong> her responsibilities at work and the demands of taking care of her family.</li>
+        <li>The unexpected home repairs really <strong>ate into</strong> our vacation savings this year.</li>
+        <li>Even though the hike was tough, we all <strong>soldiered on</strong>, determined to reach the summit before sunset.</li>
+        <li>While cleaning the car, I <strong>fished out</strong> an old receipt that reminded me of a trip I had completely forgotten about.</li>
+        <li>At the end of the day, I love to sit by the window with a cup of tea and just <strong>drink in</strong> the view of the sunset.</li>
+        <li>When the new mall opened, people <strong>flooded into</strong> the stores, eager to check out the sales and new products.</li>
+        <li>I caught my neighbour <strong>nosing around</strong> my garden, probably curious about the new plants I had just put in.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Subtle Background Slideshow of Real People Studying/Collaborating
+    const slides = document.querySelectorAll('.bg-slide');
+    let currentSlide = 0;
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 9000);
+
+    // Fisher-Yates Unbiased Shuffle
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ==========================
+    // MASTER DATA DEFINITIONS
+    // ==========================
+
+    const TASK1_DATA_RAW = [
+      { id: 't1_1', verb: 'brush (someone) off', meaning: 'To dismiss, ignore, or treat someone or their concerns as unimportant in an abrupt way.' },
+      { id: 't1_2', verb: 'run over (something)', meaning: 'To hit and drive across an object or obstacle with a vehicle.' },
+      { id: 't1_3', verb: 'shoot up', meaning: 'To rise, increase, or grow very rapidly and sharply.' },
+      { id: 't1_4', verb: 'dive into (something)', meaning: 'To start doing or engaging with something enthusiastically and without hesitation.' },
+      { id: 't1_5', verb: 'hit out at (someone)', meaning: 'To criticize or attack someone strongly and publicly in response to something.' },
+      { id: 't1_6', verb: 'spur (someone) on', meaning: 'To encourage, motivate, or urge someone to take action or keep going.' },
+      { id: 't1_7', verb: 'strike out (on one’s own)', meaning: 'To start an independent venture, path, or business away from established organizations.' },
+      { id: 't1_8', verb: 'sweep (something) aside', meaning: 'To quickly dismiss, disregard, or refuse to consider an objection, rule, or concern.' },
+      { id: 't1_9', verb: 'boil down to (something)', meaning: 'To have something as the most essential, fundamental, or simplified factor.' },
+      { id: 't1_10', verb: 'drag (oneself) away (from)', meaning: 'To force oneself to leave or stop doing something captivating or addictive.' },
+      { id: 't1_11', verb: 'be sandwiched between', meaning: 'To be tightly squeezed or caught in the middle of two competing pressures or things.' },
+      { id: 't1_12', verb: 'eat into (something)', meaning: 'To gradually use up or reduce a significant portion of money, time, or resources.' },
+      { id: 't1_13', verb: 'soldier on', meaning: 'To continue persevering bravely with a difficult task despite obstacles or fatigue.' },
+      { id: 't1_14', verb: 'fish (something) out', meaning: 'To pull or search out an item from inside a bag, pocket, container, or clutter.' },
+      { id: 't1_15', verb: 'drink in (something)', meaning: 'To absorb, enjoy, and take in a beautiful sight, sound, or atmosphere with full attention.' },
+      { id: 't1_16', verb: 'flood into (a place)', meaning: 'To enter or arrive in a place in very large numbers all at once.' },
+      { id: 't1_17', verb: 'nose around', meaning: 'To look around or investigate a place curiously or secretly, often where one is not invited.' }
+    ];
+
+    const TASK2_DATA_RAW = [
+      { id: 't2_1', before: 'When I asked about my delayed promotion, the manager casually brushed me', after: 'with a vague promise to talk next month.', answers: ['off'], explanation: '"Brush someone off" means to dismiss someone or their question abruptly.' },
+      { id: 't2_2', before: 'Be careful backing out of the driveway so you don’t run', after: 'the kids’ bicycles left near the curb.', answers: ['over'], explanation: '"Run over" means to drive across an object with a vehicle.' },
+      { id: 't2_3', before: 'Electricity bills have shot', after: 'by nearly forty percent since the start of winter.', answers: ['up'], explanation: '"Shoot up" means to increase or rise rapidly.' },
+      { id: 't2_4', before: 'As soon as the weekend arrived, Maya dove', after: 'her new mystery novel and finished it by Sunday evening.', answers: ['into'], explanation: '"Dive into" means to immerse oneself enthusiastically in an activity.' },
+      { id: 't2_5', before: 'During the press conference, the director hit', after: 'critics who claimed the documentary was biased.', answers: ['out at'], explanation: '"Hit out at" takes both particles ("out" + "at") when followed by the target of criticism.' },
+      { id: 't2_6', before: 'The loud cheers from the crowd spurred the exhausted runners', after: 'during the final lap of the marathon.', answers: ['on'], explanation: '"Spur someone on" means to motivate or urge someone forward.' },
+      { id: 't2_7', before: 'After ten years as a junior partner, Elena decided to strike', after: 'on her own and open a boutique law firm.', answers: ['out'], explanation: '"Strike out (on one’s own)" means to begin an independent venture.' },
+      { id: 't2_8', before: 'The board cannot simply sweep', after: 'the audit findings without offering a clear explanation.', answers: ['aside'], explanation: '"Sweep aside" means to disregard or push away serious concerns.' },
+      { id: 't2_9', before: 'The success of any startup ultimately boils', after: 'solving a real problem for customers.', answers: ['down to'], explanation: '"Boil down to" requires both "down" and "to" to mean "essentially depends on".' },
+      { id: 't2_10', before: 'I had to drag myself', after: 'from the captivating exhibition so I wouldn’t miss my train.', answers: ['away'], explanation: '"Drag oneself away (from)" means to force oneself to leave something absorbing.' },
+      { id: 't2_11', before: 'Our tiny booth at the café was sandwiched', after: 'two noisy groups celebrating birthdays.', answers: ['between'], explanation: '"Sandwiched between" describes being squeezed in the middle of two things or pressures.' },
+      { id: 't2_12', before: 'Daily commuting costs are really eating', after: 'my monthly disposable income.', answers: ['into'], explanation: '"Eat into" means to consume or erode a portion of savings, money, or time.' },
+      { id: 't2_13', before: 'Despite losing their lead in the second half, the team soldiered', after: 'and managed to force a draw.', answers: ['on'], explanation: '"Soldier on" means to keep going with determination despite difficulties.' },
+      { id: 't2_14', before: 'He reached deep into his coat pocket and fished', after: 'a crumpled train ticket.', answers: ['out'], explanation: '"Fish out" means to retrieve an item from inside a pocket, bag, or clutter.' },
+      { id: 't2_15', before: 'We stood quietly on the cliffside for ten minutes just drinking', after: 'the breathtaking ocean panorama.', answers: ['in'], explanation: '"Drink in" means to absorb and appreciate a view or sensory experience.' },
+      { id: 't2_16', before: 'As soon as the stadium gates opened, thousands of fans flooded', after: 'the arena.', answers: ['into'], explanation: '"Flood into" describes large crowds entering a space rapidly.' },
+      { id: 't2_17', before: 'I noticed someone nosing', after: 'the storage room when the office was supposed to be empty.', answers: ['around', 'round'], explanation: '"Nose around" means to pry or look around curiously in a place.' },
+      { id: 't2_18', before: 'She tried to complain about the faulty laptop, but customer service brushed her concerns', after: '.', answers: ['off', 'aside'], explanation: 'Both "brush off" and "sweep aside" fit dismissing concerns; here "brush ... off" matches the verb "brushed".' },
+      { id: 't2_19', before: 'Demand for renewable energy engineers has shot', after: 'dramatically over the past five years.', answers: ['up'], explanation: '"Shoot up" expresses rapid growth or increase.' },
+      { id: 't2_20', before: 'Instead of hesitating, the interns immediately dove', after: 'brainstorming ideas for the campaign.', answers: ['into'], explanation: '"Dive into + -ing" means to begin an activity eagerly right away.' },
+      { id: 't2_21', before: 'The union leader hit', after: 'the proposed wage freeze during a live television interview.', answers: ['out at'], explanation: '"Hit out at" means to publicly attack or criticize a policy or person.' },
+      { id: 't2_22', before: 'Receiving positive feedback from her mentor spurred Nia', after: 'to submit her research paper to an international journal.', answers: ['on'], explanation: '"Spur someone on" means to encourage someone to take an ambitious step.' },
+      { id: 't2_23', before: 'When negotiations stalled, the chairwoman swept', after: 'minor procedural objections to focus on the main vote.', answers: ['aside'], explanation: '"Sweep aside" means to dismiss objections so progress can continue.' },
+      { id: 't2_24', before: 'Choosing between those two job offers really boils', after: 'whether you value salary or work-life balance more.', answers: ['down to'], explanation: '"Boil down to" identifies the core deciding factor.' },
+      { id: 't2_25', before: 'With two back-to-back deadlines, I feel completely sandwiched', after: 'client meetings and urgent reports.', answers: ['between'], explanation: '"Sandwiched between" expresses being trapped between two competing demands.' },
+      { id: 't2_26', before: 'Long administrative meetings have been eating', after: 'the time we need for actual software development.', answers: ['into'], explanation: '"Eat into" applies to both time and money being gradually consumed.' },
+      { id: 't2_27', before: 'Even with a mild cold, the presenter soldiered', after: 'until the end of the two-hour workshop.', answers: ['on'], explanation: '"Soldier on" means to persevere steadily despite discomfort.' },
+      { id: 't2_28', before: 'She opened the kitchen drawer and fished', after: 'a spare set of keys from beneath the mail.', answers: ['out'], explanation: '"Fish out" means to extract an item from a cluttered space.' },
+      { id: 't2_29', before: 'Tourists paused in the sunlit courtyard to drink', after: 'the sound of the street violinist.', answers: ['in'], explanation: '"Drink in" can refer to absorbing music, sights, or atmosphere.' },
+      { id: 't2_30', before: 'After the concert ended, hungry crowds flooded', after: 'all the late-night diners on the avenue.', answers: ['into'], explanation: '"Flood into" means to pour into a venue in large numbers.' }
+    ];
+
+    const TASK3_DATA_RAW = [
+      { id: 't3_1', before: 'When I tried to explain why the deadline was unrealistic, the client simply', after: 'me off and ended the call.', answers: ['brushed'], explanation: 'Past simple "brushed" pairs with "off" ("brushed me off" = dismissed me).' },
+      { id: 't3_2', before: 'A delivery van accidentally', after: 'over my neighbor’s mailbox while reversing in the fog.', answers: ['ran'], explanation: 'Past simple "ran" + "over" ("ran over" = drove across/hit with a vehicle).' },
+      { id: 't3_3', before: 'Rental prices in the city center have', after: 'up so fast that many young professionals are moving to the suburbs.', answers: ['shot'], explanation: 'Past participle "shot" (after "have") + "up" ("have shot up" = risen sharply).' },
+      { id: 't3_4', before: 'Without wasting a second, the students', after: 'into the coding challenge as soon as the timer started.', answers: ['dove', 'dived'], explanation: 'Past simple "dove" (or "dived") + "into" = started enthusiastically.' },
+      { id: 't3_5', before: 'The senator', after: 'out at the media yesterday for taking her remarks out of context.', answers: ['hit'], explanation: 'Past simple "hit" + "out at" = criticized strongly.' },
+      { id: 't3_6', before: 'Seeing his older sister graduate with honors', after: 'Leo on to take his studies much more seriously.', answers: ['spurred'], explanation: 'Past simple "spurred" (note double "r") + "on" = motivated/encouraged.' },
+      { id: 't3_7', before: 'After years of freelancing, she finally felt ready to', after: 'out on her own and launch a full-service design agency.', answers: ['strike'], explanation: 'Infinitive "strike" (after "to") + "out" = start an independent venture.' },
+      { id: 't3_8', before: 'The executives were criticized for', after: 'aside legitimate environmental warnings in favor of short-term profits.', answers: ['sweeping'], explanation: 'Gerund "sweeping" (after preposition "for") + "aside" = disregarding.' },
+      { id: 't3_9', before: 'At the end of the day, good leadership', after: 'down to trust and clear communication.', answers: ['boils'], explanation: 'Present simple third-person singular "boils" + "down to" = essentially consists of.' },
+      { id: 't3_10', before: 'It took every ounce of willpower to', after: 'myself away from the video game at two in the morning.', answers: ['drag'], explanation: 'Infinitive "drag" (after "to") + "away" = force oneself to stop/leave.' },
+      { id: 't3_11', before: 'Working full-time while studying for a master’s degree left him', after: 'between office shifts and evening lectures.', answers: ['sandwiched'], explanation: 'Past participle "sandwiched" + "between" = squeezed between two demanding commitments.' },
+      { id: 't3_12', before: 'Unforeseen legal fees are steadily', after: 'into the charity’s emergency reserve fund.', answers: ['eating'], explanation: 'Present continuous "eating" (after "are") + "into" = gradually depleting.' },
+      { id: 't3_13', before: 'Half the crew came down with flu, yet the remaining staff', after: 'on and delivered the event on schedule.', answers: ['soldiered'], explanation: 'Past simple "soldiered" + "on" = persevered bravely.' },
+      { id: 't3_14', before: 'She unzipped her backpack and', after: 'out a slightly crushed granola bar.', answers: ['fished'], explanation: 'Past simple "fished" + "out" = pulled out from a bag.' },
+      { id: 't3_15', before: 'We sat on the balcony for hours,', after: 'in the cool mountain air and quiet scenery.', answers: ['drinking'], explanation: 'Participle "drinking" + "in" = absorbing and enjoying the atmosphere.' },
+      { id: 't3_16', before: 'Commuters', after: 'into the train station the moment the delay was finally lifted.', answers: ['flooded'], explanation: 'Past simple "flooded" + "into" = entered in large numbers.' },
+      { id: 't3_17', before: 'Why was that reporter', after: 'around backstage before the keynote speech began?', answers: ['nosing'], explanation: 'Past continuous "nosing" (after "was") + "around" = snooping or looking around curiously.' },
+      { id: 't3_18', before: 'Whenever anyone questions his strategy, he just', after: 'them off with a dismissive wave.', answers: ['brushes'], explanation: 'Present simple third-person singular "brushes" + "off" = dismisses abruptly.' },
+      { id: 't3_19', before: 'Coffee prices', after: 'up last month following severe frosts in major growing regions.', answers: ['shot'], explanation: 'Past simple "shot" + "up" = surged rapidly.' },
+      { id: 't3_20', before: 'She loves', after: 'into complex historical biographies during her summer holidays.', answers: ['diving'], explanation: 'Gerund "diving" (after "loves") + "into" = immersing oneself eagerly.' },
+      { id: 't3_21', before: 'The coach', after: 'out at the referee’s decision during the post-match interview.', answers: ['hit'], explanation: 'Past simple "hit" + "out at" = attacked verbally.' },
+      { id: 't3_22', before: 'Nothing', after: 'an athlete on quite like narrowly missing a medal the year before.', answers: ['spurs'], explanation: 'Present simple third-person singular "spurs" (after "Nothing") + "on" = motivates.' },
+      { id: 't3_23', before: 'Several former engineers left the firm to', after: 'out on their own in the robotics sector.', answers: ['strike'], explanation: 'Infinitive "strike" (after "to") + "out" = branch out independently.' },
+      { id: 't3_24', before: 'You cannot simply', after: 'aside decades of scientific evidence without offering proof.', answers: ['sweep'], explanation: 'Bare infinitive "sweep" (after modal "cannot") + "aside" = dismiss.' },
+      { id: 't3_25', before: 'Everything we discussed in that two-hour meeting', after: 'down to one simple question: can we afford it?', answers: ['boils'], explanation: 'Present simple "boils" (after singular "Everything") + "down to".' },
+      { id: 't3_26', before: 'He finally', after: 'himself away from the computer screen to get some fresh air.', answers: ['dragged'], explanation: 'Past simple "dragged" (note double "g") + "away".' },
+      { id: 't3_27', before: 'The historical museum is', after: 'between two towering glass skyscrapers.', answers: ['sandwiched'], explanation: 'Passive participle "sandwiched" + "between" = positioned tightly in the middle.' },
+      { id: 't3_28', before: 'High inflation has', after: 'into household budgets across the entire country.', answers: ['eaten'], explanation: 'Past participle "eaten" (after "has") + "into" = reduced purchasing power.' },
+      { id: 't3_29', before: 'Despite the pouring rain, the volunteers', after: 'on until every single sandbag was in place.', answers: ['soldiered'], explanation: 'Past simple "soldiered" + "on" = persisted through hardship.' },
+      { id: 't3_30', before: 'He', after: 'out his ringing phone from the bottom of his gym bag.', answers: ['fished'], explanation: 'Past simple "fished" + "out" = retrieved from inside a bag.' }
+    ];
+
+    const TASK4_DATA_RAW = [
+      {
+        id: 't4_1',
+        sentence: 'When I brought up my concerns, my supervisor just brushed off me without listening.',
+        hasMistake: true,
+        accepted: ['brushed me off', 'when i brought up my concerns, my supervisor just brushed me off without listening.'],
+        correctionDisplay: 'brushed me off',
+        explanation: 'With separable phrasal verbs like "brush off", an object pronoun ("me") must go between the verb and the particle: "brushed me off" (not "brushed off me").'
+      },
+      {
+        id: 't4_2',
+        sentence: 'Over the last year, food prices have shot up, making it hard to afford basic groceries.',
+        hasMistake: false,
+        accepted: [],
+        correctionDisplay: 'No mistake',
+        explanation: 'Correct! "Have shot up" is accurately formed and means prices rose rapidly.'
+      },
+      {
+        id: 't4_3',
+        sentence: 'The athlete hit out on journalists after receiving harsh criticism for his performance.',
+        hasMistake: true,
+        accepted: ['hit out at', 'hit out at journalists', 'the athlete hit out at journalists after receiving harsh criticism for his performance.'],
+        correctionDisplay: 'hit out at journalists',
+        explanation: 'The correct preposition is "at", not "on": "hit out at someone" means to criticize someone strongly.'
+      },
+      {
+        id: 't4_4',
+        sentence: 'Hearing my friend’s success story really spurred on me to apply for that challenging job.',
+        hasMistake: true,
+        accepted: ['spurred me on', 'hearing my friend’s success story really spurred me on to apply for that challenging job.', "hearing my friend's success story really spurred me on to apply for that challenging job."],
+        correctionDisplay: 'spurred me on',
+        explanation: 'Personal pronouns ("me", "him", "us") must be placed between "spur" and "on": "spurred me on".'
+      },
+      {
+        id: 't4_5',
+        sentence: 'Most debates about national policy ultimately boil down into the distribution of resources.',
+        hasMistake: true,
+        accepted: ['boil down to', 'boil down to the distribution of resources', 'most debates about national policy ultimately boil down to the distribution of resources.'],
+        correctionDisplay: 'boil down to',
+        explanation: 'The fixed phrasal verb is "boil down to" (not "boil down into").'
+      },
+      {
+        id: 't4_6',
+        sentence: 'He decided to strike out on his own and start his own tech company.',
+        hasMistake: false,
+        accepted: [],
+        correctionDisplay: 'No mistake',
+        explanation: 'Correct! "Strike out on his own" accurately expresses starting an independent venture.'
+      },
+      {
+        id: 't4_7',
+        sentence: 'The committee’s decision to sweep away the safety concerns led to widespread dissatisfaction.',
+        hasMistake: true,
+        accepted: ['sweep aside', 'sweep aside the safety concerns', 'the committee’s decision to sweep aside the safety concerns led to widespread dissatisfaction.', "the committee's decision to sweep aside the safety concerns led to widespread dissatisfaction."],
+        correctionDisplay: 'sweep aside (the safety concerns)',
+        explanation: 'To dismiss or disregard concerns/objections, use "sweep aside" ("sweep away" refers to physically clearing debris or completely destroying something).'
+      },
+      {
+        id: 't4_8',
+        sentence: 'I find it hard to drag away myself from social media once I start scrolling.',
+        hasMistake: true,
+        accepted: ['drag myself away', 'i find it hard to drag myself away from social media once i start scrolling.'],
+        correctionDisplay: 'drag myself away',
+        explanation: 'Reflexive pronouns ("myself", "herself") must sit between "drag" and "away": "drag myself away".'
+      },
+      {
+        id: 't4_9',
+        sentence: 'She often feels sandwiched among her responsibilities at work and the demands of her family.',
+        hasMistake: true,
+        accepted: ['sandwiched between', 'she often feels sandwiched between her responsibilities at work and the demands of her family.'],
+        correctionDisplay: 'sandwiched between',
+        explanation: 'Because there are two distinct pressures (work and family), the correct preposition is "between" ("sandwiched between X and Y").'
+      },
+      {
+        id: 't4_10',
+        sentence: 'The unexpected home repairs really ate on our vacation savings this year.',
+        hasMistake: true,
+        accepted: ['ate into', 'ate into our vacation savings', 'the unexpected home repairs really ate into our vacation savings this year.'],
+        correctionDisplay: 'ate into (our vacation savings)',
+        explanation: 'The correct particle is "into" ("eat into savings/time" = gradually reduce a reserve).'
+      },
+      {
+        id: 't4_11',
+        sentence: 'Even though the hike was tough, we all soldiered on until we reached the summit.',
+        hasMistake: false,
+        accepted: [],
+        correctionDisplay: 'No mistake',
+        explanation: 'Correct! "Soldiered on" means persevered bravely despite difficulty.'
+      },
+      {
+        id: 't4_12',
+        sentence: 'While cleaning the car, I fished up an old receipt from under the seat.',
+        hasMistake: true,
+        accepted: ['fished out', 'fished out an old receipt', 'while cleaning the car, i fished out an old receipt from under the seat.'],
+        correctionDisplay: 'fished out (an old receipt)',
+        explanation: 'To extract or retrieve an item from a pocket, bag, or clutter, use "fish out" (not "fish up").'
+      },
+      {
+        id: 't4_13',
+        sentence: 'At the end of the day, I love to sit by the window and just drink up the view of the sunset.',
+        hasMistake: true,
+        accepted: ['drink in', 'drink in the view', 'drink in the view of the sunset', 'at the end of the day, i love to sit by the window and just drink in the view of the sunset.'],
+        correctionDisplay: 'drink in (the view)',
+        explanation: '"Drink in" means to absorb and enjoy a sight or sound; "drink up" means to finish a beverage.'
+      },
+      {
+        id: 't4_14',
+        sentence: 'When the new mall opened, shoppers flooded into the stores eager to see the sales.',
+        hasMistake: false,
+        accepted: [],
+        correctionDisplay: 'No mistake',
+        explanation: 'Correct! "Flooded into" accurately describes large crowds entering a place.'
+      },
+      {
+        id: 't4_15',
+        sentence: 'I caught my neighbour nosing over my garden, curious about the new plants.',
+        hasMistake: true,
+        accepted: ['nosing around', 'nosing round', 'nosing around my garden', 'i caught my neighbour nosing around my garden, curious about the new plants.'],
+        correctionDisplay: 'nosing around (my garden)',
+        explanation: 'The phrasal verb is "nose around" (looking around curiously), not "nose over".'
+      },
+      {
+        id: 't4_16',
+        sentence: 'During the storm, I accidentally ran across a fallen tree branch and damaged my tire.',
+        hasMistake: true,
+        accepted: ['ran over', 'ran over a fallen tree branch', 'during the storm, i accidentally ran over a fallen tree branch and damaged my tire.'],
+        correctionDisplay: 'ran over (a fallen tree branch)',
+        explanation: '"Run over" means to drive across an object with a vehicle; "run across" means to encounter someone/something by chance.'
+      },
+      {
+        id: 't4_17',
+        sentence: 'After getting home from work, I immediately dove on the new TV series everyone was talking about.',
+        hasMistake: true,
+        accepted: ['dove into', 'dived into', 'dove into the new tv series', 'after getting home from work, i immediately dove into the new tv series everyone was talking about.'],
+        correctionDisplay: 'dove into (the new TV series)',
+        explanation: 'To immerse oneself enthusiastically in an activity or series, use "dive into" (not "dive on").'
+      },
+      {
+        id: 't4_18',
+        sentence: 'Faced with budget cuts, the team had to soldier through on with fewer resources.',
+        hasMistake: true,
+        accepted: ['soldier on', 'faced with budget cuts, the team had to soldier on with fewer resources.'],
+        correctionDisplay: 'soldier on',
+        explanation: 'Do not double the particle: use "soldier on" (not "soldier through on").'
+      }
+    ];
+
+    // Active Shuffled Arrays
+    let TASK1_DATA = [];
+    let TASK2_DATA = [];
+    let TASK3_DATA = [];
+    let TASK4_DATA = [];
+
+    // State Tracker: stores status ('correct' | 'incorrect' | 'unanswered'), userAnswer, correctAnswer, explanation, task, promptLabel
+    const state = {};
+
+    function initState() {
+      Object.keys(state).forEach(k => delete state[k]);
+
+      TASK1_DATA.forEach((item, idx) => {
+        state[item.id] = {
+          task: 'Task 1: Matching',
+          label: `#${idx + 1} Verb: "${item.verb}"`,
+          status: 'unanswered',
+          userAnswer: '—',
+          correctAnswer: item.meaning,
+          explanation: `Meaning of "${item.verb}": ${item.meaning}`
+        };
+      });
+      TASK2_DATA.forEach((item, idx) => {
+        state[item.id] = {
+          task: 'Task 2: Prepositions',
+          label: `#${idx + 1}: "${item.before} [___] ${item.after}"`,
+          status: 'unanswered',
+          userAnswer: '—',
+          correctAnswer: item.answers[0],
+          explanation: item.explanation
+        };
+      });
+      TASK3_DATA.forEach((item, idx) => {
+        state[item.id] = {
+          task: 'Task 3: Missing Verbs',
+          label: `#${idx + 1}: "${item.before} [___] ${item.after}"`,
+          status: 'unanswered',
+          userAnswer: '—',
+          correctAnswer: item.answers[0],
+          explanation: item.explanation
+        };
+      });
+      TASK4_DATA.forEach((item, idx) => {
+        state[item.id] = {
+          task: 'Task 4: Corrections',
+          label: `#${idx + 1}: "${item.sentence}"`,
+          status: 'unanswered',
+          userAnswer: '—',
+          correctAnswer: item.correctionDisplay,
+          explanation: item.explanation
+        };
+      });
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.,!?;:"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // ==========================
+    // RENDER FUNCTIONS
+    // ==========================
+
+    function renderTask1() {
+      const container = document.getElementById('task1-container');
+      const shuffledOptions = shuffleArray(TASK1_DATA_RAW);
+
+      container.innerHTML = TASK1_DATA.map((item, idx) => {
+        const optionsHtml = shuffledOptions
+          .map(opt => `<option value="${opt.id}">${opt.meaning}</option>`)
+          .join('');
+        return `
+          <div class="match-item" id="card-${item.id}">
+            <div class="match-verb-row">
+              <span class="match-verb">${idx + 1}. ${item.verb}</span>
+            </div>
+            <select class="match-select" id="input-${item.id}" aria-label="Meaning for ${item.verb}">
+              <option value="">-- Choose the matching meaning --</option>
+              ${optionsHtml}
+            </select>
+            <div class="match-feedback" id="fb-${item.id}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTask2() {
+      const container = document.getElementById('task2-container');
+      container.innerHTML = TASK2_DATA.map((item, idx) => `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-row">
+            <div class="q-text">
+              <span class="q-num">${idx + 1}</span>
+              ${item.before}
+              <input type="text" class="gap-input" id="input-${item.id}" placeholder="particle" autocomplete="off" onkeydown="if(event.key==='Enter') checkTask2Item('${item.id}')" />
+              ${item.after}
+            </div>
+            <button type="button" class="btn-check" onclick="checkTask2Item('${item.id}')">Check</button>
+          </div>
+          <div class="explanation" id="exp-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderTask3() {
+      const container = document.getElementById('task3-container');
+      container.innerHTML = TASK3_DATA.map((item, idx) => `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-row">
+            <div class="q-text">
+              <span class="q-num">${idx + 1}</span>
+              ${item.before}
+              <input type="text" class="gap-input verb-input" id="input-${item.id}" placeholder="verb form" autocomplete="off" onkeydown="if(event.key==='Enter') checkTask3Item('${item.id}')" />
+              ${item.after}
+            </div>
+            <button type="button" class="btn-check" onclick="checkTask3Item('${item.id}')">Check</button>
+          </div>
+          <div class="explanation" id="exp-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderTask4() {
+      const container = document.getElementById('task4-container');
+      container.innerHTML = TASK4_DATA.map((item, idx) => `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-row">
+            <div class="q-text">
+              <span class="q-num">${idx + 1}</span>
+              ${item.sentence}
+            </div>
+          </div>
+          <div class="t4-controls">
+            <input type="text" class="t4-input" id="input-${item.id}" placeholder="Type corrected phrase or full sentence..." autocomplete="off" onkeydown="if(event.key==='Enter') checkTask4Item('${item.id}')" />
+            <label class="no-mistake-label">
+              <input type="checkbox" id="nomistake-${item.id}" onchange="toggleNoMistake('${item.id}')" />
+              No mistake
+            </label>
+            <button type="button" class="btn-check" onclick="checkTask4Item('${item.id}')">Check</button>
+          </div>
+          <div class="explanation" id="exp-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    function buildAndRenderAll() {
+      TASK1_DATA = shuffleArray(TASK1_DATA_RAW);
+      TASK2_DATA = shuffleArray(TASK2_DATA_RAW);
+      TASK3_DATA = shuffleArray(TASK3_DATA_RAW);
+      TASK4_DATA = shuffleArray(TASK4_DATA_RAW);
+
+      initState();
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      renderTask4();
+      updateScores();
+      generateReport(false);
+    }
+
+    function reshuffleAll() {
+      buildAndRenderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================
+    // CHECKING LOGIC
+    // ==========================
+
+    function checkTask1() {
+      TASK1_DATA.forEach(item => {
+        const selectEl = document.getElementById(`input-${item.id}`);
+        const cardEl = document.getElementById(`card-${item.id}`);
+        const fbEl = document.getElementById(`fb-${item.id}`);
+        const chosenId = selectEl.value;
+
+        cardEl.classList.remove('correct', 'incorrect');
+
+        if (!chosenId) {
+          state[item.id].status = 'unanswered';
+          state[item.id].userAnswer = '— (Not selected)';
+          fbEl.textContent = '';
+          return;
+        }
+
+        const chosenObj = TASK1_DATA_RAW.find(x => x.id === chosenId);
+        state[item.id].userAnswer = chosenObj ? chosenObj.meaning : '—';
+
+        if (chosenId === item.id) {
+          cardEl.classList.add('correct');
+          fbEl.textContent = '✓ Correct match!';
+          state[item.id].status = 'correct';
+        } else {
+          cardEl.classList.add('incorrect');
+          fbEl.textContent = `✗ Incorrect. Correct meaning: ${item.meaning}`;
+          state[item.id].status = 'incorrect';
+        }
+      });
+
+      updateScores();
+      generateReport(false);
+    }
+
+    function resetTask1() {
+      TASK1_DATA.forEach(item => {
+        const selectEl = document.getElementById(`input-${item.id}`);
+        const cardEl = document.getElementById(`card-${item.id}`);
+        const fbEl = document.getElementById(`fb-${item.id}`);
+        selectEl.value = '';
+        cardEl.classList.remove('correct', 'incorrect');
+        fbEl.textContent = '';
+        state[item.id].status = 'unanswered';
+        state[item.id].userAnswer = '—';
+      });
+      updateScores();
+      generateReport(false);
+    }
+
+    function checkTask2Item(id) {
+      const item = TASK2_DATA.find(x => x.id === id);
+      const inputEl = document.getElementById(`input-${id}`);
+      const cardEl = document.getElementById(`card-${id}`);
+      const expEl = document.getElementById(`exp-${id}`);
+      const rawVal = inputEl.value.trim();
+      const normVal = normalizeText(rawVal);
+
+      cardEl.classList.remove('correct', 'incorrect');
+
+      if (!normVal) {
+        inputEl.focus();
+        return;
+      }
+
+      const isCorrect = item.answers.some(ans => normalizeText(ans) === normVal);
+      state[id].userAnswer = rawVal;
+
+      if (isCorrect) {
+        cardEl.classList.add('correct');
+        state[id].status = 'correct';
+        expEl.innerHTML = `<strong>✓ Correct!</strong> ${item.explanation}`;
+      } else {
+        cardEl.classList.add('incorrect');
+        state[id].status = 'incorrect';
+        expEl.innerHTML = `<strong>✗ Incorrect.</strong> Expected: <strong>${item.answers.join(' / ')}</strong>. ${item.explanation}`;
+      }
+
+      updateScores();
+      generateReport(false);
+    }
+
+    function checkTask3Item(id) {
+      const item = TASK3_DATA.find(x => x.id === id);
+      const inputEl = document.getElementById(`input-${id}`);
+      const cardEl = document.getElementById(`card-${id}`);
+      const expEl = document.getElementById(`exp-${id}`);
+      const rawVal = inputEl.value.trim();
+      const normVal = normalizeText(rawVal);
+
+      cardEl.classList.remove('correct', 'incorrect');
+
+      if (!normVal) {
+        inputEl.focus();
+        return;
+      }
+
+      const isCorrect = item.answers.some(ans => normalizeText(ans) === normVal);
+      state[id].userAnswer = rawVal;
+
+      if (isCorrect) {
+        cardEl.classList.add('correct');
+        state[id].status = 'correct';
+        expEl.innerHTML = `<strong>✓ Correct!</strong> ${item.explanation}`;
+      } else {
+        cardEl.classList.add('incorrect');
+        state[id].status = 'incorrect';
+        expEl.innerHTML = `<strong>✗ Incorrect.</strong> Expected: <strong>${item.answers.join(' / ')}</strong>. ${item.explanation}`;
+      }
+
+      updateScores();
+      generateReport(false);
+    }
+
+    function toggleNoMistake(id) {
+      const cb = document.getElementById(`nomistake-${id}`);
+      const inputEl = document.getElementById(`input-${id}`);
+      inputEl.disabled = cb.checked;
+      if (cb.checked) {
+        inputEl.value = '';
+      }
+    }
+
+    function checkTask4Item(id) {
+      const item = TASK4_DATA.find(x => x.id === id);
+      const inputEl = document.getElementById(`input-${id}`);
+      const cb = document.getElementById(`nomistake-${id}`);
+      const cardEl = document.getElementById(`card-${id}`);
+      const expEl = document.getElementById(`exp-${id}`);
+
+      const rawVal = inputEl.value.trim();
+      const normVal = normalizeText(rawVal);
+
+      cardEl.classList.remove('correct', 'incorrect');
+
+      if (!cb.checked && !normVal) {
+        inputEl.focus();
+        return;
+      }
+
+      let isCorrect = false;
+
+      if (!item.hasMistake) {
+        if (cb.checked || normVal === 'no mistake' || normVal === 'correct') {
+          isCorrect = true;
+          state[id].userAnswer = 'No mistake';
+        } else {
+          state[id].userAnswer = rawVal;
+        }
+      } else {
+        if (cb.checked) {
+          isCorrect = false;
+          state[id].userAnswer = 'No mistake (marked as correct)';
+        } else {
+          state[id].userAnswer = rawVal;
+          isCorrect = item.accepted.some(acc => {
+            const normAcc = normalizeText(acc);
+            return normVal === normAcc || (normVal.length >= 8 && normAcc.includes(normVal) && normVal.split(' ').length >= 2);
+          });
+        }
+      }
+
+      if (isCorrect) {
+        cardEl.classList.add('correct');
+        state[id].status = 'correct';
+        expEl.innerHTML = `<strong>✓ Correct!</strong> ${item.explanation}`;
+      } else {
+        cardEl.classList.add('incorrect');
+        state[id].status = 'incorrect';
+        expEl.innerHTML = `<strong>✗ Incorrect.</strong> Correction: <strong>${item.correctionDisplay}</strong>. ${item.explanation}`;
+      }
+
+      updateScores();
+      generateReport(false);
+    }
+
+    // ==========================
+    // SCORING & REPORT
+    // ==========================
+
+    function updateScores() {
+      const allItems = Object.values(state);
+      const checkedCount = allItems.filter(x => x.status !== 'unanswered').length;
+      const totalCorrect = allItems.filter(x => x.status === 'correct').length;
+
+      const t1Correct = TASK1_DATA.filter(x => state[x.id].status === 'correct').length;
+      const t2Correct = TASK2_DATA.filter(x => state[x.id].status === 'correct').length;
+      const t3Correct = TASK3_DATA.filter(x => state[x.id].status === 'correct').length;
+      const t4Correct = TASK4_DATA.filter(x => state[x.id].status === 'correct').length;
+
+      document.getElementById('stat-checked').textContent = `${checkedCount} / 95`;
+      document.getElementById('stat-score').textContent = `${totalCorrect} / 95`;
+      document.getElementById('progress-fill').style.width = `${Math.round((checkedCount / 95) * 100)}%`;
+
+      document.getElementById('t1-score-box').textContent = `Score: ${t1Correct} / 17`;
+      document.getElementById('t2-score-box').textContent = `Score: ${t2Correct} / 30`;
+      document.getElementById('t3-score-box').textContent = `Score: ${t3Correct} / 30`;
+      document.getElementById('t4-score-box').textContent = `Score: ${t4Correct} / 18`;
+
+      document.getElementById('rep-total').textContent = `${totalCorrect} / 95`;
+      document.getElementById('rep-t1').textContent = `${t1Correct} / 17`;
+      document.getElementById('rep-t2').textContent = `${t2Correct} / 30`;
+      document.getElementById('rep-t3').textContent = `${t3Correct} / 30`;
+      document.getElementById('rep-t4').textContent = `${t4Correct} / 18`;
+    }
+
+    function generateReport(includeUnanswered = true) {
+      const container = document.getElementById('report-details-container');
+      const orderedEntries = [
+        ...TASK1_DATA.map(x => state[x.id]),
+        ...TASK2_DATA.map(x => state[x.id]),
+        ...TASK3_DATA.map(x => state[x.id]),
+        ...TASK4_DATA.map(x => state[x.id])
+      ];
+
+      const incorrectItems = orderedEntries.filter(x => x.status === 'incorrect');
+      const unansweredItems = orderedEntries.filter(x => x.status === 'unanswered');
+
+      if (incorrectItems.length === 0 && unansweredItems.length === 0) {
+        container.innerHTML = `
+          <div class="perfect-banner">
+            Outstanding! You answered all 95 items across all 4 tasks with zero mistakes!
+          </div>
+        `;
+        return;
+      }
+
+      const rowsToDisplay = includeUnanswered
+        ? [...incorrectItems, ...unansweredItems]
+        : incorrectItems;
+
+      if (rowsToDisplay.length === 0) {
+        container.innerHTML = `
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            No mistakes recorded so far! You still have <strong>${unansweredItems.length}</strong> unchecked item(s). Click <strong>"Generate / Refresh Full Report"</strong> to view all remaining items and answer keys.
+          </p>
+        `;
+        return;
+      }
+
+      const tableRows = rowsToDisplay.map(entry => {
+        const badge = entry.status === 'incorrect'
+          ? '<span class="badge-status badge-wrong">Mistake</span>'
+          : '<span class="badge-status badge-unanswered">Unanswered</span>';
+        return `
+          <tr>
+            <td><strong>${entry.task}</strong><br/>${badge}</td>
+            <td>${entry.label}</td>
+            <td style="color: #991b1b;">${escapeHtml(entry.userAnswer)}</td>
+            <td style="color: #065f46; font-weight: 600;">${escapeHtml(entry.correctAnswer)}</td>
+            <td>${escapeHtml(entry.explanation)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th style="width: 14%;">Task / Status</th>
+                <th style="width: 28%;">Item</th>
+                <th style="width: 15%;">Your Answer</th>
+                <th style="width: 18%;">Correct Answer</th>
+                <th style="width: 25%;">Explanation</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function toggleRefModal(open) {
+      const modal = document.getElementById('ref-modal');
+      if (open) {
+        modal.classList.add('open');
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+
+    function scrollToReport() {
+      generateReport(true);
+      document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize Page with Shuffled Questions
+    buildAndRenderAll();
+  </script>
+</body>
+</html>

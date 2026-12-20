@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Grammar Academy: Past Simple &amp; Present Perfect</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            winter: {
+              navy: '#0a192f',
+              deep: '#112240',
+              royal: '#1d4ed8',
+              accent: '#3b82f6',
+              ice: '#bae6fd',
+              frost: '#e0f2fe',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --deep: #112240;
+      --royal: #1d4ed8;
+      --blue: #3b82f6;
+      --ice: #bae6fd;
+      --frost: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--navy);
+      color: var(--frost);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Full-screen background with real students studying + navy gradient fallback */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(135deg, rgba(10, 25, 47, 0.90) 0%, rgba(17, 34, 64, 0.84) 50%, rgba(10, 25, 47, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat,
+        radial-gradient(circle at 20% 20%, #1d4ed8 0%, #0a192f 70%);
+    }
+
+    /* Falling Snowflakes Layer */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.88);
+      user-select: none;
+      pointer-events: none;
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      text-shadow: 0 0 6px rgba(186, 230, 253, 0.85);
+    }
+
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.95; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(35px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Frosted Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: #0a192f;
+      box-shadow: 0 10px 30px rgba(10, 25, 47, 0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-panel.card-hover:hover {
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.22);
+    }
+
+    .glass-dark {
+      background: rgba(10, 25, 47, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(186, 230, 253, 0.25);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.32s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bounce-in {
+      animation: bounceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Inline inputs inside fill-in-the-blank sentences */
+    .blank-input {
+      border: 2px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0a192f;
+      border-radius: 0.6rem;
+      padding: 0.35rem 0.65rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      min-width: 120px;
+      max-width: 240px;
+    }
+    .blank-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+    }
+    .blank-input.is-correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #14532d;
+    }
+    .blank-input.is-wrong {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 25, 47, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(186, 230, 253, 0.5); border-radius: 9999px; }
+
+    @media print {
+      .bg-scene, .snow-container, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0a192f !important; }
+      .glass-panel { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-winter-navy">
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
+
+  <div class="relative min-h-screen flex flex-col">
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-30 glass-dark border-b border-sky-200/20 no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-900/50 shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12h18M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                Winter Grammar Academy
+              </h1>
+              <p class="text-xs text-sky-200 font-medium">
+                Past Simple &amp; Present Perfect &bull; All 240 Worksheet Sentences
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-100">
+              <span>Checked:</span>
+              <span id="statChecked" class="text-white font-bold">0</span>
+              <span class="text-sky-300">/ <span id="statTotal">240</span></span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-xs font-semibold text-emerald-100">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Correct:</span>
+              <span id="statCorrect" class="text-white font-bold">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-xs font-semibold text-rose-100">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              <span>Mistakes:</span>
+              <span id="statMistakes" class="text-white font-bold">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Progress Bar -->
+        <div class="mt-3">
+          <div class="h-2 w-full bg-white/15 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-400 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 5 Main Tabs -->
+        <nav class="mt-3 flex items-center gap-2 overflow-x-auto pb-1" aria-label="Grammar sections">
+          <button type="button" data-tab="sec1" onclick="switchTab('sec1')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            1. To Be (Past Simple) <span class="opacity-75 text-[11px]">(20)</span>
+          </button>
+          <button type="button" data-tab="sec2" onclick="switchTab('sec2')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            2. Past Simple <span class="opacity-75 text-[11px]">(40)</span>
+          </button>
+          <button type="button" data-tab="sec3" onclick="switchTab('sec3')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            3. Present Perfect <span class="opacity-75 text-[11px]">(100)</span>
+          </button>
+          <button type="button" data-tab="sec4" onclick="switchTab('sec4')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            4. Past Simple vs. Present Perfect <span class="opacity-75 text-[11px]">(80)</span>
+          </button>
+          <button type="button" data-tab="report" onclick="switchTab('report')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+            Report
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div id="appContent" class="fade-in"></div>
+    </main>
+
+    <footer class="py-5 text-center text-xs text-sky-200/80 no-print">
+      Winter Grammar Academy &bull; Progress is saved automatically in your browser. Press <kbd class="px-1.5 py-0.5 rounded bg-white/15 text-white font-semibold">Enter</kbd> to check any sentence.
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-winter-navy/80 backdrop-blur-sm p-4 no-print">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-6 text-center bounce-in">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-winter-navy mb-2">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600 mb-5">This will clear all saved answers, scores, and mistakes across all 240 exercises.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition cursor-pointer">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'winter_grammar_academy_v2_240';
+
+    // =========================================================================
+    // 1. SECTION METADATA & SUB-TABS
+    // =========================================================================
+    const SECTION_META = {
+      sec1: {
+        id: 'sec1',
+        title: '1. To Be (Past Simple)',
+        subtitle: 'Make the past simple using was / were (20 sentences).',
+        tip: 'Use "was" with I / he / she / it and "were" with you / we / they. Swap subject + was/were for questions, and use wasn\'t / weren\'t for negatives.',
+        subtabs: []
+      },
+      sec2: {
+        id: 'sec2',
+        title: '2. Past Simple (Other Verbs)',
+        subtitle: 'Make the past simple: positive, negative or question (40 sentences).',
+        tip: 'Positive: verb + -ed / irregular V2. Negative: didn\'t + base verb. Question: did + subject + base verb.',
+        subtabs: ['Exercise 1', 'Exercise 2']
+      },
+      sec3: {
+        id: 'sec3',
+        title: '3. Present Perfect',
+        subtitle: 'Make the present perfect simple across Positive, Negative, Questions, Mixed 1, and Mixed 2 (100 sentences).',
+        tip: 'Use have / has + past participle (V3). Contractions (I\'ve, she\'s, haven\'t, hasn\'t) and full forms are both accepted.',
+        subtabs: ['Positive', 'Negative', 'Questions', 'Mixed 1', 'Mixed 2']
+      },
+      sec4: {
+        id: 'sec4',
+        title: '4. Past Simple vs. Present Perfect',
+        subtitle: 'Choose the Past Simple or Present Perfect for each blank (80 sentences across 4 sets).',
+        tip: 'Finished past time (yesterday, last year, in 2005) → Past Simple. Unfinished time (today, this week, so far, since, for + still true) or present results → Present Perfect.',
+        subtabs: ['Set 1', 'Set 2', 'Set 3', 'Set 4']
+      }
+    };
+
+    // =========================================================================
+    // 2. ALL 240 SENTENCES VERBATIM IN EXACT ORDER
+    // =========================================================================
+    const EXERCISES = [
+      // ==================== SECTION 1: TO BE IN PAST SIMPLE (20) ====================
+      { id: 's1_1', section: 'sec1', subtab: null, type: 'sentence', num: 1, prompt: '(I / be / at the cinema last night.)', answers: ['I was at the cinema last night.'], explanation: 'Subject "I" takes "was" in Past Simple positive sentences.' },
+      { id: 's1_2', section: 'sec1', subtab: null, type: 'sentence', num: 2, prompt: '(the children / be / naughty?)', answers: ['Were the children naughty?'], explanation: '"The children" is plural, so the question begins with "Were".' },
+      { id: 's1_3', section: 'sec1', subtab: null, type: 'sentence', num: 3, prompt: '(we / be / in a cafe when you called.)', answers: ['We were in a cafe when you called.', 'We were in a café when you called.'], explanation: 'Subject "we" takes "were" in Past Simple.' },
+      { id: 's1_4', section: 'sec1', subtab: null, type: 'sentence', num: 4, prompt: '(I / be / late?)', answers: ['Was I late?'], explanation: 'Question with "I": invert to "Was I ...?".' },
+      { id: 's1_5', section: 'sec1', subtab: null, type: 'sentence', num: 5, prompt: '(she / be / a teacher when she was young.)', answers: ['She was a teacher when she was young.'], explanation: 'Subject "she" takes "was".' },
+      { id: 's1_6', section: 'sec1', subtab: null, type: 'sentence', num: 6, prompt: '(where / we / be?)', answers: ['Where were we?'], explanation: 'Wh- question: Where + were + we?' },
+      { id: 's1_7', section: 'sec1', subtab: null, type: 'sentence', num: 7, prompt: '(you / be / okay?)', answers: ['Were you okay?', 'Were you ok?'], explanation: 'Subject "you" always takes "were" in Past Simple.' },
+      { id: 's1_8', section: 'sec1', subtab: null, type: 'sentence', num: 8, prompt: '(we / be / too tired?)', answers: ['Were we too tired?'], explanation: 'Question with "we": invert to "Were we ...?".' },
+      { id: 's1_9', section: 'sec1', subtab: null, type: 'sentence', num: 9, prompt: '(how / the party / be?)', answers: ['How was the party?'], explanation: '"The party" is singular, so use "was".' },
+      { id: 's1_10', section: 'sec1', subtab: null, type: 'sentence', num: 10, prompt: '(they / be / late for the interview.)', answers: ['They were late for the interview.'], explanation: 'Subject "they" takes "were".' },
+      { id: 's1_11', section: 'sec1', subtab: null, type: 'sentence', num: 11, prompt: '(you / be / in the garden.)', answers: ['You were in the garden.'], explanation: 'Subject "you" takes "were".' },
+      { id: 's1_12', section: 'sec1', subtab: null, type: 'sentence', num: 12, prompt: '(what / his name / be?)', answers: ['What was his name?'], explanation: '"His name" is singular, so use "was".' },
+      { id: 's1_13', section: 'sec1', subtab: null, type: 'sentence', num: 13, prompt: '(it / not / be / cold.)', answers: ["It wasn't cold.", 'It was not cold.'], explanation: 'Negative Past Simple with "it": "wasn\'t" or "was not".' },
+      { id: 's1_14', section: 'sec1', subtab: null, type: 'sentence', num: 14, prompt: '(she / be / beautiful?)', answers: ['Was she beautiful?'], explanation: 'Question with "she": invert to "Was she ...?".' },
+      { id: 's1_15', section: 'sec1', subtab: null, type: 'sentence', num: 15, prompt: '(she / not / be / my wife at the time.)', answers: ["She wasn't my wife at the time.", 'She was not my wife at the time.'], explanation: 'Negative Past Simple with "she": "wasn\'t" or "was not".' },
+      { id: 's1_16', section: 'sec1', subtab: null, type: 'sentence', num: 16, prompt: '(he / be / hungry.)', answers: ['He was hungry.'], explanation: 'Subject "he" takes "was".' },
+      { id: 's1_17', section: 'sec1', subtab: null, type: 'sentence', num: 17, prompt: '(why / you / be / late?)', answers: ['Why were you late?'], explanation: 'Wh- question with "you": Why + were + you?' },
+      { id: 's1_18', section: 'sec1', subtab: null, type: 'sentence', num: 18, prompt: '(you / not / be / early.)', answers: ["You weren't early.", 'You were not early.'], explanation: 'Negative Past Simple with "you": "weren\'t" or "were not".' },
+      { id: 's1_19', section: 'sec1', subtab: null, type: 'sentence', num: 19, prompt: '(they / not / be / in love.)', answers: ["They weren't in love.", 'They were not in love.'], explanation: 'Negative Past Simple with "they": "weren\'t" or "were not".' },
+      { id: 's1_20', section: 'sec1', subtab: null, type: 'sentence', num: 20, prompt: '(we / not / be / in China.)', answers: ["We weren't in China.", 'We were not in China.'], explanation: 'Negative Past Simple with "we": "weren\'t" or "were not".' },
+
+      // ==================== SECTION 2: PAST SIMPLE — EXERCISE 1 (20) ====================
+      { id: 's2e1_1', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 1, parts: ['I ', ' (work) in a bank for ten years.'], blanks: [['worked', 'I worked in a bank for ten years.']], explanation: 'Regular verb "work" adds -ed in Past Simple positive.' },
+      { id: 's2e1_2', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 2, parts: ['Where ', ' (you/live) when you were young?'], blanks: [['did you live', 'Where did you live when you were young?']], explanation: 'Past Simple question: Where + did + subject + base verb.' },
+      { id: 's2e1_3', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 3, parts: ['She ', ' (not/study) French at university.'], blanks: [["didn't study", 'did not study', "She didn't study French at university."]], explanation: 'Negative Past Simple uses "didn\'t" + base verb ("study").' },
+      { id: 's2e1_4', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 4, parts: ['He ', ' (travel) through the Middle East last year.'], blanks: [['travelled', 'traveled']], explanation: 'Regular verb "travel" → "travelled" (UK) or "traveled" (US).' },
+      { id: 's2e1_5', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 5, parts: ['', ' (they/visit) the Louvre in Paris?'], blanks: [['Did they visit']], explanation: 'Yes/No Past Simple question: Did + they + visit?' },
+      { id: 's2e1_6', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 6, parts: ['She ', ' (not/watch) TV yesterday.'], blanks: [["didn't watch", 'did not watch']], explanation: 'Negative Past Simple with "yesterday": "didn\'t watch".' },
+      { id: 's2e1_7', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 7, parts: ['We ', ' (buy) a new car last weekend.'], blanks: [['bought']], explanation: 'Irregular Past Simple of "buy" is "bought".' },
+      { id: 's2e1_8', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 8, parts: ['Where ', ' (you/teach) before you came here?'], blanks: [['did you teach']], explanation: 'Past Simple question: did + you + teach.' },
+      { id: 's2e1_9', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 9, parts: ['He ', ' (not/think) that he was right.'], blanks: [["didn't think", 'did not think']], explanation: 'Negative Past Simple: didn\'t + base verb ("think").' },
+      { id: 's2e1_10', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 10, parts: ['I ', ' (cook) steak last night.'], blanks: [['cooked']], explanation: 'Regular verb "cook" → "cooked" for finished action last night.' },
+      { id: 's2e1_11', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 11, parts: ['', ' (Lucy/read) War and Peace at school?'], blanks: [['Did Lucy read']], explanation: 'Past Simple question: Did + Lucy + read?' },
+      { id: 's2e1_12', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 12, parts: ['She ', ' (not/write) to her grandmother.'], blanks: [["didn't write", 'did not write']], explanation: 'Negative Past Simple: didn\'t + base verb ("write").' },
+      { id: 's2e1_13', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 13, parts: ['We ', ' (have) a computer when I was a child.'], blanks: [['had']], explanation: 'Irregular Past Simple of "have" is "had".' },
+      { id: 's2e1_14', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 14, parts: ['Where ', ' (you/go) on holiday?'], blanks: [['did you go']], explanation: 'Past Simple question: Where + did + you + go?' },
+      { id: 's2e1_15', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 15, parts: ['I ', ' (love) ice cream when I was a child.'], blanks: [['loved']], explanation: 'Regular verb ending in -e adds -d: "loved".' },
+      { id: 's2e1_16', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 16, parts: ['They ', ' (not/meet) yesterday.'], blanks: [["didn't meet", 'did not meet']], explanation: 'Negative Past Simple: didn\'t + base verb ("meet").' },
+      { id: 's2e1_17', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 17, parts: ['', ' (she/swim) in the sea in Greece?'], blanks: [['Did she swim']], explanation: 'Past Simple question: Did + she + swim?' },
+      { id: 's2e1_18', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 18, parts: ['We ', ' (not/play) tennis yesterday because it was raining.'], blanks: [["didn't play", 'did not play']], explanation: 'Negative Past Simple: didn\'t + base verb ("play").' },
+      { id: 's2e1_19', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 19, parts: ['He ', " (try) to lift the box but he couldn't."], blanks: [['tried']], explanation: 'Consonant + y changes to -ied: "try" → "tried".' },
+      { id: 's2e1_20', section: 'sec2', subtab: 'Exercise 1', type: 'blanks', num: 20, parts: ['What ', ' (you/eat) for lunch?'], blanks: [['did you eat']], explanation: 'Past Simple question: What + did + you + eat?' },
+
+      // ==================== SECTION 2: PAST SIMPLE — EXERCISE 2 (20) ====================
+      { id: 's2e2_1', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 1, parts: ['I ', ' (not/drink) any beer last night.'], blanks: [["didn't drink", 'did not drink']], explanation: 'Negative Past Simple: didn\'t + base verb ("drink").' },
+      { id: 's2e2_2', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 2, parts: ['She ', ' (get on) the bus in the centre of the city.'], blanks: [['got on']], explanation: 'Irregular Past Simple of "get" is "got" → "got on".' },
+      { id: 's2e2_3', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 3, parts: ['What time ', ' (he/get up) yesterday?'], blanks: [['did he get up']], explanation: 'Past Simple question: did + he + get up.' },
+      { id: 's2e2_4', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 4, parts: ['Where ', ' (you/get off) the train?'], blanks: [['did you get off']], explanation: 'Past Simple question: did + you + get off.' },
+      { id: 's2e2_5', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 5, parts: ['I ', ' (not/change) trains at Victoria.'], blanks: [["didn't change", 'did not change']], explanation: 'Negative Past Simple: didn\'t + base verb ("change").' },
+      { id: 's2e2_6', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 6, parts: ['We ', ' (wake up) very late.'], blanks: [['woke up']], explanation: 'Irregular Past Simple of "wake" is "woke" → "woke up".' },
+      { id: 's2e2_7', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 7, parts: ['What ', ' (he/give) his mother for Christmas?'], blanks: [['did he give']], explanation: 'Past Simple question: did + he + give.' },
+      { id: 's2e2_8', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 8, parts: ['I ', ' (receive) £300 when my uncle ', ' (die).'], blanks: [['received'], ['died']], explanation: 'Two completed past actions in Past Simple: "received" and "died".' },
+      { id: 's2e2_9', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 9, parts: ['We ', ' (not/use) the computer last night.'], blanks: [["didn't use", 'did not use']], explanation: 'Negative Past Simple: didn\'t + base verb ("use").' },
+      { id: 's2e2_10', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 10, parts: ['', ' (she/make) good coffee?'], blanks: [['Did she make']], explanation: 'Past Simple question: Did + she + make?' },
+      { id: 's2e2_11', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 11, parts: ['They ', ' (live) in Paris.'], blanks: [['lived']], explanation: 'Regular verb ending in -e adds -d: "lived".' },
+      { id: 's2e2_12', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 12, parts: ['She ', ' (read) the newspaper yesterday.'], blanks: [['read']], explanation: 'Irregular Past Simple of "read" is spelled "read" (pronounced /red/).' },
+      { id: 's2e2_13', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 13, parts: ['I ', ' (not/watch) TV.'], blanks: [["didn't watch", 'did not watch']], explanation: 'Negative Past Simple: didn\'t + base verb ("watch").' },
+      { id: 's2e2_14', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 14, parts: ['He ', ' (not/study) for the exam.'], blanks: [["didn't study", 'did not study']], explanation: 'Negative Past Simple: didn\'t + base verb ("study").' },
+      { id: 's2e2_15', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 15, parts: ['', ' (he/call) you?'], blanks: [['Did he call']], explanation: 'Past Simple question: Did + he + call?' },
+      { id: 's2e2_16', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 16, parts: ['', ' (I/forget) something?'], blanks: [['Did I forget']], explanation: 'Past Simple question: Did + I + forget?' },
+      { id: 's2e2_17', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 17, parts: ['What time ', ' (the film/start)?'], blanks: [['did the film start']], explanation: 'Past Simple question: did + the film + start.' },
+      { id: 's2e2_18', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 18, parts: ['He ', ' (have) a shower.'], blanks: [['had']], explanation: 'Irregular Past Simple of "have" is "had".' },
+      { id: 's2e2_19', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 19, parts: ['Why ', ' (you/come)?'], blanks: [['did you come']], explanation: 'Past Simple question: Why + did + you + come?' },
+      { id: 's2e2_20', section: 'sec2', subtab: 'Exercise 2', type: 'blanks', num: 20, parts: ['', ' (he/go) to the party?'], blanks: [['Did he go']], explanation: 'Past Simple question: Did + he + go?' },
+
+      // ==================== SECTION 3: PRESENT PERFECT — POSITIVE (20) ====================
+      { id: 's3p_1', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 1, prompt: '(I/study/French)', answers: ['I have studied French.', "I've studied French."], explanation: 'Present Perfect positive: I have + V3 ("studied").' },
+      { id: 's3p_2', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 2, prompt: '(She/eat/octopus)', answers: ['She has eaten octopus.', "She's eaten octopus."], explanation: 'Third person singular takes "has" + V3 ("eaten").' },
+      { id: 's3p_3', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 3, prompt: '(They/go/to Scotland)', answers: ['They have been to Scotland.', 'They have gone to Scotland.', "They've been to Scotland.", "They've gone to Scotland."], explanation: 'Both "have been" and "have gone" are accepted.' },
+      { id: 's3p_4', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 4, prompt: '(We/read/that book)', answers: ['We have read that book.', "We've read that book."], explanation: 'V3 of "read" is spelled "read" (pronounced /red/).' },
+      { id: 's3p_5', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 5, prompt: '(He/live/here for three years)', answers: ['He has lived here for three years.', "He's lived here for three years."], explanation: 'Duration up to now ("for three years") → "has lived".' },
+      { id: 's3p_6', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 6, prompt: '(You/know/David for ten years)', answers: ['You have known David for ten years.', "You've known David for ten years."], explanation: 'V3 of "know" is "known".' },
+      { id: 's3p_7', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 7, prompt: '(We/be/here for two weeks)', answers: ['We have been here for two weeks.', "We've been here for two weeks."], explanation: 'V3 of "be" is "been".' },
+      { id: 's3p_8', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 8, prompt: '(I/lose/my keys)', answers: ['I have lost my keys.', "I've lost my keys."], explanation: 'V3 of "lose" is "lost".' },
+      { id: 's3p_9', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 9, prompt: '(He/drink/too much coffee)', answers: ['He has drunk too much coffee.', "He's drunk too much coffee."], explanation: 'V3 of "drink" is "drunk".' },
+      { id: 's3p_10', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 10, prompt: '(They/miss/the train)', answers: ['They have missed the train.', "They've missed the train."], explanation: 'Regular verb "miss" → "have missed".' },
+      { id: 's3p_11', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 11, prompt: '(She/go/to Peru)', answers: ['She has been to Peru.', 'She has gone to Peru.', "She's been to Peru.", "She's gone to Peru."], explanation: 'Both "has been" and "has gone" are accepted.' },
+      { id: 's3p_12', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 12, prompt: '(We/eat/too much chocolate)', answers: ['We have eaten too much chocolate.', "We've eaten too much chocolate."], explanation: 'V3 of "eat" is "eaten".' },
+      { id: 's3p_13', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 13, prompt: '(I/have/breakfast this morning)', answers: ['I have had breakfast this morning.', "I've had breakfast this morning."], explanation: 'V3 of "have" is "had".' },
+      { id: 's3p_14', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 14, prompt: '(John/miss/the train)', answers: ['John has missed the train.', "John's missed the train."], explanation: '"John" is singular → "has missed".' },
+      { id: 's3p_15', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 15, prompt: '(Lucy/cook/breakfast)', answers: ['Lucy has cooked breakfast.', "Lucy's cooked breakfast."], explanation: '"Lucy" is singular → "has cooked".' },
+      { id: 's3p_16', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 16, prompt: '(They/write/to the politician)', answers: ['They have written to the politician.', "They've written to the politician."], explanation: 'V3 of "write" is "written".' },
+      { id: 's3p_17', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 17, prompt: '(You/find/your wallet)', answers: ['You have found your wallet.', "You've found your wallet."], explanation: 'V3 of "find" is "found".' },
+      { id: 's3p_18', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 18, prompt: '(I/meet/his mother)', answers: ['I have met his mother.', "I've met his mother."], explanation: 'V3 of "meet" is "met".' },
+      { id: 's3p_19', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 19, prompt: '(We/try/roller-skating)', answers: ['We have tried roller-skating.', "We've tried roller-skating."], explanation: 'Regular verb "try" → "tried".' },
+      { id: 's3p_20', section: 'sec3', subtab: 'Positive', type: 'sentence', num: 20, prompt: '(She/pass/the exam)', answers: ['She has passed the exam.', "She's passed the exam."], explanation: 'Regular verb "pass" → "has passed".' },
+
+      // ==================== SECTION 3: PRESENT PERFECT — NEGATIVE (20) ====================
+      { id: 's3n_1', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 1, prompt: '(We/not/go/to Paris)', answers: ["We haven't gone to Paris.", "We haven't been to Paris.", 'We have not gone to Paris.', 'We have not been to Paris.'], explanation: 'Negative with "we": "haven\'t" + gone/been.' },
+      { id: 's3n_2', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 2, prompt: "(She/not/see/'The Lord of the Rings')", answers: ["She hasn't seen 'The Lord of the Rings'.", "She has not seen 'The Lord of the Rings'.", "She hasn't seen The Lord of the Rings.", 'She has not seen The Lord of the Rings.'], explanation: 'Negative with "she": "hasn\'t seen".' },
+      { id: 's3n_3', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 3, prompt: '(He/not/meet/my mother)', answers: ["He hasn't met my mother.", 'He has not met my mother.'], explanation: 'V3 of "meet" is "met".' },
+      { id: 's3n_4', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 4, prompt: "(They/not/visit/St. Paul's)", answers: ["They haven't visited St. Paul's.", "They have not visited St. Paul's."], explanation: 'Regular verb "visit" → "haven\'t visited".' },
+      { id: 's3n_5', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 5, prompt: '(I/not/know/him for three months)', answers: ["I haven't known him for three months.", 'I have not known him for three months.'], explanation: 'V3 of "know" is "known".' },
+      { id: 's3n_6', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 6, prompt: '(You/not/study/French for ten years)', answers: ["You haven't studied French for ten years.", 'You have not studied French for ten years.'], explanation: 'Regular verb "study" → "haven\'t studied".' },
+      { id: 's3n_7', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 7, prompt: '(They/not/be/in London for six months)', answers: ["They haven't been in London for six months.", 'They have not been in London for six months.'], explanation: 'V3 of "be" is "been".' },
+      { id: 's3n_8', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 8, prompt: '(He/not/hurt/his leg)', answers: ["He hasn't hurt his leg.", 'He has not hurt his leg.'], explanation: 'V3 of "hurt" is "hurt".' },
+      { id: 's3n_9', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 9, prompt: '(She/not/leave/her phone in a taxi)', answers: ["She hasn't left her phone in a taxi.", 'She has not left her phone in a taxi.'], explanation: 'V3 of "leave" is "left".' },
+      { id: 's3n_10', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 10, prompt: '(We/not/lose/our tickets)', answers: ["We haven't lost our tickets.", 'We have not lost our tickets.'], explanation: 'V3 of "lose" is "lost".' },
+      { id: 's3n_11', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 11, prompt: '(She/not/make/dinner)', answers: ["She hasn't made dinner.", 'She has not made dinner.'], explanation: 'V3 of "make" is "made".' },
+      { id: 's3n_12', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 12, prompt: '(They/not/arrive/yet)', answers: ["They haven't arrived yet.", 'They have not arrived yet.'], explanation: '"Yet" is used in negative Present Perfect sentences.' },
+      { id: 's3n_13', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 13, prompt: '(Lucy/not/do/her homework)', answers: ["Lucy hasn't done her homework.", 'Lucy has not done her homework.'], explanation: 'V3 of "do" is "done".' },
+      { id: 's3n_14', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 14, prompt: '(I/not/read/that book)', answers: ["I haven't read that book.", 'I have not read that book.'], explanation: 'V3 of "read" is "read".' },
+      { id: 's3n_15', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 15, prompt: '(He/not/live/in Berlin)', answers: ["He hasn't lived in Berlin.", 'He has not lived in Berlin.'], explanation: 'Regular verb "live" → "hasn\'t lived".' },
+      { id: 's3n_16', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 16, prompt: '(John/not/buy/any food)', answers: ["John hasn't bought any food.", 'John has not bought any food.'], explanation: 'V3 of "buy" is "bought".' },
+      { id: 's3n_17', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 17, prompt: '(She/not/clean/the kitchen)', answers: ["She hasn't cleaned the kitchen.", 'She has not cleaned the kitchen.'], explanation: 'Regular verb "clean" → "hasn\'t cleaned".' },
+      { id: 's3n_18', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 18, prompt: '(You/not/call/me)', answers: ["You haven't called me.", 'You have not called me.'], explanation: 'Regular verb "call" → "haven\'t called".' },
+      { id: 's3n_19', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 19, prompt: '(We/not/find/the book yet)', answers: ["We haven't found the book yet.", 'We have not found the book yet.'], explanation: 'V3 of "find" is "found".' },
+      { id: 's3n_20', section: 'sec3', subtab: 'Negative', type: 'sentence', num: 20, prompt: '(They/not/sleep/well)', answers: ["They haven't slept well.", 'They have not slept well.'], explanation: 'V3 of "sleep" is "slept".' },
+
+      // ==================== SECTION 3: PRESENT PERFECT — QUESTIONS (20) ====================
+      { id: 's3q_1', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 1, prompt: '(They/go/to the USA?)', answers: ['Have they gone to the USA?', 'Have they been to the USA?'], explanation: 'Yes/No question: Have + they + gone/been?' },
+      { id: 's3q_2', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 2, prompt: '(You/read/War and Peace?)', answers: ['Have you read War and Peace?'], explanation: 'Have + you + read (V3)?' },
+      { id: 's3q_3', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 3, prompt: '(She/be/late for a meeting?)', answers: ['Has she been late for a meeting?'], explanation: 'Has + she + been?' },
+      { id: 's3q_4', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 4, prompt: '(He/meet/your family yet?)', answers: ['Has he met your family yet?'], explanation: 'Has + he + met?' },
+      { id: 's3q_5', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 5, prompt: '(They/live/here as long as we have?)', answers: ['Have they lived here as long as we have?'], explanation: 'Have + they + lived?' },
+      { id: 's3q_6', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 6, prompt: '(You/go/to Australia?)', answers: ['Have you gone to Australia?', 'Have you been to Australia?'], explanation: 'Have + you + gone/been?' },
+      { id: 's3q_7', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 7, prompt: '(She/miss/the bus?)', answers: ['Has she missed the bus?'], explanation: 'Has + she + missed?' },
+      { id: 's3q_8', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 8, prompt: '(I/meet/you before?)', answers: ['Have I met you before?'], explanation: 'Have + I + met?' },
+      { id: 's3q_9', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 9, prompt: '(They/take/the exam?)', answers: ['Have they taken the exam?'], explanation: 'V3 of "take" is "taken".' },
+      { id: 's3q_10', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 10, prompt: '(She/work/in this company for fifteen years?)', answers: ['Has she worked in this company for fifteen years?'], explanation: 'Has + she + worked?' },
+      { id: 's3q_11', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 11, prompt: '(How long/she/live in London?)', answers: ['How long has she lived in London?'], explanation: 'Wh- question: How long + has + she + lived?' },
+      { id: 's3q_12', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 12, prompt: '(Where/you/be?)', answers: ['Where have you been?'], explanation: 'Where + have + you + been?' },
+      { id: 's3q_13', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 13, prompt: '(How much coffee/you/drink today?)', answers: ['How much coffee have you drunk today?'], explanation: 'V3 of "drink" is "drunk".' },
+      { id: 's3q_14', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 14, prompt: '(What/you/do today?)', answers: ['What have you done today?'], explanation: 'Unfinished time "today" → What have you done?' },
+      { id: 's3q_15', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 15, prompt: '(How long/he/work here?)', answers: ['How long has he worked here?'], explanation: 'How long + has + he + worked?' },
+      { id: 's3q_16', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 16, prompt: '(Why/you/bring that?)', answers: ['Why have you brought that?'], explanation: 'V3 of "bring" is "brought".' },
+      { id: 's3q_17', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 17, prompt: '(How many times/you/visit Scotland?)', answers: ['How many times have you visited Scotland?'], explanation: 'How many times + have + you + visited?' },
+      { id: 's3q_18', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 18, prompt: '(How many books/you/read this week?)', answers: ['How many books have you read this week?'], explanation: 'How many books + have + you + read?' },
+      { id: 's3q_19', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 19, prompt: '(How long/you/study English?)', answers: ['How long have you studied English?'], explanation: 'How long + have + you + studied?' },
+      { id: 's3q_20', section: 'sec3', subtab: 'Questions', type: 'sentence', num: 20, prompt: '(How much food/you/buy?)', answers: ['How much food have you bought?'], explanation: 'V3 of "buy" is "bought".' },
+
+      // ==================== SECTION 3: PRESENT PERFECT — MIXED 1 (20) ====================
+      { id: 's3m1_1', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 1, prompt: '(you/keep a pet for three years)', answers: ['You have kept a pet for three years.', "You've kept a pet for three years."], explanation: 'V3 of "keep" is "kept".' },
+      { id: 's3m1_2', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 2, prompt: '(you/come here before?)', answers: ['Have you come here before?'], explanation: 'V3 of "come" is "come".' },
+      { id: 's3m1_3', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 3, prompt: '(it/rain all day?)', answers: ['Has it rained all day?'], explanation: 'Has + it + rained?' },
+      { id: 's3m1_4', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 4, prompt: '(who/we/forget to invite?)', answers: ['Who have we forgotten to invite?'], explanation: 'V3 of "forget" is "forgotten".' },
+      { id: 's3m1_5', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 5, prompt: '(we/not/hear that song already)', answers: ["We haven't heard that song already.", 'We have not heard that song already.'], explanation: 'V3 of "hear" is "heard".' },
+      { id: 's3m1_6', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 6, prompt: '(he/not/forget his books)', answers: ["He hasn't forgotten his books.", 'He has not forgotten his books.'], explanation: 'V3 of "forget" is "forgotten".' },
+      { id: 's3m1_7', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 7, prompt: '(she/steal all the chocolate!)', answers: ['She has stolen all the chocolate!', "She's stolen all the chocolate!"], explanation: 'V3 of "steal" is "stolen".' },
+      { id: 's3m1_8', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 8, prompt: '(I/explain it well?)', answers: ['Have I explained it well?'], explanation: 'Have + I + explained?' },
+      { id: 's3m1_9', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 9, prompt: '(who/he/meet recently?)', answers: ['Who has he met recently?'], explanation: 'V3 of "meet" is "met".' },
+      { id: 's3m1_10', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 10, prompt: '(how/we/finish already?)', answers: ['How have we finished already?'], explanation: 'How + have + we + finished already?' },
+      { id: 's3m1_11', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 11, prompt: '(he/study Latin)', answers: ['He has studied Latin.', "He's studied Latin."], explanation: 'He has + studied.' },
+      { id: 's3m1_12', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 12, prompt: '(I/know him for three months)', answers: ['I have known him for three months.', "I've known him for three months."], explanation: 'I have + known.' },
+      { id: 's3m1_13', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 13, prompt: '(where/you/study Arabic?)', answers: ['Where have you studied Arabic?'], explanation: 'Where + have + you + studied?' },
+      { id: 's3m1_14', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 14, prompt: '(what countries/they/visit in Europe?)', answers: ['What countries have they visited in Europe?'], explanation: 'What countries + have + they + visited?' },
+      { id: 's3m1_15', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 15, prompt: '(he/hurt his leg)', answers: ['He has hurt his leg.', "He's hurt his leg."], explanation: 'V3 of "hurt" is "hurt".' },
+      { id: 's3m1_16', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 16, prompt: '(she/leave her phone in a taxi)', answers: ['She has left her phone in a taxi.', "She's left her phone in a taxi."], explanation: 'V3 of "leave" is "left".' },
+      { id: 's3m1_17', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 17, prompt: '(we/not/lose our tickets)', answers: ["We haven't lost our tickets.", 'We have not lost our tickets.'], explanation: 'V3 of "lose" is "lost".' },
+      { id: 's3m1_18', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 18, prompt: '(she/call her mother?)', answers: ['Has she called her mother?'], explanation: 'Has + she + called?' },
+      { id: 's3m1_19', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 19, prompt: '(he/take a taxi?)', answers: ['Has he taken a taxi?'], explanation: 'V3 of "take" is "taken".' },
+      { id: 's3m1_20', section: 'sec3', subtab: 'Mixed 1', type: 'sentence', num: 20, prompt: '(she/go/to the library)', answers: ['She has gone to the library.', "She's gone to the library.", 'She has been to the library.', "She's been to the library."], explanation: 'V3 of "go" is "gone" (or "been").' },
+
+      // ==================== SECTION 3: PRESENT PERFECT — MIXED 2 (20) ====================
+      { id: 's3m2_1', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 1, prompt: '(she/pass the exam?)', answers: ['Has she passed the exam?'], explanation: 'Has + she + passed?' },
+      { id: 's3m2_2', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 2, prompt: '(you/eat lunch yet?)', answers: ['Have you eaten lunch yet?'], explanation: 'Have + you + eaten lunch yet?' },
+      { id: 's3m2_3', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 3, prompt: '(he/read the newspaper today?)', answers: ['Has he read the newspaper today?'], explanation: 'Has + he + read (V3)?' },
+      { id: 's3m2_4', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 4, prompt: '(you/not/study French for ten years)', answers: ["You haven't studied French for ten years.", 'You have not studied French for ten years.'], explanation: 'Negative with "you": "haven\'t studied".' },
+      { id: 's3m2_5', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 5, prompt: '(they/be in London for six months)', answers: ['They have been in London for six months.', "They've been in London for six months."], explanation: 'They have + been.' },
+      { id: 's3m2_6', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 6, prompt: '(where/you/be?)', answers: ['Where have you been?'], explanation: 'Where + have + you + been?' },
+      { id: 's3m2_7', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 7, prompt: '(we/not/go to Paris)', answers: ["We haven't gone to Paris.", "We haven't been to Paris.", 'We have not gone to Paris.', 'We have not been to Paris.'], explanation: 'Negative with "we": "haven\'t gone / been".' },
+      { id: 's3m2_8', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 8, prompt: '(she/not/see The Lord of the Rings)', answers: ["She hasn't seen The Lord of the Rings.", 'She has not seen The Lord of the Rings.'], explanation: 'V3 of "see" is "seen".' },
+      { id: 's3m2_9', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 9, prompt: '(he/not/meet my mother)', answers: ["He hasn't met my mother.", 'He has not met my mother.'], explanation: 'V3 of "meet" is "met".' },
+      { id: 's3m2_10', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 10, prompt: "(they/not/visit St. Paul's Cathedral yet)", answers: ["They haven't visited St. Paul's Cathedral yet.", "They have not visited St. Paul's Cathedral yet."], explanation: '"Yet" pairs with negative Present Perfect.' },
+      { id: 's3m2_11', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 11, prompt: '(what/she/eat today?)', answers: ['What has she eaten today?'], explanation: 'What + has + she + eaten today?' },
+      { id: 's3m2_12', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 12, prompt: '(why/you/do your homework already?)', answers: ['Why have you done your homework already?'], explanation: 'Why + have + you + done?' },
+      { id: 's3m2_13', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 13, prompt: '(how/she/make this fantastic cake?)', answers: ['How has she made this fantastic cake?'], explanation: 'V3 of "make" is "made".' },
+      { id: 's3m2_14', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 14, prompt: '(why/I/miss the plane?)', answers: ['Why have I missed the plane?'], explanation: 'Why + have + I + missed?' },
+      { id: 's3m2_15', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 15, prompt: '(they/not/go to bed)', answers: ["They haven't gone to bed.", 'They have not gone to bed.'], explanation: 'Negative with "they": "haven\'t gone".' },
+      { id: 's3m2_16', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 16, prompt: '(it/rain a lot this week)', answers: ['It has rained a lot this week.', "It's rained a lot this week."], explanation: 'Unfinished time "this week" → "has rained".' },
+      { id: 's3m2_17', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 17, prompt: '(they/use a credit card before?)', answers: ['Have they used a credit card before?'], explanation: 'Have + they + used?' },
+      { id: 's3m2_18', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 18, prompt: '(we/have enough to eat?)', answers: ['Have we had enough to eat?'], explanation: 'V3 of "have" is "had".' },
+      { id: 's3m2_19', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 19, prompt: '(she/not/play basketball before)', answers: ["She hasn't played basketball before.", 'She has not played basketball before.'], explanation: 'Negative with "she": "hasn\'t played".' },
+      { id: 's3m2_20', section: 'sec3', subtab: 'Mixed 2', type: 'sentence', num: 20, prompt: '(I/wear a kimono)', answers: ['I have worn a kimono.', "I've worn a kimono."], explanation: 'V3 of "wear" is "worn".' },
+
+      // ==================== SECTION 4: SET 1 (20) ====================
+      { id: 's4s1_1', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 1, parts: ['Last night I ', ' (lose) my keys - I had to call my flatmate to let me in.'], blanks: [['lost']], explanation: 'Finished time "last night" → Past Simple.' },
+      { id: 's4s1_2', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 2, parts: ['I ', ' (lose) my keys - can you help me look for them?'], blanks: [["'ve lost", 'have lost']], explanation: 'Present result (I need help now) → Present Perfect.' },
+      { id: 's4s1_3', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 3, parts: ['I ', ' (visit) Paris three times.'], blanks: [["'ve visited", 'have visited']], explanation: 'Life experience with no specific past date → Present Perfect.' },
+      { id: 's4s1_4', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 4, parts: ['Last year I ', ' (visit) Paris.'], blanks: [['visited']], explanation: 'Finished time "last year" → Past Simple.' },
+      { id: 's4s1_5', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 5, parts: ['I ', ' (know) my great grandmother for a few years - she died when I was eight.'], blanks: [['knew']], explanation: 'She died, so the period is finished → Past Simple.' },
+      { id: 's4s1_6', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 6, parts: ['I ', ' (know) Julie for three years - we still meet once a month.'], blanks: [["'ve known", 'have known']], explanation: 'Still true now ("we still meet") → Present Perfect.' },
+      { id: 's4s1_7', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 7, parts: ['I ', " (play) hockey since I was a child - I'm pretty good!"], blanks: [["'ve played", 'have played']], explanation: '"Since I was a child" connects past to present → Present Perfect.' },
+      { id: 's4s1_8', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 8, parts: ['She ', ' (play) hockey at school, but she ', ' (not/like) it.'], blanks: [['played'], ["didn't like", 'did not like']], explanation: 'Her school days are finished → Past Simple.' },
+      { id: 's4s1_9', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 9, parts: ['Sorry, I ', " (miss) the bus, so I'm going to be late."], blanks: [["'ve missed", 'have missed']], explanation: 'Recent action with present result → Present Perfect.' },
+      { id: 's4s1_10', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 10, parts: ['I ', ' (miss) the bus, and then I ', ' (miss) the aeroplane as well!'], blanks: [['missed'], ['missed']], explanation: 'Sequence of finished past events → Past Simple.' },
+      { id: 's4s1_11', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 11, parts: ['Last month I ', ' (go) to Scotland.'], blanks: [['went']], explanation: 'Finished time "last month" → Past Simple.' },
+      { id: 's4s1_12', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 12, parts: ["I'm sorry, John isn't here now. He ", ' (go) to the shops.'], blanks: [["'s gone", 'has gone']], explanation: 'He went and hasn\'t returned yet → Present Perfect.' },
+      { id: 's4s1_13', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 13, parts: ['We ', ' (finish) this room last week.'], blanks: [['finished']], explanation: 'Finished time "last week" → Past Simple.' },
+      { id: 's4s1_14', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 14, parts: ['I ', " (finish) my exams finally - I'm so happy!"], blanks: [["'ve finished", 'have finished']], explanation: 'Recent completion with present result → Present Perfect.' },
+      { id: 's4s1_15', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 15, parts: ['Yesterday, I ', ' (see) all my friends. It was great.'], blanks: [['saw']], explanation: 'Finished time "yesterday" → Past Simple.' },
+      { id: 's4s1_16', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 16, parts: ['I ', ' (see) Julie three times this week!'], blanks: [["'ve seen", 'have seen']], explanation: 'Unfinished time "this week" → Present Perfect.' },
+      { id: 's4s1_17', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 17, parts: ['She ', ' (live) in London since 1994.'], blanks: [["'s lived", 'has lived']], explanation: '"Since 1994" continues up to now → Present Perfect.' },
+      { id: 's4s1_18', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 18, parts: ['She ', ' (live) in London when she was a child.'], blanks: [['lived']], explanation: 'Finished childhood period → Past Simple.' },
+      { id: 's4s1_19', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 19, parts: ['I ', ' (drink) three cups of coffee this morning.'], blanks: [["'ve drunk", 'have drunk']], explanation: 'Unfinished time "this morning" → Present Perfect.' },
+      { id: 's4s1_20', section: 'sec4', subtab: 'Set 1', type: 'blanks', num: 20, parts: ['I ', ' (drink) seven cups of coffee yesterday.'], blanks: [['drank']], explanation: 'Finished time "yesterday" → Past Simple.' },
+
+      // ==================== SECTION 4: SET 2 (20) ====================
+      { id: 's4s2_1', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 1, parts: ['I ', " (see) three police cars this morning (it's still morning)."], blanks: [["'ve seen", 'have seen']], explanation: 'It is still morning (unfinished time) → Present Perfect.' },
+      { id: 's4s2_2', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 2, parts: ['After he ', ' (arrive) home, he ', ' (unpack) and ', ' (go) to bed early.'], blanks: [['arrived'], ['unpacked'], ['went']], explanation: 'Sequence of finished actions → Past Simple.' },
+      { id: 's4s2_3', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 3, parts: ["A: What's wrong? B: I ", ' (break) a glass!'], blanks: [["'ve broken", 'have broken']], explanation: 'Recent event with immediate present result → Present Perfect.' },
+      { id: 's4s2_4', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 4, parts: ['My grandparents only ', ' (know) each other for a few months before they ', ' (get) married.'], blanks: [['knew'], ['got']], explanation: 'Completed past sequence → Past Simple.' },
+      { id: 's4s2_5', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 5, parts: ['I ', ' (be) in London for three years. I love it here.'], blanks: [["'ve been", 'have been']], explanation: 'Still in London now → Present Perfect.' },
+      { id: 's4s2_6', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 6, parts: ['We ', ' (see) Julie last night.'], blanks: [['saw']], explanation: 'Finished time "last night" → Past Simple.' },
+      { id: 's4s2_7', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 7, parts: ['He ', ' (be) a teacher before he ', ' (become) a musician.'], blanks: [['was'], ['became']], explanation: 'Finished career phase before another past event → Past Simple.' },
+      { id: 's4s2_8', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 8, parts: ['When the boss ', ' (walk) into the room, we ', ' (know) someone was going to get fired.'], blanks: [['walked'], ['knew']], explanation: 'Finished past story → Past Simple.' },
+      { id: 's4s2_9', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 9, parts: ['The children ', ' (break) a window in the school last week.'], blanks: [['broke']], explanation: 'Finished time "last week" → Past Simple.' },
+      { id: 's4s2_10', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 10, parts: ['He ', ' (see) that film last year.'], blanks: [['saw']], explanation: 'Finished time "last year" → Past Simple.' },
+      { id: 's4s2_11', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 11, parts: ['Lucy ', " (break) her leg, so she can't come skiing."], blanks: [['has broken', "'s broken"]], explanation: 'Present consequence ("she can\'t come") → Present Perfect.' },
+      { id: 's4s2_12', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 12, parts: ['Julie ', ' (arrive)! Come and say hello!'], blanks: [["'s arrived", 'has arrived']], explanation: 'Just happened, she is here now → Present Perfect.' },
+      { id: 's4s2_13', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 13, parts: ['They ', ' (be) cold when they ', ' (arrive) home.'], blanks: [['were'], ['arrived']], explanation: 'Finished past event → Past Simple.' },
+      { id: 's4s2_14', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 14, parts: ['Jack ', ' (break) his arm when he ', ' (fall) off a horse in 2005.'], blanks: [['broke'], ['fell']], explanation: 'Specific year "in 2005" → Past Simple.' },
+      { id: 's4s2_15', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 15, parts: ['I ', ' (know) about the problem for months, but I ', ' (not/find) a solution yet.'], blanks: [["'ve known", 'have known'], ["haven't found", 'have not found']], explanation: 'Ongoing state ("for months") and "yet" → Present Perfect.' },
+      { id: 's4s2_16', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 16, parts: ['A: When ', ' (you/arrive)? B: At 10pm last night.'], blanks: [['did you arrive']], explanation: '"When" asks for a specific finished past time → Past Simple.' },
+      { id: 's4s2_17', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 17, parts: ['She ', ' (be) a teacher for ten years, and she still enjoys it.'], blanks: [["'s been", 'has been']], explanation: 'Still true now ("she still enjoys it") → Present Perfect.' },
+      { id: 's4s2_18', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 18, parts: ['How long ', ' (you/know) Jill? I know you see her often.'], blanks: [['have you known']], explanation: 'Ongoing relationship → Present Perfect.' },
+      { id: 's4s2_19', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 19, parts: ['I ', ' (never/see) the sea before.'], blanks: [['have never seen', "'ve never seen"]], explanation: 'Life experience with "never" → Present Perfect.' },
+      { id: 's4s2_20', section: 'sec4', subtab: 'Set 2', type: 'blanks', num: 20, parts: ["A: Hello B: Hi Mum, it's me. I just wanted to say I ", ' (arrive) safely and everything is fine.'], blanks: [["'ve arrived", 'have arrived']], explanation: 'Recent news with present state → Present Perfect.' },
+
+      // ==================== SECTION 4: SET 3 (20) ====================
+      { id: 's4s3_1', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 1, parts: ['We ', ' (go) to the theatre last week.'], blanks: [['went']], explanation: 'Finished time "last week" → Past Simple.' },
+      { id: 's4s3_2', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 2, parts: ['Yesterday I ', ' (have) dinner with a friend.'], blanks: [['had']], explanation: 'Finished time "yesterday" → Past Simple.' },
+      { id: 's4s3_3', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 3, parts: ['I ', ' (never/taste) champagne.'], blanks: [["'ve never tasted", 'have never tasted']], explanation: 'Life experience with "never" → Present Perfect.' },
+      { id: 's4s3_4', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 4, parts: ['When I ', ' (be) a child, I ', ' (love) ice skating.'], blanks: [['was'], ['loved']], explanation: 'Finished childhood memory → Past Simple.' },
+      { id: 's4s3_5', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 5, parts: ['I ', ' (not/have) any coffee today - I feel very sleepy!'], blanks: [["haven't had", 'have not had']], explanation: 'Unfinished time "today" with present result → Present Perfect.' },
+      { id: 's4s3_6', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 6, parts: ['I ', ' (not/drink) any coffee yesterday.'], blanks: [["didn't drink", 'did not drink']], explanation: 'Finished time "yesterday" → Past Simple negative.' },
+      { id: 's4s3_7', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 7, parts: ['I ', " (read) all his books - I think he's a wonderful writer."], blanks: [["'ve read", 'have read']], explanation: 'Life experience up to now → Present Perfect.' },
+      { id: 's4s3_8', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 8, parts: ['What ', ' (you/do) at the weekend?'], blanks: [['did you do']], explanation: 'Asking about a finished weekend → Past Simple.' },
+      { id: 's4s3_9', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 9, parts: ['I ', ' (always/love) tea - I drink it every day.'], blanks: [["'ve always loved", 'have always loved']], explanation: 'Still true now ("I drink it every day") → Present Perfect.' },
+      { id: 's4s3_10', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 10, parts: ['What subject ', ' (she/study) at university?'], blanks: [['did she study']], explanation: 'Finished period at university → Past Simple.' },
+      { id: 's4s3_11', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 11, parts: ['John ', ' (lose) his bus pass - can he borrow some money?'], blanks: [['has lost', "'s lost"]], explanation: 'Present result (he needs money now) → Present Perfect.' },
+      { id: 's4s3_12', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 12, parts: ['How long ', ' (you/know) Susie for?'], blanks: [['have you known']], explanation: 'Ongoing state up to now → Present Perfect.' },
+      { id: 's4s3_13', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 13, parts: ['He ', ' (be) married for ten years (but he got divorced).'], blanks: [['was']], explanation: 'Marriage is finished (divorced) → Past Simple.' },
+      { id: 's4s3_14', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 14, parts: ['', ' (you/ever/go) to Central Park in New York?'], blanks: [['Have you ever been', 'Have you ever gone']], explanation: 'Life experience question with "ever" → Present Perfect.' },
+      { id: 's4s3_15', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 15, parts: ['How many books ', ' (she/write) so far?'], blanks: [['has she written']], explanation: '"So far" means up until now → Present Perfect.' },
+      { id: 's4s3_16', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 16, parts: ['He ', ' (wash) the dishes, ', ' (clean) the living room and ', ' (cook) dinner last night.'], blanks: [['washed'], ['cleaned'], ['cooked']], explanation: 'Sequence of finished actions "last night" → Past Simple.' },
+      { id: 's4s3_17', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 17, parts: ['My great-grandfather never ', ' (leave) Scotland.'], blanks: [['left']], explanation: 'He is deceased (finished life) → Past Simple.' },
+      { id: 's4s3_18', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 18, parts: ['She ', ' (come) to London in 1997.'], blanks: [['came']], explanation: 'Specific past year "in 1997" → Past Simple.' },
+      { id: 's4s3_19', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 19, parts: ['She ', ' (never/see) snow before.'], blanks: [["'s never seen", 'has never seen']], explanation: 'Life experience with "never" → Present Perfect.' },
+      { id: 's4s3_20', section: 'sec4', subtab: 'Set 3', type: 'blanks', num: 20, parts: ['He ', " (be) married for thirty-five years (and he's still married now)."], blanks: [["'s been", 'has been']], explanation: 'Still married now → Present Perfect.' },
+
+      // ==================== SECTION 4: SET 4 (20) ====================
+      { id: 's4s4_1', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 1, parts: ['I ', ' (never/go) to Vienna.'], blanks: [["'ve never been", 'have never been', "'ve never gone", 'have never gone']], explanation: 'Life experience with "never" → Present Perfect.' },
+      { id: 's4s4_2', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 2, parts: ['My great great grandfather ', ' (have) five sisters.'], blanks: [['had']], explanation: 'Completed life in the past → Past Simple.' },
+      { id: 's4s4_3', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 3, parts: ['He ', ' (live) in Manila for a year when he was a student.'], blanks: [['lived']], explanation: 'Finished student period → Past Simple.' },
+      { id: 's4s4_4', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 4, parts: ['Oh no! I ', ' (lose) my wallet!'], blanks: [["'ve lost", 'have lost']], explanation: 'Recent event affecting the present → Present Perfect.' },
+      { id: 's4s4_5', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 5, parts: ['', ' (you/see) Julie today?'], blanks: [['Have you seen']], explanation: 'Unfinished time "today" → Present Perfect.' },
+      { id: 's4s4_6', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 6, parts: ['At the weekend, they ', ' (play) football, then they ', ' (go) to a restaurant.'], blanks: [['played'], ['went']], explanation: 'Finished weekend sequence → Past Simple.' },
+      { id: 's4s4_7', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 7, parts: ['I ', ' (read) six books this week.'], blanks: [["'ve read", 'have read']], explanation: 'Unfinished time "this week" → Present Perfect.' },
+      { id: 's4s4_8', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 8, parts: ['Amy ', ' (live) in Portugal when she was young.'], blanks: [['lived']], explanation: 'Finished youth period → Past Simple.' },
+      { id: 's4s4_9', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 9, parts: ['She ', ' (visit) her grandmother last month.'], blanks: [['visited']], explanation: 'Finished time "last month" → Past Simple.' },
+      { id: 's4s4_10', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 10, parts: ['The Vandals ', ' (invade) Rome in the year 455.'], blanks: [['invaded']], explanation: 'Specific historical year "in 455" → Past Simple.' },
+      { id: 's4s4_11', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 11, parts: ['She ', ' (live) in seven different countries, so she knows a lot about different cultures.'], blanks: [["'s lived", 'has lived']], explanation: 'Life experience with present result → Present Perfect.' },
+      { id: 's4s4_12', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 12, parts: ['I ', ' (go) to the cinema last night.'], blanks: [['went']], explanation: 'Finished time "last night" → Past Simple.' },
+      { id: 's4s4_13', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 13, parts: ['Ow! I ', ' (cut) my finger!'], blanks: [["'ve cut", 'have cut']], explanation: 'Just happened and hurts now → Present Perfect.' },
+      { id: 's4s4_14', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 14, parts: ['', " (you/see) 'The King's Speech'?"], blanks: [['Have you seen']], explanation: 'General life experience question → Present Perfect.' },
+      { id: 's4s4_15', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 15, parts: ['John ', ' (never/understand) the present perfect.'], blanks: [["'s never understood", 'has never understood']], explanation: 'Continuing state up to now with "never" → Present Perfect.' },
+      { id: 's4s4_16', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 16, parts: ['She ', ' (break) her leg the day before her exam.'], blanks: [['broke']], explanation: 'Specific finished time in the past → Past Simple.' },
+      { id: 's4s4_17', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 17, parts: ['We ', ' (see) Oliver yesterday.'], blanks: [['saw']], explanation: 'Finished time "yesterday" → Past Simple.' },
+      { id: 's4s4_18', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 18, parts: ['He ', ' (be) here all morning.'], blanks: [["'s been", 'has been']], explanation: 'Unfinished morning continuing to now → Present Perfect.' },
+      { id: 's4s4_19', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 19, parts: ['They ', ' (live) here for many years (and they still do).'], blanks: [["'ve lived", 'have lived']], explanation: 'Still living here now → Present Perfect.' },
+      { id: 's4s4_20', section: 'sec4', subtab: 'Set 4', type: 'blanks', num: 20, parts: ['King Henry the Eighth of England ', ' (have) six wives.'], blanks: [['had']], explanation: 'Historical figure (deceased) → Past Simple.' }
+    ];
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE
+    // =========================================================================
+    let currentTab = 'sec1';
+    let activeSubtabs = {
+      sec2: 'Exercise 1',
+      sec3: 'Positive',
+      sec4: 'Set 1'
+    };
+    let reportFilter = 'mistakes';
+    let results = {};
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) results = JSON.parse(raw) || {};
+      } catch (e) {
+        results = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // 4. SMART NORMALIZATION & CHECKING
+    // =========================================================================
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[\u2018\u2019\u201B`]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/\bcan't\b/g, 'cannot')
+        .replace(/\bwon't\b/g, 'will not')
+        .replace(/\bwasn't\b/g, 'was not')
+        .replace(/\bweren't\b/g, 'were not')
+        .replace(/\bdidn't\b/g, 'did not')
+        .replace(/\bhasn't\b/g, 'has not')
+        .replace(/\bhaven't\b/g, 'have not')
+        .replace(/\bi've\b/g, 'i have')
+        .replace(/\byou've\b/g, 'you have')
+        .replace(/\bwe've\b/g, 'we have')
+        .replace(/\bthey've\b/g, 'they have')
+        .replace(/\bhe's\b/g, 'he has')
+        .replace(/\bshe's\b/g, 'she has')
+        .replace(/\bit's\b/g, 'it has')
+        .replace(/\b've\b/g, 'have')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/[.!?]+$/g, '')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPromptDisplay(ex) {
+      if (ex.type === 'sentence') return ex.prompt;
+      let out = '';
+      for (let i = 0; i < ex.parts.length; i++) {
+        out += ex.parts[i];
+        if (i < ex.blanks.length) out += '_____';
+      }
+      return out;
+    }
+
+    function getCorrectDisplay(ex) {
+      if (ex.type === 'sentence') return ex.answers[0];
+      return ex.blanks.map(b => b[0]).join(' / ');
+    }
+
+    function checkExercise(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (!ex) return;
+
+      let userInputs = [];
+      let isCorrect = false;
+      let userDisplay = '';
+
+      if (ex.type === 'sentence') {
+        const inputEl = document.getElementById(`input_${exId}_0`);
+        if (!inputEl) return;
+        const val = inputEl.value.trim();
+        userInputs = [val];
+        userDisplay = val || '(blank)';
+        const normVal = normalize(val);
+        isCorrect = normVal !== '' && ex.answers.some(a => normalize(a) === normVal);
+      } else {
+        let allMatch = true;
+        userInputs = ex.blanks.map((acceptedArr, idx) => {
+          const inputEl = document.getElementById(`input_${exId}_${idx}`);
+          const val = inputEl ? inputEl.value.trim() : '';
+          const normVal = normalize(val);
+          if (normVal === '' || !acceptedArr.some(a => normalize(a) === normVal)) {
+            allMatch = false;
+          }
+          return val;
+        });
+        userDisplay = userInputs.map(v => v || '(blank)').join(' / ');
+        isCorrect = allMatch;
+      }
+
+      results[exId] = { userDisplay, userInputs, isCorrect };
+      saveProgress();
+      updateStats();
+      renderFeedback(ex);
+    }
+
+    function toggleExplanation(exId) {
+      const el = document.getElementById(`exp_${exId}`);
+      if (!el) return;
+      el.classList.toggle('hidden');
+    }
+
+    function renderFeedback(ex) {
+      const fbEl = document.getElementById(`fb_${ex.id}`);
+      const cardEl = document.getElementById(`card_${ex.id}`);
+      const res = results[ex.id];
+      if (!fbEl || !res) return;
+
+      if (ex.type === 'sentence') {
+        const inp = document.getElementById(`input_${ex.id}_0`);
+        if (inp) {
+          inp.classList.remove('is-correct', 'is-wrong');
+          inp.classList.add(res.isCorrect ? 'is-correct' : 'is-wrong');
+        }
+      } else {
+        ex.blanks.forEach((acceptedArr, idx) => {
+          const inp = document.getElementById(`input_${ex.id}_${idx}`);
+          if (!inp) return;
+          const ok = acceptedArr.some(a => normalize(a) === normalize(res.userInputs[idx]));
+          inp.classList.remove('is-correct', 'is-wrong');
+          inp.classList.add(ok ? 'is-correct' : 'is-wrong');
+        });
+      }
+
+      if (cardEl) {
+        cardEl.classList.remove('border-emerald-300', 'border-rose-300', 'border-sky-100');
+        cardEl.classList.add(res.isCorrect ? 'border-emerald-300' : 'border-rose-300');
+      }
+
+      if (res.isCorrect) {
+        fbEl.innerHTML = `
+          <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm bounce-in flex items-start gap-2.5">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold">Correct!</p>
+              <p class="text-emerald-800 text-xs mt-0.5">${escapeHtml(ex.explanation)}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        fbEl.innerHTML = `
+          <div class="mt-3 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm bounce-in flex items-start gap-2.5">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold mt-0.5">&#10005;</span>
+            <div class="space-y-1 w-full">
+              <p class="font-bold">Not quite right:</p>
+              <p class="text-xs">
+                <span class="font-semibold text-rose-700">Your answer:</span>
+                <span class="line-through decoration-rose-500 text-rose-800">${escapeHtml(res.userDisplay)}</span>
+              </p>
+              <p class="text-xs">
+                <span class="font-semibold text-emerald-700">Correct answer:</span>
+                <span class="font-bold text-emerald-800">${escapeHtml(getCorrectDisplay(ex))}</span>
+              </p>
+              <p class="text-xs text-slate-700 pt-1 border-t border-rose-200/70">
+                <span class="font-bold text-winter-navy">Explanation:</span> ${escapeHtml(ex.explanation)}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateStats() {
+      const total = EXERCISES.length;
+      const checkedKeys = Object.keys(results);
+      const checked = checkedKeys.length;
+      const correct = checkedKeys.filter(k => results[k].isCorrect).length;
+      const mistakes = checked - correct;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statChecked').textContent = checked;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statMistakes').textContent = mistakes;
+
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-winter-navy shadow-md'
+          : 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-sky-100 hover:bg-white/15';
+      });
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setSubtab(secId, subName) {
+      activeSubtabs[secId] = subName;
+      renderCurrentTab();
+    }
+
+    function setReportFilter(f) {
+      reportFilter = f;
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      const container = document.getElementById('appContent');
+      if (currentTab === 'report') {
+        container.innerHTML = renderReport();
+        return;
+      }
+
+      const meta = SECTION_META[currentTab];
+      const hasSubtabs = meta.subtabs && meta.subtabs.length > 0;
+      const currentSub = hasSubtabs ? activeSubtabs[currentTab] : null;
+      const items = EXERCISES.filter(e => e.section === currentTab && (!hasSubtabs || e.subtab === currentSub));
+
+      const subtabsHtml = hasSubtabs ? `
+        <div class="flex flex-wrap items-center gap-2 mt-4">
+          ${meta.subtabs.map(sub => {
+            const subItems = EXERCISES.filter(e => e.section === currentTab && e.subtab === sub);
+            const subDone = subItems.filter(e => results[e.id]).length;
+            const active = currentSub === sub;
+            return `
+              <button
+                type="button"
+                onclick="setSubtab('${currentTab}', '${sub}')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? 'bg-winter-navy text-white shadow'
+                    : 'bg-sky-100 text-winter-deep hover:bg-sky-200'
+                }"
+              >
+                ${escapeHtml(sub)} <span class="opacity-75">(${subDone}/${subItems.length})</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const cardsHtml = items.map(ex => renderExerciseCard(ex)).join('');
+
+      container.innerHTML = `
+        <section class="fade-in">
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-winter-navy">${escapeHtml(meta.title)}</h2>
+                <p class="text-sm text-slate-600 mt-1">${escapeHtml(meta.subtitle)}</p>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-sky-100 text-winter-deep text-xs font-bold whitespace-nowrap">
+                Showing ${items.length} items
+              </span>
+            </div>
+            <div class="mt-4 p-3 rounded-xl bg-sky-50 border border-sky-200/80 text-xs sm:text-sm text-winter-deep">
+              <strong class="text-winter-navy">Quick Guide:</strong> ${escapeHtml(meta.tip)}
+            </div>
+            ${subtabsHtml}
+          </div>
+
+          <div class="space-y-4">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+
+      items.forEach(ex => {
+        if (results[ex.id]) renderFeedback(ex);
+      });
+    }
+
+    function renderExerciseCard(ex) {
+      const saved = results[ex.id];
+      const borderClass = saved
+        ? (saved.isCorrect ? 'border-emerald-300' : 'border-rose-300')
+        : 'border-sky-100';
+
+      let inputArea = '';
+      if (ex.type === 'sentence') {
+        const val = saved ? escapeHtml(saved.userInputs[0] || '') : '';
+        inputArea = `
+          <p class="text-sm sm:text-base font-bold text-winter-navy mb-2.5">${escapeHtml(ex.prompt)}</p>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="input_${ex.id}_0"
+              type="text"
+              value="${val}"
+              placeholder="Type the complete sentence..."
+              autocomplete="off"
+              onkeydown="if(event.key==='Enter'){checkExercise('${ex.id}')}"
+              class="blank-input flex-1 max-w-full text-sm sm:text-base"
+            />
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="checkExercise('${ex.id}')"
+                class="px-5 py-2.5 rounded-xl bg-winter-royal hover:bg-winter-navy active:scale-95 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                Check
+              </button>
+              <button
+                type="button"
+                onclick="toggleExplanation('${ex.id}')"
+                class="px-3 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-winter-navy text-xs font-bold transition cursor-pointer"
+                title="Show explanation"
+              >
+                ?
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        let inlineHtml = '';
+        for (let i = 0; i < ex.parts.length; i++) {
+          inlineHtml += `<span class="text-sm sm:text-base font-semibold text-winter-navy">${escapeHtml(ex.parts[i])}</span>`;
+          if (i < ex.blanks.length) {
+            const val = saved ? escapeHtml(saved.userInputs[i] || '') : '';
+            inlineHtml += `<input
+              id="input_${ex.id}_${i}"
+              type="text"
+              value="${val}"
+              placeholder="verb..."
+              autocomplete="off"
+              onkeydown="if(event.key==='Enter'){checkExercise('${ex.id}')}"
+              class="blank-input mx-1 my-1 text-sm sm:text-base"
+            />`;
+          }
+        }
+        inputArea = `
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div class="leading-relaxed">${inlineHtml}</div>
+            <div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+              <button
+                type="button"
+                onclick="checkExercise('${ex.id}')"
+                class="px-5 py-2.5 rounded-xl bg-winter-royal hover:bg-winter-navy active:scale-95 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                Check
+              </button>
+              <button
+                type="button"
+                onclick="toggleExplanation('${ex.id}')"
+                class="px-3 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-winter-navy text-xs font-bold transition cursor-pointer"
+                title="Show explanation"
+              >
+                ?
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div id="card_${ex.id}" class="glass-panel card-hover rounded-2xl p-4 sm:p-5 border-2 ${borderClass}">
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-winter-navy text-white text-xs font-extrabold flex items-center justify-center mt-0.5">
+              ${ex.num}
+            </span>
+            <div class="flex-1 min-w-0">
+              ${inputArea}
+              <div id="exp_${ex.id}" class="hidden mt-2.5 p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-winter-deep">
+                <strong class="text-winter-navy">Hint / Explanation:</strong> ${escapeHtml(ex.explanation)}
+              </div>
+              <div id="fb_${ex.id}"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. REPORT VIEW
+    // =========================================================================
+    function renderReport() {
+      const total = EXERCISES.length;
+      const checkedKeys = Object.keys(results);
+      const checked = checkedKeys.length;
+      const correct = checkedKeys.filter(k => results[k].isCorrect).length;
+      const mistakes = checked - correct;
+      const accuracy = checked > 0 ? Math.round((correct / checked) * 100) : 0;
+
+      const sectionRows = Object.values(SECTION_META).map(sec => {
+        const secItems = EXERCISES.filter(e => e.section === sec.id);
+        const secChecked = secItems.filter(e => results[e.id]).length;
+        const secCorrect = secItems.filter(e => results[e.id] && results[e.id].isCorrect).length;
+        const secMistakes = secChecked - secCorrect;
+        const secAcc = secChecked > 0 ? Math.round((secCorrect / secChecked) * 100) : 0;
+        return `
+          <tr class="border-b border-slate-200/80 last:border-0">
+            <td class="py-3 pr-4 font-bold text-winter-navy text-sm">${escapeHtml(sec.title)}</td>
+            <td class="py-3 px-2 text-center text-sm text-slate-700 font-semibold">${secChecked} / ${secItems.length}</td>
+            <td class="py-3 px-2 text-center text-sm text-emerald-700 font-bold">${secCorrect}</td>
+            <td class="py-3 px-2 text-center text-sm text-rose-600 font-bold">${secMistakes}</td>
+            <td class="py-3 pl-2 text-right text-sm font-extrabold text-winter-royal">${secAcc}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      const reviewItems = EXERCISES.filter(e => {
+        if (!results[e.id]) return false;
+        return reportFilter === 'all' ? true : !results[e.id].isCorrect;
+      });
+
+      const reviewRows = reviewItems.map(ex => {
+        const res = results[ex.id];
+        const secLabel = `${SECTION_META[ex.section].title.split('.')[0]}.${ex.subtab ? ' ' + ex.subtab : ''} #${ex.num}`;
+        return `
+          <tr class="border-b border-slate-200 last:border-0 ${res.isCorrect ? 'bg-emerald-50/40' : 'bg-rose-50/40'}">
+            <td class="py-3 pr-3 align-top text-xs font-bold text-winter-navy whitespace-nowrap">${escapeHtml(secLabel)}</td>
+            <td class="py-3 px-3 align-top text-xs text-slate-800">${escapeHtml(getPromptDisplay(ex))}</td>
+            <td class="py-3 px-3 align-top text-xs ${res.isCorrect ? 'text-emerald-800 font-bold' : 'text-rose-700 line-through font-semibold'}">${escapeHtml(res.userDisplay)}</td>
+            <td class="py-3 px-3 align-top text-xs text-emerald-800 font-bold">${escapeHtml(getCorrectDisplay(ex))}</td>
+            <td class="py-3 pl-3 align-top text-xs text-slate-600">${escapeHtml(ex.explanation)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <section class="fade-in space-y-6">
+          <div class="glass-panel rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl font-extrabold text-winter-navy">Progress &amp; Mistakes Report</h2>
+                <p class="text-sm text-slate-600">Live breakdown across all 240 exercises.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-winter-navy font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Print Report
+                </button>
+                <button type="button" onclick="openResetModal()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Reset All Progress
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+              <div class="p-4 rounded-xl bg-gradient-to-br from-winter-navy to-winter-royal text-white shadow">
+                <div class="text-xs text-sky-200 font-semibold">Accuracy</div>
+                <div class="text-3xl font-extrabold mt-1">${accuracy}%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-winter-navy">
+                <div class="text-xs text-slate-600 font-semibold">Attempted</div>
+                <div class="text-3xl font-extrabold mt-1">${checked} <span class="text-sm font-semibold text-slate-500">/ ${total}</span></div>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <div class="text-xs text-emerald-700 font-semibold">Correct</div>
+                <div class="text-3xl font-extrabold mt-1">${correct}</div>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+                <div class="text-xs text-rose-700 font-semibold">Mistakes</div>
+                <div class="text-3xl font-extrabold mt-1">${mistakes}</div>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th class="py-2 pr-4">Section</th>
+                    <th class="py-2 px-2 text-center">Checked</th>
+                    <th class="py-2 px-2 text-center">Correct</th>
+                    <th class="py-2 px-2 text-center">Mistakes</th>
+                    <th class="py-2 pl-2 text-right">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody>${sectionRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <h3 class="text-lg font-extrabold text-winter-navy">Mistakes &amp; Correct Answers</h3>
+              <div class="flex items-center gap-2 no-print">
+                <button
+                  type="button"
+                  onclick="setReportFilter('mistakes')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    reportFilter === 'mistakes' ? 'bg-rose-600 text-white shadow' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                  }"
+                >
+                  Mistakes Only (${mistakes})
+                </button>
+                <button
+                  type="button"
+                  onclick="setReportFilter('all')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    reportFilter === 'all' ? 'bg-winter-navy text-white shadow' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                  }"
+                >
+                  All Checked (${checked})
+                </button>
+              </div>
+            </div>
+
+            ${reviewItems.length === 0 ? `
+              <div class="p-6 text-center rounded-xl bg-sky-50 border border-sky-100 text-slate-600 text-sm">
+                ${checked === 0
+                  ? 'No exercises checked yet. Complete some questions and click "Check" to populate your report!'
+                  : 'Awesome job! Zero mistakes in your checked answers.'}
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                      <th class="py-2 pr-3">Item</th>
+                      <th class="py-2 px-3">Sentence / Prompt</th>
+                      <th class="py-2 px-3">Your Answer</th>
+                      <th class="py-2 px-3">Correct Answer</th>
+                      <th class="py-2 pl-3">Explanation</th>
+                    </tr>
+                  </thead>
+                  <tbody>${reviewRows}</tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. RESET MODAL & SNOWFLAKES
+    // =========================================================================
+    function openResetModal() {
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('confirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      results = {};
+      saveProgress();
+      closeResetModal();
+      updateStats();
+      renderCurrentTab();
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snowContainer');
+      const count = 42;
+      const chars = ['❄', '❅', '•'];
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${Math.random() * 10 + 8}px`;
+        flake.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        flake.style.animationDelay = `${Math.random() * -18}s`;
+        flake.style.opacity = `${Math.random() * 0.55 + 0.25}`;
+        container.appendChild(flake);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      createSnowflakes();
+      updateStats();
+      switchTab('sec1');
+    });
+  </script>
+</body>
+</html>
